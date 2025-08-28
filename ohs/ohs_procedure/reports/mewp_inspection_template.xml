@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mewp_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">SCAFFOLDING INSPECTION</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F06(A) SCAFFOLDING INSPECTION REGISTER - WOA</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Information Section -->
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Operating Area:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.operating_area"/>
+                    </div>
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Department:</strong>
+                    </div>
+                    <div class="col-3" style="padding: 8px;">
+                        <span t-field="doc.department"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Name:</strong>
+                    </div>
+                    <div class="col-9" style="padding: 8px;">
+                        <span t-field="doc.project_name"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 20px;">
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contractor Name:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.contractor_name"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Type:</strong>
+                    </div>
+                    <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.project_type"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contract No.:</strong>
+                    </div>
+                    <div class="col-1" style="padding: 8px;">
+                        <span t-field="doc.contract_no"/>
+                    </div>
+                </div>
+
+                <!-- Inspection Details -->
+                <div class="row">
+                    <table class="table table-bordered" style="border-right: 1px solid black;">
+                        <tr>
+                            <td style="width: 25%;border-right: 1px solid black; background-color:#D4D1CD;"><strong>OPERATOR NAME:</strong></td>
+                            <td style="width: 25%;border-right: 1px solid black; "><t t-esc="doc.inspection_date"/></td>
+                            <td style="width: 25%;border-right: 1px solid black; background-color:#D4D1CD;"><strong>SUPERVISOR NAME:</strong></td>
+                            <td style="width: 25%;border-right: 1px solid black; "><t t-esc="doc.load_capacity_m2 or ''"/></td>
+
+                        </tr>
+                    </table>
+                </div>
+                        <!-- Add this to your reports/mewp_inspection_template.xml file -->
+
+    <div class="row" style="border: 1px solid black; margin-bottom: 0;font-size: 10pt;">
+        <p>
+            All Mobile Elevated Work Platforms (MEWP) shall be subject to the following inspection
+            <span style="text-decoration: underline;">before</span> being used on site. The appropriate
+            <strong>CODE</strong> (<strong>IR</strong> or <strong>P</strong>) shall be placed against each inspected item.
+        </p>
+
+        <ul style="border: 1px solid black; border-top: none; margin-bottom: 0;font-size: 10pt;padding: 5px 5px 5px 25px">
+            <li><strong>IR</strong> – IMMEDIATE Repair or Rectification Requirement before Re-use of the MEWP</li>
+            <li><strong>P</strong> – Pass</li>
+        </ul>
+
+        <p style="border: 1px solid black; border-top: none; margin-bottom: 0;font-size: 10pt; margin-bottom: 15px;">
+            Any sub-standard condition must be remedied as indicated
+        </p>
+        </div>
+
+        <!-- Information table -->
+        <div class="row">
+        <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 25%;border: 1px solid black;background-color:#B4AEA7;"><strong>CURRENT HOURS:</strong></td>
+                <td colspan="3" style="width: 75%;border: 1px solid black;"><span t-field="doc.current_hours"/></td>
+            </tr>
+            <tr>
+                <td style="width: 25%;border: 1px solid black;background-color:#B4AEA7;"><strong>REGISTRATION NO:</strong></td>
+                <td style="width: 25%;border: 1px solid black;"><span t-field="doc.registration_no"/></td>
+                <td style="width: 25%;border: 1px solid black;background-color:#B4AEA7;"><strong>LOCATION:</strong></td>
+                <td style="width: 25%;border: 1px solid black;"><span t-field="doc.location"/></td>
+            </tr>
+            <tr>
+                <td style="width: 25%;border: 1px solid black;background-color:#B4AEA7;"><strong>INSURANCE NO:</strong></td>
+                <td style="width: 25%;border: 1px solid black;"><span t-field="doc.insurance_no"/></td>
+                <td style="width: 25%;border: 1px solid black;background-color:#B4AEA7;"><strong>FUEL LEVEL:</strong></td>
+                <td style="width: 25%;border: 1px solid black;"><span t-field="doc.fuel_level"/></td>
+            </tr>
+        </table>
+    </div>
+
+ <!-- Mandatory Machine Operation -->
+                        <div class="row" style="border: 1px solid black;">
+                        <h4 style="margin-top: 20px; margin-bottom: 10px;text-align:center;background-color:#E6890E;">MANDATORY MACHINE OPERATION</h4>
+                        <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color:#B4AEA7;">
+                                    <th style="width: 5%; padding: 5px; border: 1px solid black; text-align: center;">Sr. No.</th>
+                                    <th style="width: 75%; padding: 5px; border: 1px solid black;">GENERAL ITEMS TO BE INSPECTED</th>
+                                    <th style="width: 20%; padding: 5px; border: 1px solid black; text-align: center;">CODE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">1.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Lockable isolator</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.lockable_isolator"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">2.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Battery in good condition</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.battery_condition"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">3.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Guardrails / Outriggers / Brakes operational</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.guardrails_condition"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">4.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Operating instructions &amp; pre-operational safety checkbook provided</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.operating_instructions"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">5.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">E-Stop button</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.estop_button"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">6.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Serviceable, charged, and current Dry Powder fire extinguisher on equipment</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.fire_extinguisher"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">7.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Tires, correctly inflated, and tread serviceable</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.tires_condition"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">8.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Exhaust system in good condition</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.exhaust_system"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">9.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">The control panel gauges all working</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.control_panel"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">10.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Lifting hooks and D-shackles compliant</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.lifting_hooks"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">11.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Radiator cap has pressure relief &amp; fuel cap seals</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.radiator_cap"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">12.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Fuel cap seals</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.fuel_cap"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">13.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Identification &amp; safety decals intact and legible</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.safety_decals"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">14.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Maintenance inspection records provided</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.maintenance_records"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">15.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Hydraulic Pump operational</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.hydraulic_pump"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">16.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">The tow frame is in good condition</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.tow_frame"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">17.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Push bar in good condition</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.push_bar"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">18.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Pipework and fittings in good condition</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.pipework"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">19.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Statutory electrical &amp; structural inspection</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.statutory_inspection"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">20.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Reversing alarm and rotating amber light</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.reversing_alarm"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">21.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Harness connection points</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.harness_points"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">22.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Harness and safety equipment</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.safety_equipment"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">23.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Pivot/hinges points</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.pivot_points"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">24.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Control levers compliant</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.control_levers"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">25.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Other: <span t-field="doc.other_machine_notes"/></td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.other_machine"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        <div class="row" style="margin-top: 338px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                         <div style="page-break-before: always;"></div>
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">SCAFFOLDING INSPECTION</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F06(A) SCAFFOLDING INSPECTION REGISTER - WOA</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+
+                        <div class="row" style="border: 1px solid black;background-color:#E6890E;">
+
+                        <!-- Work Environment Inspection -->
+                        <h4>WORK ENVIRONMENT INSPECTION (SUPERVISOR)</h4>
+                             </div>
+                         <div class="row" style="border: 1px solid black;">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr style="background-color:#B4AEA7;">
+                                    <th style="width: 5%; padding: 5px; border: 1px solid black; text-align: center;">Sr. No.</th>
+                                    <th style="width: 75%; padding: 5px; border: 1px solid black;">ITEMS TO BE INSPECTED</th>
+                                    <th style="width: 20%; padding: 5px; border: 1px solid black; text-align: center;">CODE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">26.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Operating Surface: Obstructions or Substantial elevation changes, Holes, drop-offs, inadequate surface support, Sealed flat surface</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.operating_surface"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">27.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Working Area: Debris / Clutter, Persons working around the machine, Area barricaded</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.working_area"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">28.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Obstructions / Weather Conditions: Obstructions from above (Min 6m from powerlines), Wind (not in excess of 25klm per hour)</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.obstructions_weather"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">29.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Fall Protection: Always use a harness and lanyard tied off to the correct tie-down point.</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.fall_protection"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">30.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Controls: Controls are easy to reach for the operator, Lower-level controls are not operated unless permission is given by the operator or in an emergency by the spotter.</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.controls"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">31.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Work Position: The operator stands firmly on the platform, does not sit in a basket, never uses a ladder or climbing devices in the EWP, and Never ties off to adjacent structures, Spotter is in place.</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.work_position"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">32.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Loads: All loads distributed and all equipment/personnel do not exceed WLL.</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.loads"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;">33.</td>
+                                    <td style="padding: 5px; border: 1px solid black;">Guardrails / Outriggers / Brakes: All guardrails and gates are in use, Outriggers are in place, and Brakes are set</td>
+                                    <td style="padding: 5px; border: 1px solid black; text-align: center;"><span t-field="doc.guardrails_outriggers"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                         </div>
+
+                        <!-- Comments -->
+                        <div  class="row" style="border: 1px solid black;">
+                            <strong>Comments:</strong>
+                            <div t-field="doc.comments" style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                            <div  style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                            <div  style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                            <div  style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                            <div  style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                            <div  style="border: 1px solid black; padding: 5px; min-height: 50px;"/>
+                        </div>
+
+                        <!-- Re-inspection and Signatures -->
+                        <div  class="row" style="margin-top: 15px; margin-bottom: 15px;">
+                            <p>Is a re-inspection required?
+                                <span style="margin-right: 20px;">YES <span t-if="doc.reinspection_required" style="font-family: DejaVu Sans;">☑</span><span t-else="" style="font-family: DejaVu Sans;">□</span></span>
+                                NO <span t-if="not doc.reinspection_required" style="font-family: DejaVu Sans;">☑</span><span t-else="" style="font-family: DejaVu Sans;">□</span>
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%;">
+                                        <strong>Operator Signature:</strong><br/>
+                                        <t t-if="doc.operator_signature">
+                                            <img t-att-src="'data:image/png;base64,' + doc.operator_signature" style="max-height: 50px; margin-top: 5px;"/>
+                                        </t>
+                                        <div style="margin-top: 10px;">Date: <span t-field="doc.operator_signature_date"/></div>
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <strong>Supervisor Signature:</strong><br/>
+                                        <t t-if="doc.supervisor_signature">
+                                            <img t-att-src="'data:image/png;base64,' + doc.supervisor_signature" style="max-height: 50px; margin-top: 5px;"/>
+                                        </t>
+                                        <div style="margin-top: 10px;">Date: <span t-field="doc.supervisor_signature_date"/></div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                       <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

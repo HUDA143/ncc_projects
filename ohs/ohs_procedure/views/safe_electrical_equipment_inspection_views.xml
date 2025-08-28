@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_intrinsic_safe_inspection_form" model="ir.ui.view">
+            <field name="name">intrinsic.safe.inspection.form</field>
+            <field name="model">intrinsic.safe.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Intrinsically Safe Electrical Equipment Inspection">
+                    <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Project Information">
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="project_name"/>
+                            </group>
+                            <group string="Contractor Information">
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Equipment Inspection" name="equipment">
+                                <field name="equipment_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="id_no"/>
+                                        <field name="department"/>
+                                        <field name="location"/>
+                                        <field name="equipment_type"/>
+                                        <field name="first_quarter"/>
+                                        <field name="second_quarter"/>
+                                        <field name="third_quarter"/>
+                                        <field name="fourth_quarter"/>
+                                        <field name="needs_attention" invisible="1"/>
+                                        <field name="notes"/>
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <group string="Equipment Identification">
+                                                    <field name="id_no"/>
+                                                    <field name="department"/>
+                                                    <field name="location"/>
+                                                    <field name="equipment_type"/>
+                                                </group>
+                                                <group string="Equipment Details">
+                                                    <field name="manufacturer"/>
+                                                    <field name="model"/>
+                                                    <field name="serial_number"/>
+                                                    <field name="needs_attention"/>
+                                                </group>
+                                            </group>
+                                            <group string="Quarterly Inspections">
+                                                <group>
+                                                    <field name="first_quarter"/>
+                                                    <field name="second_quarter"/>
+                                                </group>
+                                                <group>
+                                                    <field name="third_quarter"/>
+                                                    <field name="fourth_quarter"/>
+                                                </group>
+                                            </group>
+                                            <group string="Inspection Tracking">
+                                                <group>
+                                                    <field name="last_inspection_date"/>
+                                                    <field name="next_inspection_date"/>
+                                                </group>
+                                            </group>
+                                            <group string="Notes">
+                                                <field name="notes"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Comments" name="comments">
+                                <field name="comments_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="id_no"/>
+                                        <field name="comments_log"/>
+                                        <field name="date_comment"/>
+                                        <field name="user_id"/>
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <field name="id_no"/>
+                                                <field name="date_comment"/>
+                                                <field name="user_id"/>
+                                            </group>
+                                            <group string="Comments">
+                                                <field name="comments_log"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Inspector Information" name="inspector">
+                                <group>
+                                    <group>
+                                        <field name="date_inspection"/>
+                                        <field name="inspector_name"/>
+                                    </group>
+                                    <group>
+                                        <field name="inspector_signature" widget="image" class="oe_avatar"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View (Uncommented and corrected) -->
+        <record id="view_intrinsic_safe_inspection_tree" model="ir.ui.view">
+            <field name="name">intrinsic.safe.inspection.tree</field>
+            <field name="model">intrinsic.safe.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Intrinsically Safe Electrical Equipment Inspections">
+                    <field name="name"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="date_inspection"/>
+                    <field name="inspector_name"/>
+                    <field name="total_equipment"/>
+                    <field name="defective_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View (Uncommented and corrected) -->
+        <record id="view_intrinsic_safe_inspection_search" model="ir.ui.view">
+            <field name="name">intrinsic.safe.inspection.search</field>
+            <field name="model">intrinsic.safe.inspection</field>
+            <field name="arch" type="xml">
+                <search string="Search Inspections">
+                    <field name="name"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="inspector_name"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Main Action -->
+        <record id="action_intrinsic_safe_inspection_view" model="ir.actions.act_window">
+            <field name="name">Intrinsically Safe Equipment Inspections</field>
+            <field name="res_model">intrinsic.safe.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Intrinsically Safe Equipment Inspection
+                </p>
+                <p>
+                    Track and manage your OHS-PR-09-11-F07 (A) compliant inspections for intrinsically safe electrical equipment.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Structure -->
+
+        <!-- Then your submenu -->
+        <menuitem id="menu_intrinsic_safe_equipment"
+                  name="Intrinsically Safe Equipment Inspection"
+                  parent="menu_electrical_guarding_root"
+                  action="action_intrinsic_safe_inspection_view"
+                  sequence="30"/>
+    </data>
+</odoo>

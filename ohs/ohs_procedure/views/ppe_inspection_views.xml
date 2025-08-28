@@ -1,0 +1,122 @@
+<!-- views/ppe_inspection_views.xml -->
+
+<odoo>
+    <record id="view_ppe_inspection_tree" model="ir.ui.view">
+        <field name="name">ppe.inspection.tree</field>
+        <field name="model">ppe.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_inspection"/>
+                <field name="supervisor_name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ppe_inspection_form" model="ir.ui.view">
+        <field name="name">ppe.inspection.form</field>
+        <field name="model">ppe.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="print_report" string="Print Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Details">
+                            <field name="ppe_inspection_line_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="serial_no"/>
+                                    <field name="ppe_no"/>
+                                    <field name="ppe_name"/>
+                                    <field name="jan_status"/>
+                                    <field name="feb_status"/>
+                                      <field name="mar_status"/>
+                                      <field name="apr_status"/>
+                                      <field name="may_status"/>
+                                      <field name="jun_status"/>
+                                      <field name="jul_status"/>
+                                      <field name="aug_status"/>
+                                      <field name="sep_status"/>
+                                    <field name="oct_status"/>
+                                      <field name="nov_status"/>
+                                      <field name="dec_status"/>
+
+
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Inspection Info">
+                            <group>
+                                <field name="supervisor_name"/>
+                                <field name="date_inspection"/>
+                                <field name="supervisor_signature" widget="image"/>
+                                <field name="spot_check"/>
+                            </group>
+                        </page>
+
+                        <page string="Comments">
+                            <field name="ppe_comments_line_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="serial_no"/>
+                                    <field name="deviation"/>
+                                    <field name="corrective_action"/>
+                                    <field name="date"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ppe_inspection" model="ir.actions.act_window">
+        <field name="name">PPE Inspections</field>
+        <field name="res_model">ppe.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first PPE inspection
+            </p>
+            <p>
+                Record quarterly inspections for your PPE equipment to ensure
+                safety compliance and proper maintenance tracking.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ppe_inspection_root" name="PPE Inspections" parent="job_observation_main_menu" sequence="60"/>
+    <menuitem id="menu_monthly_ppe_inspection" name="Monthly PPE Inspections" parent="menu_ppe_inspection_root" action="action_ppe_inspection"
+    sequence="10"/>
+
+
+</odoo>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_ergonomics_study_form" model="ir.ui.view">
+            <field name="name">ergonomics.study.form</field>
+            <field name="model">ergonomics.study.stationary.machines</field>
+            <field name="arch" type="xml">
+                <form string="Ergonomics Study">
+                    <header>
+                         <button name="action_pdf_report" string="PDF Report"
+                                type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="project_name" placeholder="Project Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="contractor_name"/>
+                            </group>
+                            <group>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                                <field name="inspection_date"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+
+                            </group>
+                            <group>
+                                <field name="area_inspected"/>
+                                <field name="conducted_by"/>
+                                <field name="machine_type"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Lighting Assessment">
+                                <group>
+                                    <group>
+                                        <field name="lighting_adequate"/>
+                                        <field name="lighting_adequate_comment"/>
+                                        <field name="lighting_adequate_action_by"/>
+                                        <field name="lighting_adequate_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="glare_present"/>
+                                        <field name="glare_present_comment"/>
+                                        <field name="glare_present_action_by"/>
+                                        <field name="glare_present_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="lighting_too_bright"/>
+                                        <field name="lighting_too_bright_comment"/>
+                                        <field name="lighting_too_bright_action_by"/>
+                                        <field name="lighting_too_bright_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="lights_positioned"/>
+                                        <field name="lights_positioned_comment"/>
+                                        <field name="lights_positioned_action_by"/>
+                                        <field name="lights_positioned_action_date"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Environment Assessment">
+                                <group>
+                                    <group>
+                                        <field name="machine_travelling_way"/>
+                                        <field name="machine_travelling_way_comment"/>
+                                        <field name="machine_travelling_way_action_by"/>
+                                        <field name="machine_travelling_way_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="distraction_possible"/>
+                                        <field name="distraction_possible_comment"/>
+                                        <field name="distraction_possible_action_by"/>
+                                        <field name="distraction_possible_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="temperature_issue"/>
+                                        <field name="temperature_issue_comment"/>
+                                        <field name="temperature_issue_action_by"/>
+                                        <field name="temperature_issue_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="ventilation_adequate"/>
+                                        <field name="ventilation_adequate_comment"/>
+                                        <field name="ventilation_adequate_action_by"/>
+                                        <field name="ventilation_adequate_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="fumes_removed"/>
+                                        <field name="fumes_removed_comment"/>
+                                        <field name="fumes_removed_action_by"/>
+                                        <field name="fumes_removed_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="machine_noisy"/>
+                                        <field name="machine_noisy_comment"/>
+                                        <field name="machine_noisy_action_by"/>
+                                        <field name="machine_noisy_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="noise_duration"/>
+                                        <field name="noise_controlled"/>
+                                    </group>
+                                    <group>
+                                        <field name="noise_zoned"/>
+                                        <field name="ear_protection_period"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Operational Position">
+                                <group>
+                                    <group>
+                                        <field name="equipment_height"/>
+                                        <field name="equipment_height_comment"/>
+                                        <field name="equipment_height_action_by"/>
+                                        <field name="equipment_height_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="operator_stand"/>
+                                        <field name="operator_stand_comment"/>
+                                        <field name="operator_stand_action_by"/>
+                                        <field name="operator_stand_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="seating_available"/>
+                                        <field name="seating_available_comment"/>
+                                        <field name="seating_available_action_by"/>
+                                        <field name="seating_available_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="floor_level"/>
+                                        <field name="floor_level_comment"/>
+                                        <field name="floor_level_action_by"/>
+                                        <field name="floor_level_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="operator_slip"/>
+                                        <field name="operator_slip_comment"/>
+                                        <field name="operator_slip_action_by"/>
+                                        <field name="operator_slip_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="rear_visibility"/>
+                                        <field name="rear_visibility_comment"/>
+                                        <field name="rear_visibility_action_by"/>
+                                        <field name="rear_visibility_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="help_out_of_way"/>
+                                        <field name="help_out_of_way_comment"/>
+                                        <field name="help_out_of_way_action_by"/>
+                                        <field name="help_out_of_way_action_date"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Controls">
+                                <group>
+                                    <group>
+                                        <field name="switches_marked"/>
+                                        <field name="switches_marked_comment"/>
+                                        <field name="switches_marked_action_by"/>
+                                        <field name="switches_marked_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="switches_reach"/>
+                                        <field name="switches_reach_comment"/>
+                                        <field name="switches_reach_action_by"/>
+                                        <field name="switches_reach_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="emergency_stop"/>
+                                        <field name="emergency_stop_comment"/>
+                                        <field name="emergency_stop_action_by"/>
+                                        <field name="emergency_stop_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="emergency_stop_feet"/>
+                                        <field name="emergency_stop_feet_comment"/>
+                                        <field name="emergency_stop_feet_action_by"/>
+                                        <field name="emergency_stop_feet_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="levers_marked"/>
+                                        <field name="levers_marked_comment"/>
+                                        <field name="levers_marked_action_by"/>
+                                        <field name="levers_marked_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="knobs_suitable"/>
+                                        <field name="knobs_suitable_comment"/>
+                                        <field name="knobs_suitable_action_by"/>
+                                        <field name="knobs_suitable_action_date"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="levers_accidental"/>
+                                        <field name="levers_accidental_comment"/>
+                                        <field name="levers_accidental_action_by"/>
+                                        <field name="levers_accidental_action_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="foot_pedals"/>
+                                        <field name="foot_pedals_comment"/>
+                                        <field name="foot_pedals_action_by"/>
+                                        <field name="foot_pedals_action_date"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Other &amp; Comments">
+                                <group>
+                                    <field name="other_consideration_1"/>
+                                    <field name="other_consideration_2"/>
+                                    <field name="other_consideration_3"/>
+                                    <field name="other_consideration_4"/>
+                                    <field name="other_consideration_5"/>
+                                </group>
+                                <group>
+                                    <field name="general_comments"/>
+                                </group>
+                            </page>
+
+                            <page string="Signatures">
+                                <group>
+                                    <group>
+                                        <field name="inspector_name"/>
+                                        <field name="inspector_date"/>
+                                        <field name="inspector_signature" widget="image"/>
+                                    </group>
+                                    <group>
+                                        <field name="site_manager_name"/>
+                                        <field name="site_manager_date"/>
+                                        <field name="site_manager_signature" widget="image"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_ergonomics_study_tree" model="ir.ui.view">
+            <field name="name">ergonomics.study.tree</field>
+            <field name="model">ergonomics.study.stationary.machines</field>
+            <field name="arch" type="xml">
+                <tree string="Ergonomics Studies">
+                    <field name="project_name"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="contractor_name"/>
+                    <field name="inspection_date"/>
+                    <field name="conducted_by"/>
+                    <field name="machine_type"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_ergonomics_study_stationary_machines" model="ir.actions.act_window">
+            <field name="name">Ergonomics Studies</field>
+            <field name="res_model">ergonomics.study.stationary.machines</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first ergonomics study
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Items -->
+        <menuitem id="menu_ergonomics_study_stationary_machines_action" name="Ergonomics Study Stationary Machines" parent="menu_cabin_inspection"
+                  action="action_ergonomics_study_stationary_machines" sequence="60"/>
+    </data>
+</odoo>

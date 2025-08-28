@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_overhead_crane_inspection_form" model="ir.ui.view">
+            <field name="name">overhead.crane.daily.inspection.form</field>
+            <field name="model">overhead.crane.daily.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Overhead Crane Daily Inspection">
+                    <header>
+                        <button name="action_pdf_report" string="Print Report"
+                                type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Project Information">
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                            <group string="Inspection Details">
+                                <field name="week_no"/>
+                                <field name="inspection_date"/>
+                            </group>
+                        </group>
+
+                        <group string="Crane Information">
+                            <group>
+                                <field name="location_area_zone"/>
+                                <field name="operator_name"/>
+                                <field name="certificate_expiry_date"/>
+                                <field name="overhead_crane_no"/>
+                            </group>
+                            <group>
+                                <field name="serial_no"/>
+                                <field name="slings_shackles_beams"/>
+                                <field name="serial_nos"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Daily Checkpoints">
+                                <field name="checkpoint_ids">
+                                    <tree editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="checkpoint_description" widget="text"/>
+                                        <field name="saturday"/>
+                                        <field name="sunday"/>
+                                        <field name="monday"/>
+                                        <field name="tuesday"/>
+                                        <field name="wednesday"/>
+                                        <field name="thursday"/>
+                                        <field name="friday"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Approval &amp; Comments">
+                                <group>
+                                    <group string="Checked By">
+                                        <field name="checked_by_operator_name"/>
+                                        <field name="checked_by_signature" widget="image" class="oe_avatar"/>
+                                    </group>
+                                    <group string="Reviewed By">
+                                        <field name="reviewed_by_supervisor_name"/>
+                                        <field name="reviewed_by_signature" widget="image" class="oe_avatar"/>
+                                    </group>
+                                </group>
+                                <group string="Findings &amp; Comments">
+                                    <field name="findings_comments" nolabel="1" widget="text"/>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_overhead_crane_inspection_tree" model="ir.ui.view">
+            <field name="name">overhead.crane.daily.inspection.tree</field>
+            <field name="model">overhead.crane.daily.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Overhead Crane Daily Inspections">
+                    <field name="inspection_date"/>
+                    <field name="week_no"/>
+                    <field name="operating_area"/>
+                    <field name="operator_name"/>
+                    <field name="overhead_crane_no"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_overhead_crane_inspection_search" model="ir.ui.view">
+            <field name="name">overhead.crane.daily.inspection.search</field>
+            <field name="model">overhead.crane.daily.inspection</field>
+            <field name="arch" type="xml">
+                <search string="Overhead Crane Daily Inspections">
+                    <field name="operating_area"/>
+                    <field name="operator_name"/>
+                    <field name="overhead_crane_no"/>
+                    <field name="inspection_date"/>
+                    <field name="week_no"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Operating Area" name="group_operating_area" context="{'group_by': 'operating_area'}"/>
+                        <filter string="Operator" name="group_operator" context="{'group_by': 'operator_name'}"/>
+                        <filter string="Crane No." name="group_crane_no" context="{'group_by': 'overhead_crane_no'}"/>
+                        <filter string="Inspection Date" name="group_date" context="{'group_by': 'inspection_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_overhead_crane_inspection" model="ir.actions.act_window">
+            <field name="name">Overhead Crane Daily Inspections</field>
+            <field name="res_model">overhead.crane.daily.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first overhead crane daily inspection!
+                </p>
+                <p>
+                    Track daily inspections of overhead cranes with comprehensive safety checkpoints.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+
+        <menuitem id="menu_overhead_crane_inspections"
+                  name="Overhead Crane Daily Inspections"
+                  parent="menu_lifting_machinery_root"
+                  action="action_overhead_crane_inspection"
+                  sequence="20"/>
+    </data>
+</odoo>

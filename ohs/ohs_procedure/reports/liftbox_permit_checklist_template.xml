@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <template id="report_lift_box_permit_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .permit-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                                margin-top: 20px;
+                            }
+                            .permit-table td, .permit-table th {
+                                border: 1px solid #000;
+                                padding: 4px;
+                                vertical-align: top;
+                            }
+                            .header-row {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .section-header {
+                                background-color: #e0e0e0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .checkbox-col {
+                                text-align: center;
+                                width: 40px;
+                            }
+                            .signature-section {
+                                margin-top: 10px;
+                            }
+                            .info-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                            }
+                            .info-table td {
+                                border: 1px solid #000;
+                                padding: 5px;
+                            }
+                            .notes-section {
+                                margin-top: 15px;
+                                font-size: 9px;
+                            }
+                            ul {
+                                margin: 0;
+                                padding-left: 15px;
+                            }
+                            .checkbox {
+                                display: inline-block;
+                                width: 12px;
+                                height: 12px;
+                                border: 1px solid #000;
+                                margin-right: 5px;
+                                text-align: center;
+                                font-size: 8px;
+                            }
+                        </style>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">WORKING AT HEIGHTS
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F08(A) LIFT BOX PERMIT CHECKLIST
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                        <table class="info-table">
+                            <tr>
+                                <td style="width: 15%;"><strong>Crane Type</strong></td>
+
+                                <td style="width: 15%;"><strong>Location</strong></td>
+
+                                <td style="width: 15%;"><strong>Workbox No.</strong></td>
+                                <td><strong>Task Description</strong></td>
+                                  <td><strong>Task Duration</strong></td>
+
+                            </tr>
+                            <tr>
+                                 <td style="width: 20%;"><span t-field="doc.crane_type"/></td>
+                                <td style="width: 20%;"><span t-field="doc.location"/></td>
+                                 <td style="width: 15%;"><span t-field="doc.workbox_no"/></td>
+                                <td ><span t-field="doc.task_description"/></td>
+                                <td><span t-field="doc.task_duration"/></td>
+                            </tr>
+                        </table>
+                        </div>
+                        <!-- Main Checklist Table -->
+                        <table class="permit-table">
+                            <tr>
+                                <td colspan="2" class="section-header"><strong>A - Workbox Rigger to Complete</strong></td>
+                                <td class="checkbox-col"><strong>Y / N</strong></td>
+                                <td colspan="2" class="section-header"><strong>B - Crane Operator to Complete</strong></td>
+                                <td class="checkbox-col"><strong>Y / N</strong></td>
+                            </tr>
+
+                            <!-- Slings Section -->
+                            <tr>
+                                <td colspan="2"><strong>Slings:</strong></td>
+                                <td></td>
+                                <td colspan="2">• Pre-start check completed with no faults identified</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.prestart_check">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Four suspension slings with shackles moussed/hammer locked and fittings permanently attached/tagged</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.suspension_slings">✓</t></span>
+                                </td>
+                                <td colspan="2">• Fitted with self-centering controls and automatic brake engagement</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.self_centering_controls">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Safety sling attached from workbox head ring to above the crane hook and shackles moussed</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.safety_sling">✓</t></span>
+                                </td>
+                                <td colspan="2">• Fitted with failsafe positive lockout to prevent free-fall of workbox</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.failsafe_lockout">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Safety latch on crane hook moussed closed</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.safety_latch">✓</t></span>
+                                </td>
+                                <td colspan="2">• Fitted with up-limit switch (anti two block) on hoist motion</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.up_limit_switch">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Work Load Limit (WLL)</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.wll_check">✓</t></span>
+                                </td>
+                                <td colspan="2">• Fitted with down-limit switch if workbox to be lowered below crane supporting surface</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.down_limit_switch">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• High-visibility exterior paint</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.high_visibility_paint">✓</t></span>
+                                </td>
+                                <td colspan="2">• Has a minimum WLL of at least double the total load</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.minimum_wll">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <!-- Safety Harnesses Section -->
+                            <tr>
+                                <td colspan="2"><strong>Safety harnesses:</strong></td>
+                                <td></td>
+                                <td colspan="3" class="section-header">
+                                    <strong style="padding:55px;">Crane Operator</strong>
+                                    Cert. Number: <span t-field="doc.crane_operator_cert"/>
+                                    Signature: <span t-field="doc.crane_operator_signature"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Approved harness/lanyard anchor points</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.harness_anchor_points">✓</t></span>
+                                </td>
+                                <td colspan="3" rowspan="3"></td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Harness &amp; lanyard for each occupant</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.harness_lanyard">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <!-- Identification Plate Section -->
+                            <tr>
+                                <td colspan="2"><strong>Identification plate fitted showing:</strong></td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Work Load Limit (WLL)</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.id_plate_wll">✓</t></span>
+                                </td>
+                                <td colspan="2" class="section-header"><strong>C - Inspection &amp; Safe Work Procedures<br/>Lifting Operations Supervisor to Complete</strong></td>
+                                <td class="checkbox-col"><strong>Y / N</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Tare Mass</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.id_plate_tare_mass">✓</t></span>
+                                </td>
+                                <td colspan="2">• Minimum scheduled crane maintenance current</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.crane_maintenance_current">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">• Identification Number</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.id_plate_number">✓</t></span>
+                                </td>
+                                <td colspan="2">• No more than three occupants in workbox at a time</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.max_three_occupants">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <!-- Rigger Signature Section -->
+                            <tr>
+                                <td colspan="3" class="section-header">
+                                    <strong>Rigger:</strong> <span t-field="doc.rigger_name"/>
+                                    <strong style="padding:55px;">Cert. No.:</strong> <span t-field="doc.rigger_cert_no"/>
+                                    <strong>Signature:</strong> <span t-field="doc.rigger_signature"/>
+                                </td>
+                                <td colspan="2">• Work method statements documented and work team/s briefed</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.work_method_statements">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="3"></td>
+                                <td colspan="2">• Workbox inspection/certification current</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.workbox_certification_current">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="3"></td>
+                                <td colspan="2">• Workbox has been inspected before use</td>
+                                <td class="checkbox-col">
+                                    <span class="checkbox"><t t-if="doc.workbox_inspected_before_use">✓</t></span>
+                                </td>
+                            </tr>
+
+                            <!-- Lifting Supervisor Signature -->
+                            <tr>
+                                <td colspan="3"></td>
+                                <td colspan="3" class="section-header">
+                                    <strong>Lifting Supervisor:</strong> <span t-field="doc.lifting_supervisor_name"/>
+                                    <strong style="padding:55px;">Cert. No.:</strong> <span t-field="doc.lifting_supervisor_cert_no"/>
+                                    <strong>Signature:</strong> <span t-field="doc.lifting_supervisor_signature"/>
+                                </td>
+                            </tr>
+                        </table>
+                          <!-- Footer Information -->
+                            <div class="row" style="margin-top: 38px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                         <div style="page-break-before: always;"></div>
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">WORKING AT HEIGHTS
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F08(A) LIFT BOX PERMIT CHECKLIST
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+                       <div class="yellow-box">
+                            <strong>● Work must not begin until all boxes are marked 'Yes' and each section is signed off. The Crane Operator must keep this permit until the task is finished and then give it to the Supervisor</strong>
+                        </div>
+
+                        <div class="notes-section">
+                            <ul>
+                                <li>This permit is active for duration of the activity or until the configuration/conditions change</li>
+                                <li>Workboxes must not be used if the wind speed exceeds 25km/hr.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Final Sign Off Section -->
+                        <table class="info-table" style="margin-top: 20px;">
+                            <tr>
+                                <td colspan="3" style="background-color: #FFD700; border: 2px solid #000; text-align: center; font-weight: bold; padding: 8px;">
+                                    <strong>D - Workplace Manager or Delegate Sign Off</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 33%; background-color: #C0C0C0; border: 1px solid #000; padding: 5px;">
+                                    <strong>Name:</strong><br/>
+                                    <span t-field="doc.manager_name" style="padding-top: 10px; display: block;"/>
+                                </td>
+                                <td style="width: 34%; background-color: #C0C0C0; border: 1px solid #000; padding: 5px;">
+                                    <strong>Signature:</strong><br/>
+                                    <span t-field="doc.manager_signature" style="padding-top: 10px; display: block;"/>
+                                </td>
+                                <td style="width: 33%; background-color: #C0C0C0; border: 1px solid #000; padding: 5px;">
+                                    <strong>Date:</strong><br/>
+                                    <span t-field="doc.approval_date" style="padding-top: 10px; display: block;"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                         <!-- Footer Information -->
+                            <div class="row" style="margin-top: 338px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

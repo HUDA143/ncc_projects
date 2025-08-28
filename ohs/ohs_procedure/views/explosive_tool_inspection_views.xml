@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_explosive_tool_inspection_form" model="ir.ui.view">
+        <field name="name">explosive.tool.inspection.form</field>
+        <field name="model">explosive.tool.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Explosive Power Tool Inspection">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="inspection_date"/>
+                        </group>
+                        <group string="Contractor Information">
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+
+                            <field name="inspection_date"/>
+                            <field name="inspector_id"/>
+                        </group>
+                        <group>
+                            <field name="signature" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Tool Information">
+                            <group>
+                                <field name="tool_id_no"/>
+                                <field name="equipment_description"/>
+                            </group>
+                        </page>
+
+                        <page string="1st Quarter">
+                            <group>
+                                <field name="q1_deviation"/>
+                                <field name="q1_action"/>
+                                <field name="q1_comments"/>
+                            </group>
+                        </page>
+
+                        <page string="2nd Quarter">
+                            <group>
+                                <field name="q2_deviation"/>
+                                <field name="q2_action"/>
+                                <field name="q2_comments"/>
+                            </group>
+                        </page>
+
+                        <page string="3rd Quarter">
+                            <group>
+                                <field name="q3_deviation"/>
+                                <field name="q3_action"/>
+                                <field name="q3_comments"/>
+                            </group>
+                        </page>
+
+                        <page string="4th Quarter">
+                            <group>
+                                <field name="q4_deviation"/>
+                                <field name="q4_action"/>
+                                <field name="q4_comments"/>
+                            </group>
+                        </page>
+
+                        <page string="Signatures">
+                            <group>
+                                <field name="spot_check_date"/>
+                                <field name="spot_check_initials"/>
+                            </group>
+                            <group>
+                                <field name="compiled_by"/>
+                                <field name="compilation_date"/>
+                                <field name="compiled_signature" widget="image"/>
+                            </group>
+                            <group>
+                                <field name="manager_name"/>
+                                <field name="approval_date"/>
+                                <field name="manager_signature" widget="image"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_explosive_tool_inspection_tree" model="ir.ui.view">
+        <field name="name">explosive.tool.inspection.tree</field>
+        <field name="model">explosive.tool.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Explosive Tool Inspections">
+                <field name="tool_id_no"/>
+                <field name="inspection_date"/>
+                <field name="inspector_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_explosive_tool_inspection_search" model="ir.ui.view">
+        <field name="name">explosive.tool.inspection.search</field>
+        <field name="model">explosive.tool.inspection</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tool_id_no"/>
+                <field name="inspector_id"/>
+                <field name="inspection_date"/>
+            </search>
+        </field>
+    </record>
+
+     <record id="action_window_explosive_tool_inspection" model="ir.actions.act_window">
+        <field name="name">Explosive Tool Inspections</field>
+        <field name="res_model">explosive.tool.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first explosive power tool inspection
+            </p>
+        </field>
+    </record>
+
+     <menuitem id="menu_explosive_tool_inspection" name="Explosive Power Tool Quantity Inspections"
+               parent="menu_machinery_tool_equipment_root" sequence="30" action="action_window_explosive_tool_inspection"/>
+</odoo>

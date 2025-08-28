@@ -1,0 +1,139 @@
+<odoo>
+    <!-- Form View -->
+    <record id="view_pre_commissioning_inspection_form" model="ir.ui.view">
+        <field name="name">pre.commissioning.inspection.form</field>
+        <field name="model">pre.commissioning.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Pre-Commissioning Inspection">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Inspection Details">
+                            <field name="department_site"/>
+                            <field name="inspection_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Checklist Items">
+                            <field name="checklist_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="item_description"/>
+                                    <field name="comments_observation"/>
+                                    <field name="action_by"/>
+                                    <field name="action_date"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Sign-off">
+                            <group>
+                                <group string="Management">
+                                    <field name="management_name"/>
+                                    <field name="management_signature" widget="image"/>
+                                    <field name="management_date"/>
+                                </group>
+                                <group string="Engineering/Technical">
+                                    <field name="engineering_name"/>
+                                    <field name="engineering_signature" widget="image"/>
+                                    <field name="engineering_date"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Safety Engineer">
+                                    <field name="safety_engineer_name"/>
+                                    <field name="safety_engineer_signature" widget="image"/>
+                                    <field name="safety_engineer_date"/>
+                                </group>
+                                <group string="Production">
+                                    <field name="production_name"/>
+                                    <field name="production_signature" widget="image"/>
+                                    <field name="production_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_pre_commissioning_inspection_tree" model="ir.ui.view">
+        <field name="name">pre.commissioning.inspection.tree</field>
+        <field name="model">pre.commissioning.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Pre-Commissioning Inspections">
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="department"/>
+                <field name="inspection_date"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_pre_commissioning_inspection_search" model="ir.ui.view">
+        <field name="name">pre.commissioning.inspection.search</field>
+        <field name="model">pre.commissioning.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Pre-Commissioning Inspection Search">
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="department"/>
+                <field name="inspection_date"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="group_department" context="{'group_by': 'department'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'inspection_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pre_commissioning_inspection" model="ir.actions.act_window">
+        <field name="name">Pre-Commissioning Inspections</field>
+        <field name="res_model">pre.commissioning.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Pre-Commissioning Inspection
+            </p>
+            <p>
+                Track and manage pre-commissioning inspections for new plants, facilities, machinery, and equipment.
+            </p>
+        </field>
+    </record>
+
+
+
+    <menuitem id="menu_pre_commissioning_inspection"
+              name="Pre-Commissioning Inspections Checklist"
+              parent="menu_change_management_root"
+              action="action_pre_commissioning_inspection"
+              sequence="400"/>
+</odoo>

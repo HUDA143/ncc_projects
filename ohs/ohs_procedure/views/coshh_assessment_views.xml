@@ -1,0 +1,217 @@
+<!-- views/coshh_assessment_views.xml -->
+
+<odoo>
+    <record id="view_coshh_assessment_tree" model="ir.ui.view">
+        <field name="name">coshh.assessment.tree</field>
+        <field name="model">coshh.assessment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="assessment_date"/>
+                <field name="substance_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_coshh_assessment_form" model="ir.ui.view">
+        <field name="name">coshh.assessment.form</field>
+        <field name="model">coshh.assessment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="print_report" string="Print Report" type="object" class="oe_highlight"/>
+                    <field name="name" widget="title"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="1. Department">
+                            <group>
+                                <field name="hcs_user_names" placeholder="Names and designation of HCS user"/>
+                                <field name="activity_description" placeholder="Description of Activity"/>
+                            </group>
+                        </page>
+
+                        <page string="2. Hazardous Substance">
+                            <group>
+                                <field name="substance_name"/>
+                                <field name="exposure_limit"/>
+                            </group>
+
+                            <group string="Class of Hazard">
+                                <group>
+                                    <field name="harmful"/>
+                                    <field name="irritant"/>
+                                    <field name="toxic"/>
+                                    <field name="low"/>
+                                    <field name="medium"/>
+                                    <field name="high"/>
+                                    <field name="corrosive"/>
+                                    <field name="highly_flammable"/>
+                                </group>
+                            </group>
+
+                            <group string="Health Effect">
+                                <group>
+                                    <field name="very_toxic"/>
+                                    <field name="carcinogen"/>
+                                    <field name="explosive"/>
+                                    <field name="teratogen"/>
+                                    <field name="mutagen"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <field name="hazard_category"/>
+                            </group>
+                        </page>
+
+                        <page string="3. Use of Hazardous Substance">
+                            <field name="nature_of_use"/>
+                        </page>
+
+                        <page string="4. Exposure Potential">
+                            <group>
+                                <field name="quantity_used"/>
+                                <field name="physical_characteristics"/>
+                                <field name="primary_containment"/>
+                                <field name="frequency_of_use"/>
+                                <field name="overall_exposure_potential"/>
+                            </group>
+                        </page>
+
+                        <page string="5. Risk Assessment">
+                            <group string="Route(s) of contact">
+                                <field name="skin_contact"/>
+                                <field name="eyes_contact"/>
+                                <field name="inhalation"/>
+                                <field name="ingestion"/>
+                                <field name="other_contact"/>
+                            </group>
+                            <group>
+                                <field name="risk_health_assessment"/>
+                            </group>
+                        </page>
+
+                        <page string="6. Precautions">
+                            <group>
+                                <field name="hand_protection"/>
+                                <field name="eye_face_protection"/>
+                                <field name="respiratory_protection"/>
+                                <field name="specialized_clothing"/>
+                                <field name="use_written_protocol"/>
+                                <field name="copy_attached"/>
+                                <field name="other_precautions"/>
+                            </group>
+
+                            <group string="Special storage precautions">
+                                <field name="special_storage"/>
+                            </group>
+
+                            <group string="Disposal">
+                                <field name="disposal_procedure"/>
+                            </group>
+                        </page>
+
+                        <page string="7. Emergency Procedures">
+                            <group string="In case of spillage">
+                                <field name="spillage_procedure"/>
+                            </group>
+
+                            <group string="Other specified emergency procedures">
+                                <field name="other_emergency_procedures"/>
+                            </group>
+
+                            <group>
+                                <field name="first_aid_standard"/>
+                                <field name="first_aid_non_standard"/>
+                            </group>
+                        </page>
+
+                        <page string="8. Information and Training">
+                            <group string="Source of Information">
+                                <field name="info_source_msds"/>
+                                <field name="info_source_other"/>
+                            </group>
+
+                            <group string="Training required">
+                                <field name="training_required"/>
+                            </group>
+                        </page>
+
+                        <page string="9. Final Assessment">
+                            <field name="final_assessment"/>
+                        </page>
+
+                        <page string="10. Action to Implement">
+                            <group>
+                                <field name="monitoring_exposure"/>
+                                <field name="health_surveillance"/>
+                                <field name="workplace_air_monitoring"/>
+                                <field name="other_actions"/>
+                            </group>
+                        </page>
+
+                        <page string="Signatures">
+                            <group string="Assessor">
+                                <field name="assessor_name"/>
+                                <field name="assessor_signature" widget="image" class="oe_avatar"/>
+                                <field name="assessment_date"/>
+                            </group>
+
+                            <group string="Site/Safety Manager">
+                                <field name="site_manager_name"/>
+                                <field name="site_manager_signature" widget="image" class="oe_avatar"/>
+                                <field name="review_date"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action and Menu Items -->
+    <record id="action_coshh_assessment" model="ir.actions.act_window">
+        <field name="name">COSHH Assessments</field>
+        <field name="res_model">coshh.assessment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first COSHH Assessment!
+            </p>
+        </field>
+    </record>
+
+<!--     Menu -->
+    <menuitem id="menu_coshh_main" name="Hazardous Substance Control" parent="job_observation_main_menu" sequence="30"/>
+    <menuitem id="menu_coshh_assessment" name="Coshh Assessment" parent="menu_coshh_main"
+              action="action_coshh_assessment" sequence="10"/>
+</odoo>

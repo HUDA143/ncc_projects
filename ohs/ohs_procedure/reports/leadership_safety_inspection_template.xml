@@ -1,0 +1,1317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="leadership_safety_inspection_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Custom CSS for the report -->
+                        <style>
+
+                            .safety-form {
+                            font-family: Arial, sans-serif;
+                            font-size: 10px;
+                            margin: 0;
+                            padding: 0;
+                            }
+
+                            .form-header {
+                            border: 2px solid #000;
+                            background: #e6f3ff;
+                            padding: 10px;
+                            text-align: center;
+                            position: relative;
+                            margin-bottom: 0;
+                            }
+
+                            .form-header h2 {
+                            margin: 2px 0;
+                            font-size: 12px;
+                            font-weight: bold;
+                            }
+
+                            .form-header h3 {
+                            margin: 2px 0;
+                            font-size: 10px;
+                            }
+
+                            .logo {
+                            position: absolute;
+                            left: 10px;
+                            top: 10px;
+                            width: 50px;
+                            background: #4CAF50;
+                            color: white;
+                            padding: 5px;
+                            text-align: center;
+                            font-weight: bold;
+                            }
+
+                            .company-logo {
+                            position: absolute;
+                            right: 10px;
+                            top: 10px;
+                            width: 80px;
+                            height: 40px;
+                            background: #003366;
+                            color: white;
+                            font-size: 8px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                            }
+
+                            .form-section {
+                            border: 1px solid #000;
+                            border-top: 0;
+                            }
+
+                            .form-row {
+                            display: flex;
+                            border-bottom: 1px solid #000;
+                            min-height: 25px;
+                            }
+
+                            .form-row:last-child {
+                            border-bottom: none;
+                            }
+
+                            .form-field {
+                            border-right: 1px solid #000;
+                            padding: 5px;
+                            display: flex;
+                            align-items: center;
+                            }
+
+                            .form-field:last-child {
+                            border-right: none;
+                            }
+
+                            .form-field label {
+                            font-weight: bold;
+                            margin-right: 5px;
+                            }
+
+                            .orange-bg {
+                            background: #ffcc99;
+                            }
+
+                            .checklist-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 9px;
+                            margin: 0;
+                            }
+
+                            .checklist-table th,
+                            .checklist-table td {
+                            border: 1px solid #000;
+                            padding: 3px 5px;
+                            text-align: left;
+                            vertical-align: top;
+                            }
+
+                            .checklist-table th {
+                            background: #e6f3ff;
+                            font-weight: bold;
+                            text-align: center;
+                            }
+
+                            .item-no {
+                            width: 30px;
+                            text-align: center;
+                            font-weight: bold;
+                            }
+
+                            .description {
+                            width: 400px;
+                            }
+
+                            .checkbox-col {
+                            width: 25px;
+                            text-align: center;
+                            }
+
+                            .comments-col {
+                            width: 150px;
+                            }
+
+                            .observation-section {
+                            display: flex;
+                            min-height: 150px;
+                            border: 1px solid #000;
+                            margin: 5px 0;
+                            }
+
+                            .photo-section {
+                            flex: 1;
+                            border-right: 1px solid #000;
+                            padding: 10px;
+                            text-align: center;
+                            }
+
+                            .risk-matrix-center {
+                            flex: 0 0 120px;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            border-right: 1px solid #000;
+                            padding: 10px;
+                            }
+
+                            .photo-section:last-child {
+                            border-right: none;
+                            }
+
+                            .risk-matrix {
+                            display: inline-block;
+                            border: 1px solid #000;
+                            }
+
+                            .risk-row {
+                            display: flex;
+                            margin: 0;
+                            }
+
+                            .risk-cell {
+                            width: 15px;
+                            height: 15px;
+                            border: 1px solid #000;
+                            margin: 0;
+                            }
+
+                            .risk-green { background: #4CAF50; }
+                            .risk-yellow { background: #FFEB3B; }
+                            .risk-orange { background: #FF9800; }
+                            .risk-red { background: #F44336; }
+
+                            .photo-placeholder {
+                            width: 100%;
+                            height: 80px;
+                            border: 1px dashed #ccc;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #999;
+                            font-size: 12px;
+                            margin: 5px 0;
+                            }
+
+                            .observation-text {
+                            margin-top: 10px;
+                            font-size: 10px;
+                            font-weight: bold;
+                            color: #0066cc;
+                            text-align: left;
+                            }
+
+                            .action-section {
+                            background: #fff2cc;
+                            padding: 10px;
+                            font-weight: bold;
+                            text-align: left;
+                            margin-top: 10px;
+                            }
+
+                            .loss-potential {
+                            background: #ffff99;
+                            padding: 10px;
+                            margin: 10px 0;
+                            border: 1px solid #000;
+                            }
+
+                            .footer-section {
+                            display: flex;
+                            border: 1px solid #000;
+                            margin-top: 10px;
+                            font-size: 9px;
+                            }
+
+                            .footer-field {
+                            flex: 1;
+                            border-right: 1px solid #000;
+                            padding: 5px;
+                            }
+
+                            .footer-field:last-child {
+                            border-right: none;
+                            }
+
+                            .highlighted {
+                            background: #ffff99;
+                            }
+
+                            .page-break {
+                            page-break-after: always;
+                            }
+
+                            .guidelines {
+                            padding: 10px;
+                            font-size: 9px;
+                            line-height: 1.3;
+                            border: 1px solid #000;
+                            border-top: 0;
+                            }
+                             .ohs-discussion-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-family: Arial, sans-serif;
+                        font-size: 11px;
+                        margin: 10px 0;
+                    }
+
+                    .ohs-discussion-table td {
+                        border: 1px solid black;
+                        padding: 6px;
+                        vertical-align: top;
+                    }
+
+                    .section-header {
+                        background-color: #e0e0e0;
+                        font-weight: bold;
+                        text-align: left;
+                        padding: 8px;
+                    }
+
+                    .bullet-cell {
+                        width: 20px;
+                        text-align: left;
+                        font-weight: bold;
+                    }
+
+                    .content-cell {
+                        padding-left: 8px;
+                        line-height: 1.4;
+                    }
+
+                    .description-text {
+                        padding: 8px;
+                        line-height: 1.4;
+                    }
+
+                            .guidelines h4 {
+                            margin: 5px 0;
+                            font-size: 10px;
+                            color: #000080;
+                            }
+
+                            .guidelines ul {
+                            margin: 5px 0;
+                            padding-left: 15px;
+                            }
+
+                            .guidelines li {
+                            margin: 2px 0;
+                            }
+                        </style>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F31 (A)
+                                </h5>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">LEADERSHIP SAFETY
+                                    INSPECTION &amp; WALKTHROUGH FORM
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #D1CECD;border-right: 1px solid black; padding: 8px;">
+                                <strong>Location:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black;flex: 2;  padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #D1CECD; border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="flex: 1; padding: 8px;">
+                                <span t-field="doc.date"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #D1CECD; border-right: 1px solid black; padding: 8px;">
+                                <strong>PERSON LEADING THE INSPECTION:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.inspection_leader"/>
+                            </div>
+                        </div>
+                        <!--                                                                                     -->
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #D1CECD; border-right: 1px solid black; padding: 8px;">
+                                <strong>NAMES OF TEAM:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.team_members"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-12"
+                                 style="background-color: #949392; border-right: 1px solid black; padding: 8px;">
+                                <h5 style="text-align: center; text-decoration: underline;background-color:#949392;">
+                                    LEADERSHIP SAFETY INSPECTION /
+                                    WALKTHROUGH OBSERVATIONS GUIDELINE
+                                </h5>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-12"
+                                 style="background-color:#D1CECD; border-right: 1px solid black; padding: 8px;">
+                                <h6 style="text-align: left;">SITE SAFETY WALK AROUND / VISIBLE FELT LEADERSHIP</h6>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                            <div
+                                    style=" border-right: 1px solid black; padding: 8px;">
+
+                                <p>An area in which leaders/managers can easily be seen by all to actively support the
+                                    OHS
+                                    program by leading a site safety inspection/walkthrough*. OHS site
+                                    inspection/walkthrough
+                                    requires site leader-managers to visit sites to observe OHS activities and discuss
+                                    OHS
+                                    issues with site employees and at the same time conducting an inspection of unsafe
+                                    conditions.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" style="background-color: #D1CECD; color: white;">The Do's</th>
+                                        <th colspan="2" style="background-color: #D1CECD; color: white;">The Don'ts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 5%;">
+                                            <span class="checkbox checked">✓</span>
+                                        </td>
+                                        <td style="width: 45%;">
+                                            Comment on OHS activities, recognize good performance and question areas of
+                                            concern.
+                                        </td>
+                                        <td style="width: 5%;">
+                                            <span class="checkbox">x</span>
+                                        </td>
+                                        <td style="width: 45%;">
+                                            Avoid blaming OHS deficiencies on site-based employees.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="checkbox checked">✓</span>
+                                        </td>
+                                        <td>
+                                            Discuss OHS experience and concerns with site employees, especially issues
+                                            associated with that specific activity.
+                                        </td>
+                                        <td>
+                                            <span class="checkbox">x</span>
+                                        </td>
+                                        <td>
+                                            Avoid making hasty judgments about a cause of a safety problem without
+                                            considering whether it is a planning factor that could have contributed.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="checkbox checked">✓</span>
+                                        </td>
+                                        <td>
+                                            Engage employees and contractors in conversation about importance of OHS to
+                                            the site and learn from them what they think works and what needs to be
+                                            improved.
+                                        </td>
+                                        <td>
+                                            <span class="checkbox">x</span>
+                                        </td>
+                                        <td>
+                                            Avoid making examples of site-based employees, rather offer constructive
+                                            comment during and after the safety inspection / walkthrough.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" class="section-header" style="font-size:20px;font:bold;">What should you observe during the safety
+                                            inspection/walkthrough
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 25%;">
+                                            <strong>Working habits / Competency / Behaviors</strong>
+                                        </td>
+                                        <td style="width: 25%;">
+                                            <strong>Housekeeping / Declaration / Work Environment /Stacking and Storage
+                                                / Signage
+                                            </strong>
+                                        </td>
+                                        <td style="width: 25%;">
+                                            <strong>Communication / Procedures / RA / JSP / PYW / LOTO / Toolbox Talks
+                                            </strong>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Manual Handling &amp; Ergonomics</strong>
+                                        </td>
+                                        <td>
+                                            <strong>Protection / PPE / Work at Heights</strong>
+                                        </td>
+                                        <td>
+                                            <strong>Plant &amp; Equipment &amp; Tools</strong>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Hazards &amp; Hazardous Work</strong>
+                                        </td>
+                                        <td>
+                                            <strong>Fire Protection and Prevention</strong>
+                                        </td>
+                                        <td>
+                                            <strong>SEC Life Saving Rules</strong>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                    <td colspan="4" class="section-header">What should you discuss on the safety inspection/walkthroughs?
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                    <td colspan="4" class="section-header">Discussion should be open and honest. You are there to listen, discuss the issues and gain insight into OHS aspects of
+                                        implementation of the OHS program, including conversations with 4-8 people.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                       <td colspan="3" class="content-cell bullet-point" style="width:95%;">
+                            Talk to the employees about the OHS program and how it is implemented on site.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:95%;">
+                            Find out about any OHS issues that are common, for example tasks been performed (JSP), hazards etc.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:95%;">
+                            Ask how site personnel think OHS could be better improved, particular to the site supervision and management activities.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:55%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:95%;">
+                            Find out what is working well and why.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:85%;">
+                             Record all relevant OHS information that emerges during the site safety <u>walkthrough</u>.
+                        </td>
+                    </tr>
+                                    <tr>
+                                    <td colspan="4" class="section-header" style="font-size:20px">What should you discuss on the safety inspection/walkthroughs?
+                                        </td>
+                                    </tr>
+                                     <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                       <td colspan="3" class="content-cell bullet-point" style="width:95%;">
+                            Once you have completed the safety inspection/walkthrough, you need to assess the information
+                           and the risks and recorded the remedial actions, responsibilities and closeout dates on the back of the form.
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:95%;">
+                           Share the learning’s of your safety inspection/walkthrough with the other leaders, managers and contractors.
+                            There may be department and site specific issues that need addressing.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="bullet-cell" style="width:5%;">•</td>
+                        <td colspan="3" class="content-cell" style="width:95%;">
+                           Thank all involved in providing access and facilitating the site inspection/walkthrough.
+                        </td>
+                    </tr>
+                                    <tr>
+                                    <td colspan="4" class="section-header">It is important to involve supervision and contractors in the site area safety inspection
+                                        and walkthrough and record all observations made.
+                                        </td>
+                                    </tr>
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                            <!-- Footer Information -->
+                            <div class="row" style="margin-top: 38px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                          <div class="page-break"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F31 (A)
+                                </h5>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">LEADERSHIP SAFETY
+                                    INSPECTION &amp; WALKTHROUGH FORM
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/plant_and_facility_safety/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+
+
+                                <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                                    <p>
+                                        <strong>Follow-actions for OHS issues should be specified and recorded for
+                                            implementation by appropriate persons involved with OHS in the location or
+                                            site.
+                                        </strong>
+                                    </p>
+                                </div>
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                             <p>
+                                 <strong>
+                                      Remember that identifying and reporting is as important as reporting on things that must be improved.
+
+                                 </strong>
+                             </p>
+                         </div>
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                                    <p>
+                                        <strong>NOTE:</strong><br/>
+                                       1. Any observation of a violation of the SEC Life Saving Rules must be stopped and actioned immediately
+                                        as it has the potential for a fatality and/or major assets loss. This is a serious breach of a SEC Safety Regulation which must be managed through
+                                        the SEC Human Resources Department or Contractor Disciplinary Code of Practice.
+                                    </p><br></br>
+                                    <p style="padding: 5px;">
+                                        <strong>2. If any other unsafe act or unsafe condition is observed during the safety inspection/
+                                            walkthrough that has the potential to cause an injury to personnel or can result in a major loss to assets,
+                                            the team leader must immediately safely stop the activity and request the immediate supervisor or managers to address and rectify the
+                                            potential high risk observation before the activity is allowed to proceed. Do not walk past it.
+                                        </strong>
+                                    </p>
+                                </div>
+                                <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                                <table class="checklist-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="item-no">Item No.</th>
+                                            <th class="description">Description / Standard</th>
+                                            <th class="checkbox-col">Y</th>
+                                            <th class="checkbox-col">N</th>
+                                            <th class="checkbox-col">NA</th>
+                                            <th class="comments-col">Comments</th>
+                                            <th class="checkbox-col">Photo No.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="item-no">1.1</td>
+                                            <td>Floors, roadways, walkways have been clean and free of dirt or other
+                                                dangers.
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_clean_floors == 'y'">✓</t>
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_clean_floors == 'n'">✓</t>
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_clean_floors == 'na'">✓</t>
+                                            </td>
+                                            <td class="comments-col"></td>
+                                            <td class="checkbox-col"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="item-no">1.1</td>
+                                            <td>Floor openings have been covered with <span class="highlighted">steel
+                                                checkered
+                                            </span> plate with notice "DO NOT REMOVE"
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_floor_openings == 'y'">✓</t>
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_floor_openings == 'n'">✓</t>
+                                            </td>
+                                            <td class="checkbox-col">
+                                                <t t-if="doc.gi_1_1_floor_openings == 'na'">✓</t>
+                                            </td>
+                                            <td class="comments-col"></td>
+                                            <td class="checkbox-col"></td>
+                                        </tr>
+                                        <!-- Add all other checklist items similarly -->
+                                        <!-- This is a shortened version for demonstration -->
+                                    </tbody>
+                                </table>
+                                </div>
+
+                                <div class="footer-section" style="margin-top: 238px;">
+                                    <div class="footer-field">
+                                        <strong>OHS Form<br/>Leadership Safety Inspection &amp; Walkthrough Form<br/>
+                                            Page 2 of 5
+                                        </strong>
+                                    </div>
+                                    <div class="footer-field">
+                                        <strong>Procedure Reference<br/>OHS-PR-09-09-F31(A)
+                                        </strong>
+                                    </div>
+                                    <div class="footer-field">
+                                        <strong>Revision Number<br/>1
+                                        </strong>
+                                    </div>
+                                    <div class="footer-field">
+                                        <strong>Revision Date<br/>Dec. 2024
+                                        </strong>
+                                    </div>
+                                    <div class="footer-field">
+                                        <strong>Approved By<br/>QHSES - MGT
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="page-break"></div>
+
+                          <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F31 (A)
+                                </h5>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">LEADERSHIP SAFETY
+                                    INSPECTION &amp; WALKTHROUGH FORM
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                                <table class="checklist-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="item-no">Item No.</th>
+                                            <th class="description">Description / Standard</th>
+                                            <th class="checkbox-col">Y</th>
+                                            <th class="checkbox-col">N</th>
+                                            <th class="checkbox-col">NA</th>
+                                            <th class="comments-col">Comments</th>
+                                            <th class="checkbox-col">Photo No.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Continue with remaining checklist items -->
+                                        <tr>
+                                            <td class="item-no">2.18</td>
+                                            <td>Are all workers used appropriate uniforms?</td>
+                                            <td class="checkbox-col"></td>
+                                            <td class="checkbox-col"></td>
+                                            <td class="checkbox-col"></td>
+                                            <td class="comments-col"></td>
+                                            <td class="checkbox-col"></td>
+                                        </tr>
+                                        <!-- Add all remaining items -->
+                                    </tbody>
+                                </table>
+
+                                <div style="border: 2px solid #000;  padding: 10px; margin: 10px 0; text-align: center;">
+                                    <h4 style="margin: 0; background: #e6f3ff;color: #000080;">OTHER ITEMS NOT MENTIONED ABOVE:</h4>
+                                </div>
+                     <div style="min-height: 10px; border: 1px solid #000; background: white; margin: 10px 0;"></div>
+                                    <div style="min-height: 10px; border: 1px solid #000; background: white; margin: 10px 0;"></div>
+                                    <div style="min-height: 10px; border: 1px solid #000; background: white; margin: 10px 0;"></div>
+                                    <div style="min-height: 10px; border: 1px solid #000; background: white; margin: 10px 0;"></div>
+                                    <div style="min-height: 10px; border: 1px solid #000; background: white; margin: 10px 0;"></div>
+
+
+                               <table class="loss-potential-table" style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11px; margin: 10px 0;">
+    <tr>
+        <!-- Loss Potential Row -->
+        <td style="background-color: #FFD700; font-weight: bold; padding: 6px; border: 1px solid black; width: 15%;">
+            LOSS POTENTIAL:
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center; width: 28.33%;">
+            ☐ High
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center; width: 28.33%;">
+            ☐ Medium
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center; width: 28.33%;">
+            ☐ Low
+        </td>
+    </tr>
+    <tr>
+        <!-- Action Level Row -->
+        <td style="background-color: #FFD700; font-weight: bold; padding: 6px; border: 1px solid black;">
+            ACTION LEVEL:
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center;">
+            ☐ Immediate
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center;">
+            ☐ 5 Days
+        </td>
+        <td style="border: 1px solid black; padding: 6px; text-align: center;">
+            ☐ 14 Days
+        </td>
+    </tr>
+</table>
+
+
+                                 <!-- Footer Information -->
+                                <div class="row" style="margin-top: 538px;">
+                                    <div class="col-12">
+                                        <table class="table table-bordered"
+                                               style="border: 2px solid black; margin-bottom: 0;">
+                                            <tr>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>OHS Forms</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Procedure Reference</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Revision Number</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Revision Date</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                    Commitment
+                                                </td>
+                                                <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                                <td style="padding: 8px; border: 1px solid black;">1</td>
+                                                <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                    <div class="page-break"></div>
+
+                          <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F31 (A)
+                                </h5>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">LEADERSHIP SAFETY
+                                    INSPECTION &amp; WALKTHROUGH FORM
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+<div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>NSPECTION REPORT</strong>
+                            </div>
+
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>CORRECTION REPORT</strong>
+                            </div>
+
+                        </div>
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Number:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Inspected by:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Corrected by:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                            <!-- Page 5: Additional Observations -->
+                            <div class="safety-form">
+
+                                <!-- Additional Observation Sections -->
+                                <t t-if="len(doc.observation_ids) > 3">
+                                    <t t-foreach="doc.observation_ids[3:]" t-as="observation">
+                                        <div class="observation-section">
+                                            <div class="photo-section">
+                                                <div style="font-size: 12px; font-weight: bold; color: #666; margin-bottom: 5px;">
+                                                    Photo before
+                                                </div>
+                                                <div class="photo-placeholder">
+                                                    <t t-if="observation.photo_before">
+                                                        <img t-att-src="'data:image/png;base64,%s' % observation.photo_before"
+                                                             style="max-width: 100%; max-height: 80px;"/>
+                                                    </t>
+                                                    <t t-else="">PHOTO HERE</t>
+                                                </div>
+                                                <div class="observation-text">
+                                                    OBSERVATION:
+                                                    <br/>
+                                                    <span t-field="observation.description"/>
+                                                </div>
+                                            </div>
+                                            <div class="risk-matrix-center">
+                                                <div class="risk-matrix">
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="photo-section">
+                                                <div style="font-size: 12px; font-weight: bold; color: #666; margin-bottom: 5px;">
+                                                    Photo after
+                                                </div>
+                                                <div class="photo-placeholder">
+                                                    <t t-if="observation.photo_after">
+                                                        <img t-att-src="'data:image/png;base64,%s' % observation.photo_after"
+                                                             style="max-width: 100%; max-height: 80px;"/>
+                                                    </t>
+                                                    <t t-else="">PHOTO HERE</t>
+                                                </div>
+                                                <div class="action-section">
+                                                    ACTION TAKEN:
+                                                    <br/>
+                                                    <span t-field="observation.action_taken"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </t>
+
+                                <!-- Fill remaining space with empty observation sections if needed -->
+                                <t t-if="len(doc.observation_ids) &lt;= 6">
+                                    <t t-foreach="range(6 - len(doc.observation_ids))" t-as="i">
+                                        <div class="observation-section">
+                                            <div class="photo-section">
+                                                <div style="font-size: 12px; font-weight: bold; color: #666; margin-bottom: 5px;">
+                                                    Photo before
+                                                </div>
+                                                <div class="photo-placeholder">PHOTO HERE</div>
+                                                <div class="observation-text">OBSERVATION:<br/>Text here
+                                                </div>
+                                            </div>
+                                            <div class="risk-matrix-center">
+                                                <div class="risk-matrix">
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-red"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                    </div>
+                                                    <div class="risk-row">
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-green"></div>
+                                                        <div class="risk-cell risk-yellow"></div>
+                                                        <div class="risk-cell risk-orange"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="photo-section">
+                                                <div style="font-size: 12px; font-weight: bold; color: #666; margin-bottom: 5px;">
+                                                    Photo after
+                                                </div>
+                                                <div class="photo-placeholder">PHOTO HERE</div>
+                                                <div class="action-section">ACTION TAKEN:<br/>Text here
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </t>
+                                <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+                                <!-- Footer Information -->
+                                <div class="row" style="margin-top: 538px;">
+                                    <div class="col-12">
+                                        <table class="table table-bordered"
+                                               style="border: 2px solid black; margin-bottom: 0;">
+                                            <tr>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>OHS Forms</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Procedure Reference</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Revision Number</strong>
+                                                </td>
+                                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                    <strong>Revision Date</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                    Commitment
+                                                </td>
+                                                <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                                <td style="padding: 8px; border: 1px solid black;">1</td>
+                                                <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

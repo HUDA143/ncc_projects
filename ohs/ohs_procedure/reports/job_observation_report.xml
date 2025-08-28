@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="job_observation_report" model="ir.actions.report">
+        <field name="name">Job Observation Report</field>
+        <field name="model">job.observation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.job_observation_report_template</field>
+        <field name="report_file">ohs_procedure.job_observation_report_template</field>
+        <field name="binding_model_id" ref="model_job_observation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="cabin_inspection_report" model="ir.actions.report">
+        <field name="name">Portable Cabin Inspection Report</field>
+        <field name="model">cabin.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.portable_cabin_inspection_report_template</field>
+        <field name="report_file">ohs_procedure.portable_cabin_inspection_report_template</field>
+        <field name="binding_model_id" ref="model_job_observation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_stacking_storage_inspection" model="ir.actions.report">
+        <field name="name">Stacking jhh Inspection Report</field>
+        <field name="model">storage.inspections</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_stacking_storage</field>
+        <field name="report_file">ohs_procedure.report_stacking_storage</field>
+        <field name="binding_model_id" ref="model_storage_inspections"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="manual_handling_assessment_report" model="ir.actions.report">
+        <field name="name">Manual Handling Assessment Report</field>
+        <field name="model">manual.handling.assessment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.manual_handling_report_template</field>
+        <field name="binding_model_id" ref="model_manual_handling_assessment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+    <record id="action_report_ergonomics_checklist" model="ir.actions.report">
+        <field name="name">Ergonomics Checklist</field>
+        <field name="model">ergonomics.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_ergonomics_checklist</field>
+        <field name="report_file">ohs_procedure.report_ergonomics_checklist</field>
+        <field name="binding_model_id" ref="model_ergonomics_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_ergonomics_study_report" model="ir.actions.report">
+        <field name="name">Ergonomics Study Report</field>
+        <field name="model">ergonomics.study.office</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_ergonomics_study</field>
+        <field name="report_file">ohs_procedure.report_ergonomics_study</field>
+        <field name="binding_model_id" ref="model_ergonomics_study_office"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Action -->
+    <record id="action_ergonomics_study_stationary_machine_report" model="ir.actions.report">
+        <field name="name">Ergonomics Study Report</field>
+        <field name="model">ergonomics.study.stationary.machines</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.ergonomics_study_report_template</field>
+        <field name="report_file">ohs_procedure.ergonomics_study_report_template</field>
+        <field name="binding_model_id" ref="model_ergonomics_study_stationary_machines"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Definition -->
+    <record id="action_report_first_aid_checklist" model="ir.actions.report">
+        <field name="name">First Aid Box Checklist</field>
+        <field name="model">first.aid.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.first_aid_checklist_report</field>
+        <field name="report_file">ohs_procedure.first_aid_checklist_report</field>
+        <field name="binding_model_id" ref="model_first_aid_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_hearing_conservation_survey_report" model="ir.actions.report">
+        <field name="name">Hearing Conservation Survey</field>
+        <field name="model">hearing.conservation.survey</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.hearing_conservation_survey_template</field>
+        <field name="report_file">ohs_procedure.hearing_conservation_survey_template</field>
+        <field name="binding_model_id" ref="model_hearing_conservation_survey"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!--  Report Action  -->
+    <record id="action_report_monthly_stacking_inspection" model="ir.actions.report">
+        <field name="name">Monthly Stacking Inspection</field>
+        <field name="model">monthly.stacking.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_monthly_new_inspection</field>
+        <field name="report_file">ohs_procedure.report_monthly_new_inspection</field>
+        <field name="binding_model_id" ref="model_monthly_stacking_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_ventilation_survey" model="ir.actions.report">
+        <field name="name">Ventilation Survey Report</field>
+        <field name="model">ventilation.survey</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_ventilation_survey</field>
+        <field name="report_file">ohs_procedure.report_ventilation_survey</field>
+        <field name="binding_model_id" ref="model_ventilation_survey"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--    miising one report not done-->
+
+    <record id="action_report_ohs_inspection" model="ir.actions.report">
+        <field name="name">OHS Monthly Safety Inspection Report</field>
+        <field name="model">ohs.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.ohs_inspection_report_template</field>
+        <field name="report_file">ohs_procedure.ohs_inspection_report_template</field>
+        <field name="binding_model_id" ref="model_ohs_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <!-- Report Action -->
+    <record id="hygiene_inspection_report_action" model="ir.actions.report">
+        <field name="name">General Hygiene Inspection Report</field>
+        <field name="model">hygiene.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.hygiene_inspection_report_template</field>
+        <field name="report_file">ohs_procedure.hygiene_inspection_report_template</field>
+        <field name="binding_model_id" ref="model_hygiene_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_safety_inspection_report" model="ir.actions.report">
+        <field name="name">Safety Inspection Report</field>
+        <field name="model">safety.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.safety_inspection_report</field>
+        <field name="report_file">ohs_procedure.safety_inspection_report</field>
+        <field name="binding_model_id" ref="model_safety_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_coshh_assessment" model="ir.actions.report">
+        <field name="name">COSHH Assessment Report</field>
+        <field name="model">coshh.assessment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_coshh_assessment</field>
+        <field name="report_file">ohs_procedure.report_coshh_assessment</field>
+        <field name="binding_model_id" ref="model_coshh_assessment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_report_hsc_inspection" model="ir.actions.report">
+        <field name="name">HSC Inspection Report</field>
+        <field name="model">hsc.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_hsc_inspection_document</field>
+        <field name="report_file">ohs_procedure.report_hsc_inspection_document</field>
+        <field name="binding_model_id" ref="model_hsc_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+<record id="action_report_excavation_inspection" model="ir.actions.report">
+        <field name="name">Excavation Inspection Report</field>
+        <field name="model">excavation.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_excavation_inspection</field>
+        <field name="report_file">ohs_procedure.report_excavation_inspection</field>
+        <field name="binding_model_id" ref="model_excavation_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_weekly_excavation_inspection" model="ir.actions.report">
+        <field name="name">Weekly Excavation Integrity Inspection</field>
+        <field name="model">weekly.excavation.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_excavation_inspection_document</field>
+        <field name="report_file">ohs_procedure.report_excavation_inspection_document</field>
+        <field name="binding_model_id" ref="model_excavation_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_leadership_safety_inspection_report" model="ir.actions.report">
+        <field name="name">Safety Inspection Report</field>
+        <field name="model">leadership.safety.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.leadership_safety_inspection_report_template</field>
+        <field name="report_file">ohs_procedure.leadership_safety_inspection_report_template</field>
+        <field name="binding_model_id" ref="model_leadership_safety_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_fire_equipment_inspection_report" model="ir.actions.report">
+        <field name="name">Fire Fighting Equipment Inspection</field>
+        <field name="model">fire.equipment.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.fire_equipment_inspection_report_template</field>
+        <field name="report_file">ohs_procedure.fire_equipment_inspection_report_template</field>
+        <field name="binding_model_id" ref="model_fire_equipment_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_scba_inspection_report" model="ir.actions.report">
+            <field name="name">SCBA Inspection Report</field>
+            <field name="model">scba.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.scba_inspection_report_template</field>
+            <field name="report_file">ohs_procedure.scba_inspection_report_template</field>
+            <field name="binding_model_id" ref="model_scba_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+     <record id="action_report_ppe_inspection" model="ir.actions.report">
+            <field name="name">Monthly PPE Inspection Report</field>
+            <field name="model">ppe.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_ppe_inspection</field>
+            <field name="report_file">ohs_procedure.report_ppe_inspection</field>
+            <field name="binding_model_id" ref="model_ppe_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+     <record id="action_report_weekly_ppe_inspection" model="ir.actions.report">
+            <field name="name">Weekly PPE Inspection Report</field>
+            <field name="model">weekly.ppe.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_weekly_ppe_inspection</field>
+            <field name="report_file">ohs_procedure.report_weekly_ppe_inspection</field>
+            <field name="binding_model_id" ref="model_weekly_ppe_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_ohs_inspection_matrix" model="ir.actions.report">
+        <field name="name"> Register Inspection Matrix</field>
+        <field name="model">ohs.inspection.matrix</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_ohs_inspection_matrix</field>
+        <field name="report_file">ohs_procedure.report_ohs_inspection_matrix</field>
+        <field name="binding_model_id" ref="model_ohs_inspection_matrix"/>
+        <field name="binding_type">report</field>
+    </record>
+   <!-- Report Action -->
+    <record id="action_report_confined_space_assessment" model="ir.actions.report">
+        <field name="name">Confined Space Assessment Report</field>
+        <field name="model">confined.space.assessment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_confined_space_assessment_template</field>
+        <field name="report_file">ohs_procedure.report_confined_space_assessment_template</field>
+        <field name="print_report_name">'Confined Space Assessment - %s' % (object.location or '')</field>
+        <field name="binding_model_id" ref="model_confined_space_assessment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_change_management" model="ir.actions.report">
+        <field name="name">Management of Change Form Report</field>
+        <field name="model">change.management</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_change_management_template</field>
+        <field name="report_file">ohs_procedure.report_change_management_template</field>
+        <field name="print_report_name">'Management of Change - %s' % (object.proposed_change_title or '')</field>
+        <field name="binding_model_id" ref="model_change_management"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_pre_commissioning_inspection" model="ir.actions.report">
+        <field name="name">Pre-Commissioning Inspection Checklist</field>
+        <field name="model">pre.commissioning.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_pre_commissioning_inspection</field>
+        <field name="report_file">ohs_procedure.report_pre_commissioning_inspection</field>
+        <field name="binding_model_id" ref="model_pre_commissioning_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_pre_startup_safety" model="ir.actions.report">
+        <field name="name">Pre-Startup Safety Review Report</field>
+        <field name="model">pre.startup.safety</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_pre_startup_safety_template</field>
+        <field name="report_file">ohs_procedure.report_pre_startup_safety_template</field>
+        <field name="binding_model_id" ref="model_pre_startup_safety"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="report_estimated_costs_benefits" model="ir.actions.report">
+            <field name="name">Estimated Costs and Benefits Form - B</field>
+            <field name="model">estimated.costs.benefits</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.estimated_costs_benefits_template</field>
+            <field name="report_file">ohs_procedure.estimated_costs_benefits_template</field>
+            <field name="binding_model_id" ref="model_estimated_costs_benefits"/>
+            <field name="binding_type">report</field>
+    </record>
+     <record id="action_electrical_guarding_report" model="ir.actions.report">
+        <field name="name">Electrical Guarding Checklist</field>
+        <field name="model">electrical.guarding.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.electrical_guarding_report_template</field>
+        <field name="report_file">ohs_procedure.electrical_guarding_report_template</field>
+        <field name="binding_model_id" ref="model_electrical_guarding_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_intrinsic_safe_inspection" model="ir.actions.report">
+        <field name="name">Intrinsically Safe Equipment Inspection</field>
+        <field name="model">intrinsic.safe.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_inspection</field>
+        <field name="report_file">ohs_procedure.report_inspection</field>
+        <field name="print_report_name">'OHS-PR-09-11-F07 (A) - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_intrinsic_safe_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_earth_leakage_inspection" model="ir.actions.report">
+            <field name="name">Earth Leakage Inspection Report</field>
+            <field name="model">earth.leakage.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_earth_leakage_inspection</field>
+            <field name="report_file">ohs_procedure.report_earth_leakage_inspection</field>
+            <field name="binding_model_id" ref="model_earth_leakage_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_equipment_inspection" model="ir.actions.report">
+            <field name="name">Electrically Driven Equipment Inspections</field>
+            <field name="model">equipment.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_equipment_inspection</field>
+            <field name="report_file">ohs_procedure.report_equipment_inspection</field>
+            <field name="binding_model_id" ref="model_equipment_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_generator_inspection" model="ir.actions.report">
+            <field name="name">Generator Inspection Report</field>
+            <field name="model">generator.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_generator_inspection</field>
+            <field name="report_file">ohs_procedure.report_generator_inspection</field>
+            <field name="binding_model_id" ref="model_generator_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_safety_harness_inspection" model="ir.actions.report">
+        <field name="name">Monthly Safety Harness Inspection</field>
+        <field name="model">safety.harness.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_safety_harness_inspection</field>
+        <field name="report_file">ohs_procedure.report_safety_harness_inspection</field>
+        <field name="print_report_name">'Monthly Safety Harness Inspection - %s' % (object.project_name)</field>
+        <field name="binding_model_id" ref="model_safety_harness_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_scaffolding_inspection" model="ir.actions.report">
+        <field name="name">Scaffolding Inspection Register</field>
+        <field name="model">scaffolding.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.scaffolding_inspection_report_document</field>
+        <field name="report_file">ohs_procedure.scaffolding_inspection_report_document</field>
+        <field name="binding_model_id" ref="model_scaffolding_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_mewp_inspection" model="ir.actions.report">
+        <field name="name">MEWP Inspection Report</field>
+        <field name="model">mewp.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_mewp_inspection</field>
+        <field name="report_file">ohs_procedure.report_mewp_inspection</field>
+        <field name="binding_model_id" ref="model_mewp_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_lift_box_permit" model="ir.actions.report">
+        <field name="name">Lift Box Permit Checklist</field>
+        <field name="model">lift.box.permit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_lift_box_permit_template</field>
+        <field name="report_file">ohs_procedure.report_lift_box_permit_template</field>
+        <field name="binding_model_id" ref="model_lift_box_permit"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_ladder_inspection" model="ir.actions.report">
+        <field name="name">Portable ladder inspection</field>
+        <field name="model">ladder.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_ladder_inspection</field>
+        <field name="report_file">ohs_procedure.report_ladder_inspection</field>
+        <field name="binding_model_id" ref="model_ladder_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_report_fixed_ladder_checklist" model="ir.actions.report">
+        <field name="name">Fixed Ladder Checklist</field>
+        <field name="model">fixed.ladder.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_fixed_ladder_checklist</field>
+        <field name="report_file">ohs_procedure.report_fixed_ladder_checklist</field>
+        <field name="binding_model_id" ref="model_fixed_ladder_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_report_weekly_scaffold_inspection" model="ir.actions.report">
+            <field name="name">Weekly Scaffold Inspection</field>
+            <field name="model">weekly.scaffold.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_weekly_scaffold_inspection</field>
+            <field name="report_file">ohs_procedure.report_weekly_scaffold_inspection</field>
+            <field name="binding_model_id" ref="model_weekly_scaffold_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    <record id="action_lifting_machinery_inspection_report" model="ir.actions.report">
+            <field name="name">Monthly Lifting Machinery Inspection</field>
+            <field name="model">lifting.machinery.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.lifting_machinery_inspection_report</field>
+            <field name="report_file">ohs_procedure.lifting_machinery_inspection_report</field>
+            <field name="binding_model_id" ref="model_lifting_machinery_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_overhead_crane_inspection_report" model="ir.actions.report">
+            <field name="name">Overhead Crane Daily Inspection</field>
+            <field name="model">overhead.crane.daily.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.overhead_crane_inspection_report</field>
+            <field name="report_file">ohs_procedure.overhead_crane_inspection_report</field>
+            <field name="binding_model_id" ref="model_overhead_crane_daily_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_forklift_inspection_report" model="ir.actions.report">
+            <field name="name">forklift.inspection.report</field>
+            <field name="model">forklift.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_forklift_inspection</field>
+            <field name="report_file">ohs_procedure.report_forklift_inspection</field>
+            <field name="binding_model_id" ref="model_forklift_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_wire_rope_inspection" model="ir.actions.report">
+            <field name="name">Wire Rope Inspection Report</field>
+            <field name="model">wire.rope.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_wire_rope_inspection</field>
+            <field name="report_file">ohs_procedure.report_wire_rope_inspection</field>
+            <field name="binding_model_id" ref="model_wire_rope_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_fiber_rope_inspection" model="ir.actions.report">
+        <field name="name">Fiber Rope Inspection Report</field>
+        <field name="model">fiber.rope.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_fiber_rope_inspection</field>
+        <field name="report_file">ohs_procedure.report_fiber_rope_inspection</field>
+        <field name="binding_model_id" ref="model_fiber_rope_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+     <record id="action_chain_sling_inspection_report" model="ir.actions.report">
+        <field name="name">Chain Sling Inspection Report</field>
+        <field name="model">chain.sling.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_chain_sling_inspection</field>
+        <field name="report_file">ohs_procedure.report_chain_sling_inspection</field>
+        <field name="binding_model_id" ref="model_chain_sling_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_chain_block_inspection_report" model="ir.actions.report">
+        <field name="name">Chain Block Inspection Report</field>
+        <field name="model">chain.block.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_chain_block_inspection</field>
+        <field name="report_file">ohs_procedure.report_chain_block_inspection</field>
+        <field name="binding_model_id" ref="model_chain_block_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_hydraulic_jack_inspection_report" model="ir.actions.report">
+        <field name="name">Hydraulic Jack Inspection Report</field>
+        <field name="model">hydraulic.jack.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_hydraulic_jack_inspection</field>
+        <field name="report_file">ohs_procedure.report_hydraulic_jack_inspection</field>
+        <field name="binding_model_id" ref="model_hydraulic_jack_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+     <record id="action_mobile_crane_inspection_report" model="ir.actions.report">
+        <field name="name">Mobile Crane Inspection Report</field>
+        <field name="model">mobile.crane.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_mobile_crane_inspection</field>
+        <field name="report_file">ohs_procedure.report_mobile_crane_inspection</field>
+        <field name="binding_model_id" ref="model_mobile_crane_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+     <record id="crane_inspection_report_action" model="ir.actions.report">
+            <field name="name">Crane Inspection Report</field>
+            <field name="model">crane.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.crane_inspection_report_template</field>
+            <field name="report_file">ohs_procedure.crane_inspection_report_template</field>
+            <field name="binding_model_id" ref="model_crane_inspection"/>
+        </record>
+    <record id="action_report_mancage_inspection" model="ir.actions.report">
+        <field name="name">Man Cage Inspection Report</field>
+        <field name="model">mancage.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_mancage_inspection</field>
+        <field name="report_file">ohs_procedure.report_mancage_inspection</field>
+        <field name="binding_model_id" ref="model_mancage_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_forklift_daily_inspection_report" model="ir.actions.report">
+            <field name="name">forklift.daily.inspection.report</field>
+            <field name="model">forklift.daily.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_forklift_daily_inspection</field>
+            <field name="report_file">ohs_procedure.report_forklift_daily_inspection</field>
+            <field name="binding_model_id" ref="model_forklift_daily_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    <record id="action_report_machine_guard_checklist" model="ir.actions.report">
+        <field name="name">Machine Guard Checklist</field>
+        <field name="model">machine.guard.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_machine_guard_checklist</field>
+        <field name="report_file">ohs_procedure.report_machine_guard_checklist</field>
+        <field name="binding_model_id" ref="model_machine_guard_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_report_hand_tool_inspection" model="ir.actions.report">
+        <field name="name">Hand Tool Inspection Report</field>
+        <field name="model">hand.tool.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_hand_tool_inspection</field>
+        <field name="report_file">ohs_procedure.report_hand_tool_inspection</field>
+        <field name="binding_model_id" ref="model_hand_tool_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="report_action_explosive_tool_inspection" model="ir.actions.report">
+        <field name="name">Explosive Tool Inspection Report</field>
+        <field name="model">explosive.tool.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_explosive_tool_inspection</field>
+        <field name="report_file">ohs_procedure.report_explosive_tool_inspection</field>
+        <field name="binding_model_id" ref="model_explosive_tool_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_pneumatic_equipment_inspection" model="ir.actions.report">
+        <field name="name">Pneumatic Equipment Quarterly Inspection</field>
+        <field name="model">pneumatic.equipment.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_pneumatic_inspection</field>
+        <field name="report_file">ohs_procedure.report_pneumatic_inspection</field>
+        <field name="binding_model_id" ref="model_pneumatic_equipment_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <!-- Report Action -->
+    <record id="action_report_pressure_vessel_inspection" model="ir.actions.report">
+        <field name="name">Pressure Vessel (Gas And Air) Inspection</field>
+        <field name="model">pressure.vessel.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_pressure_vessel_inspection</field>
+        <field name="report_file">ohs_procedure.report_pressure_vessel_inspection</field>
+        <field name="binding_model_id" ref="model_pressure_vessel_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_pressure_vessel_record_report" model="ir.actions.report">
+        <field name="name">Pressure Vessel Record Inspection Report</field>
+        <field name="model">pressure.vessel.record.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.pressure_vessel_report_template</field>
+        <field name="report_file">ohs_procedure.pressure_vessel_report_template</field>
+        <field name="binding_model_id" ref="model_pressure_vessel_record_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+     <record id="action_report_air_compressor_checklist" model="ir.actions.report">
+            <field name="name">Air Compressor Checklist</field>
+            <field name="model">air.compressor.checklist</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_air_compressor_checklist</field>
+            <field name="report_file">ohs_procedure.report_air_compressor_checklist</field>
+            <field name="binding_model_id" ref="model_air_compressor_checklist"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    <record id="action_report_mobile_compressor_inspection" model="ir.actions.report">
+            <field name="name">Mobile Compressor Daily Inspection</field>
+            <field name="model">mobile.compressor.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_mobile_compressor_inspection</field>
+            <field name="report_file">ohs_procedure.report_mobile_compressor_inspection</field>
+            <field name="binding_model_id" ref="model_mobile_compressor_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+    <record id="action_report_gas_welding_inspection" model="ir.actions.report">
+        <field name="name">Gas Welding and Cutting Inspection</field>
+        <field name="model">gas.welding.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_gas_welding_inspection</field>
+        <field name="report_file">ohs_procedure.report_gas_welding_inspection</field>
+        <field name="binding_model_id" ref="model_gas_welding_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_medical_oxygen_inspection" model="ir.actions.report">
+        <field name="name">Medical Oxygen Inspection Report</field>
+        <field name="model">medical.oxygen.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_medical_oxygen_inspection</field>
+        <field name="report_file">ohs_procedure.report_medical_oxygen_inspection</field>
+        <field name="binding_model_id" ref="model_medical_oxygen_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_fuel_driven_inspection" model="ir.actions.report">
+        <field name="name">Fuel Driven Inspection Report</field>
+        <field name="model">fuel.driven.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_fuel_driven_inspection</field>
+        <field name="report_file">ohs_procedure.report_fuel_driven_inspection</field>
+        <field name="binding_model_id" ref="model_fuel_driven_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_vehicle_checklist" model="ir.actions.report">
+        <field name="name">Vehicle Checklist Report</field>
+        <field name="model">vehicle.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ohs_procedure.report_vehicle_checklist</field>
+        <field name="report_file">ohs_procedure.report_vehicle_checklist</field>
+        <field name="binding_model_id" ref="model_vehicle_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_electrical_inspection" model="ir.actions.report">
+            <field name="name">Elaectrical Inspection Report</field>
+            <field name="model">electrical.inspection</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ohs_procedure.report_electrical_inspection</field>
+            <field name="report_file">ohs_procedure.report_electrical_inspection</field>
+            <field name="binding_model_id" ref="model_electrical_inspection"/>
+            <field name="binding_type">report</field>
+        </record>
+</odoo>

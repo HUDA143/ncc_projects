@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HSC Inspection Form View -->
+    <record id="view_hsc_inspection_form" model="ir.ui.view">
+        <field name="name">hsc.inspection.form</field>
+        <field name="model">hsc.inspection</field>
+        <field name="arch" type="xml">
+            <form string="HSC Inspection">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report"
+                            type="object"  class="btn-primary"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="project_name"/>
+                            <field name="project_type"/>
+                            <field name="operating_area"/>
+                            <field name="contractor_names"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Personnel">
+                            <field name="manager"/>
+                            <field name="coordinator"/>
+                            <field name="designation"/>
+                            <field name="area_inspected"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Inspector Information">
+                            <field name="inspector_name"/>
+                            <field name="designation_inspector"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="date_of_inspection"/>
+                            <field name="re_inspection_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Items">
+                            <field name="inspection_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="item_no"/>
+<!--                                    <field name="section"/>-->
+                                    <field name="areas_of_concern"/>
+                                    <field name="yes"/>
+                                    <field name="no"/>
+                                    <field name="action_date"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Signatures">
+                            <group>
+                                <group string="Signatures">
+                                    <field name="hsc_coordinator_signature"/>
+                                    <field name="inspector_signature"/>
+                                    <field name="manager_signature"/>
+                                </group>
+                                <group string="Dates">
+                                    <field name="coordinator_date"/>
+                                    <field name="inspector_date"/>
+                                    <field name="manager_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- HSC Inspection Tree View -->
+    <record id="view_hsc_inspection_tree" model="ir.ui.view">
+        <field name="name">hsc.inspection.tree</field>
+        <field name="model">hsc.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="HSC Inspections">
+                <field name="project_name"/>
+                <field name="contractor_names"/>
+                <field name="inspector_name"/>
+                <field name="date_of_inspection"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- HSC Inspection Search View -->
+    <record id="view_hsc_inspection_search" model="ir.ui.view">
+        <field name="name">hsc.inspection.search</field>
+        <field name="model">hsc.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Search HSC Inspections">
+                <field name="project_name"/>
+                <field name="contractor_names"/>
+                <field name="inspector_name"/>
+                <field name="date_of_inspection"/>
+                <group expand="0" string="Group By">
+                    <filter string="Inspector" name="inspector" domain="[]" context="{'group_by':'inspector_name'}"/>
+                    <filter string="Inspection Date" name="inspection_date" domain="[]" context="{'group_by':'date_of_inspection'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hsc_inspection" model="ir.actions.act_window">
+        <field name="name">HSC Inspections</field>
+        <field name="res_model">hsc.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first HSC Inspection
+            </p>
+            <p>
+                Hazardous Substance Control inspections help ensure workplace safety
+                by systematically checking compliance with safety standards.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_hsc_inspections" name="Flammable Liquid Chemical Store Inspection" parent="menu_coshh_main"
+              action="action_hsc_inspection" sequence="20"/>
+</odoo>

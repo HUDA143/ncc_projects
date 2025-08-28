@@ -1,0 +1,615 @@
+<odoo>
+     <template id="report_mobile_compressor_inspection">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <style>
+                                .inspection-table {
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                    font-size: 10px;
+                                    margin-bottom: 10px;
+                                }
+                                .inspection-table th, .inspection-table td {
+                                    border: 1px solid black;
+                                    padding: 4px;
+                                    text-align: center;
+                                    vertical-align: middle;
+                                }
+                                .header-table {
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                    margin-bottom: 15px;
+                                    font-size: 11px;
+                                }
+                                .header-table td {
+                                    border: 1px solid black;
+                                    padding: 8px;
+                                    vertical-align: top;
+                                }
+                                .section-header {
+                                    background-color: #f0f0f0;
+                                    font-weight: bold;
+                                    text-align: left;
+                                }
+                                .item-description {
+                                    text-align: left;
+                                    width: 35%;
+                                }
+                                .day-column {
+                                    width: 8%;
+                                }
+                                .comment-column {
+                                    width: 25%;
+                                    text-align: left;
+                                }
+                                .fit-for-use {
+                                    font-weight: bold;
+                                }
+                                .signature-section {
+                                    margin-top: 20px;
+                                }
+                                .spot-check-table {
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                    margin-top: 20px;
+                                    font-size: 11px;
+                                }
+                                .spot-check-table td {
+                                    border: 1px solid black;
+                                    padding: 8px;
+                                }
+                            </style>
+                               <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border-right: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h4 style="margin-top: 10px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY</h4>
+                                <h5 style="margin-top: 5px;">OHS-PR-09-10-F10 (A) AIR COMPRESSOR CHECKLIST</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border-left: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                        <!-- Project Information Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+                            <div class="col-1" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+
+                            <table class="header-table">
+                                <tr>
+                                    <td style="width: 20%;background-color:#DCDCDA"><strong>OPERATOR NAME:</strong></td>
+                                    <td style="width: 25%;"><t t-esc="o.operator_name or ''"/></td>
+                                    <td style="width: 20%;background-color:#DCDCDA"><strong>COMPRESSOR NUMBER:</strong></td>
+                                    <td style="width: 35%;"><t t-esc="o.compressor_number or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color:#DCDCDA"><strong>DATE:</strong></td>
+                                    <td><t t-esc="o.inspection_date or ''"/></td>
+                                    <td style="background-color:#DCDCDA"><strong>WEEK ENDING:</strong></td>
+                                    <td><t t-esc="o.week_ending or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color:#DCDCDA"><strong>HOUR METER READING:</strong></td>
+                                    <td><t t-esc="o.hour_meter_reading or ''"/></td>
+                                    <td style="background-color:#DCDCDA"><strong>TYPE:</strong></td>
+                                    <td><t t-esc="o.compressor_type or ''"/></td>
+                                </tr>
+                            </table>
+
+                            <!-- Note -->
+                            <p style="font-size: 10px;border: 1px solid black; margin-bottom: 10px;">
+                                <strong>NB:</strong> 1. All the items under each step in the "ITEMS TO BE CHECKED" column must be checked by the driver on a daily basis.<br/>
+                                2. Indicate in the column under each day <strong>"OK"</strong> or <strong>"DEF"</strong> or <strong>N/A</strong>. If any of the items are defective, the vehicle MAY NOT BE USED until the defect is corrected, and the checklist is signed by the Manager or Supervisor.
+                            </p>
+
+                            <!-- Main Inspection Table -->
+                            <table class="inspection-table">
+                                <thead>
+                                    <tr style="background-color:#EBB81E;">
+                                        <th colspan="2" class="section-header">EXTERNAL INSPECTION (External evaluation / visual inspection only)</th>
+                                        <th class="day-column"><strong>SUN</strong></th>
+                                        <th class="day-column"><strong>MON</strong></th>
+                                        <th class="day-column"><strong>TUE</strong></th>
+                                        <th class="day-column"><strong>WED</strong></th>
+                                        <th class="day-column"><strong>THU</strong></th>
+                                        <th class="day-column"><strong>FRI</strong></th>
+                                        <th class="day-column"><strong>SAT</strong></th>
+                                        <th class="comment-column"><strong>COMMENT</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1.</td>
+                                        <td class="item-description">Tyre pressure (Check valves and outer wall damage)</td>
+                                        <td><t t-esc="o.tyre_pressure_sun or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_mon or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_tue or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_wed or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_thu or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_fri or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_sat or ''"/></td>
+                                        <td><t t-esc="o.tyre_pressure_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2.</td>
+                                        <td class="item-description">Wheel nuts/wheel hubs</td>
+                                        <td><t t-esc="o.wheel_nuts_sun or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_mon or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_tue or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_wed or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_thu or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_fri or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_sat or ''"/></td>
+                                        <td><t t-esc="o.wheel_nuts_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3.</td>
+                                        <td class="item-description">Grease nipples (Check for grease on all joints as well)</td>
+                                        <td><t t-esc="o.grease_nipples_sun or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_mon or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_tue or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_wed or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_thu or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_fri or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_sat or ''"/></td>
+                                        <td><t t-esc="o.grease_nipples_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4.</td>
+                                        <td class="item-description">Oil leaks</td>
+                                        <td><t t-esc="o.oil_leaks_sun or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_mon or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_tue or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_wed or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_thu or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_fri or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_sat or ''"/></td>
+                                        <td><t t-esc="o.oil_leaks_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.</td>
+                                        <td class="item-description">Doors/covers working, guards no damage</td>
+                                        <td><t t-esc="o.doors_covers_sun or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_mon or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_tue or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_wed or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_thu or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_fri or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_sat or ''"/></td>
+                                        <td><t t-esc="o.doors_covers_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6.</td>
+                                        <td class="item-description">Gauges working / Red line mark in place?</td>
+                                        <td><t t-esc="o.gauges_sun or ''"/></td>
+                                        <td><t t-esc="o.gauges_mon or ''"/></td>
+                                        <td><t t-esc="o.gauges_tue or ''"/></td>
+                                        <td><t t-esc="o.gauges_wed or ''"/></td>
+                                        <td><t t-esc="o.gauges_thu or ''"/></td>
+                                        <td><t t-esc="o.gauges_fri or ''"/></td>
+                                        <td><t t-esc="o.gauges_sat or ''"/></td>
+                                        <td><t t-esc="o.gauges_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7.</td>
+                                        <td class="item-description">Ignition working/starter</td>
+                                        <td><t t-esc="o.ignition_sun or ''"/></td>
+                                        <td><t t-esc="o.ignition_mon or ''"/></td>
+                                        <td><t t-esc="o.ignition_tue or ''"/></td>
+                                        <td><t t-esc="o.ignition_wed or ''"/></td>
+                                        <td><t t-esc="o.ignition_thu or ''"/></td>
+                                        <td><t t-esc="o.ignition_fri or ''"/></td>
+                                        <td><t t-esc="o.ignition_sat or ''"/></td>
+                                        <td><t t-esc="o.ignition_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8.</td>
+                                        <td class="item-description">Air couplings working, hose couplings working.</td>
+                                        <td><t t-esc="o.air_couplings_sun or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_mon or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_tue or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_wed or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_thu or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_fri or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_sat or ''"/></td>
+                                        <td><t t-esc="o.air_couplings_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9.</td>
+                                        <td class="item-description">Damage to hoses, breakers, etc.</td>
+                                        <td><t t-esc="o.hose_damage_sun or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_mon or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_tue or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_wed or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_thu or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_fri or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_sat or ''"/></td>
+                                        <td><t t-esc="o.hose_damage_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10.</td>
+                                        <td class="item-description">Battery terminal clean</td>
+                                        <td><t t-esc="o.battery_terminal_sun or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_mon or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_tue or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_wed or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_thu or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_fri or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_sat or ''"/></td>
+                                        <td><t t-esc="o.battery_terminal_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11.</td>
+                                        <td class="item-description">Other</td>
+                                        <td><t t-esc="o.other_sun or ''"/></td>
+                                        <td><t t-esc="o.other_mon or ''"/></td>
+                                        <td><t t-esc="o.other_tue or ''"/></td>
+                                        <td><t t-esc="o.other_wed or ''"/></td>
+                                        <td><t t-esc="o.other_thu or ''"/></td>
+                                        <td><t t-esc="o.other_fri or ''"/></td>
+                                        <td><t t-esc="o.other_sat or ''"/></td>
+                                        <td><t t-esc="o.other_comment or ''"/></td>
+                                    </tr>
+
+                                    <!-- Fluid Levels Section -->
+                                    <tr style="text-align: left;">
+                                        <th colspan="10" class="section-header">FLUID LEVELS</th>
+                                    </tr>
+                                    <tr>
+                                        <td>12.</td>
+                                        <td class="item-description">Diesel level</td>
+                                        <td><t t-esc="o.diesel_level_sun or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_mon or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_tue or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_wed or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_thu or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_fri or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_sat or ''"/></td>
+                                        <td><t t-esc="o.diesel_level_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>13.</td>
+                                        <td class="item-description">Transmission fluid level</td>
+                                        <td><t t-esc="o.transmission_fluid_sun or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_mon or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_tue or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_wed or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_thu or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_fri or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_sat or ''"/></td>
+                                        <td><t t-esc="o.transmission_fluid_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>14.</td>
+                                        <td class="item-description">Engine oil level</td>
+                                        <td><t t-esc="o.engine_oil_sun or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_mon or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_tue or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_wed or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_thu or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_fri or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_sat or ''"/></td>
+                                        <td><t t-esc="o.engine_oil_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15.</td>
+                                        <td class="item-description">Breaker oil bottle level.</td>
+                                        <td><t t-esc="o.breaker_oil_sun or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_mon or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_tue or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_wed or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_thu or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_fri or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_sat or ''"/></td>
+                                        <td><t t-esc="o.breaker_oil_comment or ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>16.</td>
+                                        <td class="item-description">Battery water level.</td>
+                                        <td><t t-esc="o.battery_water_sun or ''"/></td>
+                                        <td><t t-esc="o.battery_water_mon or ''"/></td>
+                                        <td><t t-esc="o.battery_water_tue or ''"/></td>
+                                        <td><t t-esc="o.battery_water_wed or ''"/></td>
+                                        <td><t t-esc="o.battery_water_thu or ''"/></td>
+                                        <td><t t-esc="o.battery_water_fri or ''"/></td>
+                                        <td><t t-esc="o.battery_water_sat or ''"/></td>
+                                        <td><t t-esc="o.battery_water_comment or ''"/></td>
+                                    </tr>
+
+                                    <!-- Others Section -->
+                                    <tr style="text-align: left;">
+                                        <th colspan="10" class="section-header">OTHERS</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                        <td style="height: 30px;"></td>
+                                    </tr>
+
+                                    <!-- Fit for Use -->
+                                    <tr>
+                                        <td colspan="2" class="fit-for-use">FIT FOR USE - YES / NO</td>
+                                        <td><t t-esc="o.fit_for_use_sun or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_mon or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_tue or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_wed or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_thu or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_fri or ''"/></td>
+                                        <td><t t-esc="o.fit_for_use_sat or ''"/></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- Date of Inspection -->
+                                    <tr>
+                                        <td colspan="2" class="fit-for-use">DATE OF INSPECTION:</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- Operator Signature -->
+                                    <tr>
+                                        <td colspan="2" class="fit-for-use">SIGNATURE: OPERATOR:</td>
+                                       <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+
+                                    </tr>
+
+                                    <!-- Supervisor Signature -->
+                                    <tr>
+                                        <td colspan="2" class="fit-for-use">SIGNATURE: SUPERVISOR:</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Spot Check Section -->
+                            <div style="page-break-inside: avoid;">
+                                <h5 style="text-align: center; margin-top: 30px; margin-bottom: 15px;">SPOT CHECK</h5>
+                                <table class="spot-check-table">
+                                    <tr>
+                                        <td style="width: 20%;"><strong>Checked by Name:</strong></td>
+                                        <td style="width: 25%;"><t t-esc="o.spot_check_name or ''"/></td>
+                                        <td style="width: 15%;"><strong>Designation:</strong></td>
+                                        <td style="width: 20%;"><t t-esc="o.spot_check_designation or ''"/></td>
+                                        <td style="width: 10%;"><strong>Date:</strong></td>
+                                        <td style="width: 10%;"><t t-esc="o.spot_check_date or ''"/></td>
+                                        <td style="width: 15%;"><strong>Signature:</strong></td>
+                                        <td style="width: 15%;">
+                                            <t t-if="o.spot_check_signature">
+                                                <img t-att-src="image_data_uri(o.spot_check_signature)" style="max-height: 35px; max-width: 100px;"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+
+                            <div class="row" style="margin-top: 140px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+     </template>
+</odoo>

@@ -1,0 +1,543 @@
+<odoo>
+    <template id="report_ventilation_survey">
+       <t t-call="web.html_container">
+                 <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                <div class="page" style="font-family: Arial, sans-serif; font-size: 12px;">
+                    <style>
+                        .header-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 15px;
+                        }
+                        .header-table td {
+                            padding: 5px;
+                            vertical-align: top;
+                        }
+                        .survey-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 10px;
+                            margin-bottom: 15px;
+                        }
+                        .survey-table th, .survey-table td {
+                            border: 1px solid #000;
+                            padding: 5px;
+                        }
+                        .survey-table th {
+                            background-color: #f2f2f2;
+                            text-align: center;
+                        }
+                        .signature-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                        }
+                        .signature-table td {
+                            padding: 5px;
+                            vertical-align: top;
+                        }
+                        .footer-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            font-size: 10px;
+                        }
+                        .footer-table td {
+                            padding: 3px;
+                            vertical-align: top;
+                        }
+                        .category-header {
+                            background-color: #e6e6e6;
+                            font-weight: bold;
+                        }
+                    </style>
+
+                    <!-- Header -->
+                   <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                <h4 style="margin-top: 5px;">OHS-PR-09-09-F30 (A) VENTILATION SURVEY (INTERNAL)</h4>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                    <!-- Project Information -->
+                    <div class="row mt-4" style="border: 1px solid black;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.departments"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                     <div class="row" style="border: 1px solid black; margin-top:30px;">
+                    <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Location:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.location"/>
+                            </div>
+                    <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Survey Date:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.survey_date"/>
+                            </div>
+                     </div>
+
+
+                    <!-- Description -->
+                     <div class="row" style="border: 1px solid black; border-top: none;">
+<!--                    <div style="margin-bottom: 15px; border: 1px solid #000; padding: 5px;">-->
+                        <p>Ventilation should be adequate in all areas so that the air breathed by employees does not endanger their health. Where a health hazard exists appropriate and adequate extraction systems must be provided to ensure the safety of employees. If this is not possible adequate PPE such as respiratory equipment of a type that reduces the exposure of the employee to a safe level.</p>
+                        <p><strong>Note:</strong> Ventilation survey shall be conducted annually or as per needed requirement.</p>
+                    </div>
+
+                    <!-- Survey Items -->
+                    <table class="survey-table">
+                        <thead>
+                            <tr>
+                                <th width="20%">ITEM OBSERVED</th>
+                                <th width="25%">OBSERVATION COMMENT</th>
+                                <th width="25%">RECOMMENDATION</th>
+                                <th width="15%">ACTION BY</th>
+                                <th width="15%">DATE COMPLETED</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Irritating Fumes -->
+                            <tr class="category-header">
+                                <td colspan="5">IRRITATING FUMES</td>
+                            </tr>
+                            <t t-foreach="doc.survey_line_ids.filtered(lambda l: l.category == 'irritating_fumes')" t-as="line">
+                                <tr>
+                                    <td><t t-esc="line.item_observed"/></td>
+                                    <td><t t-esc="line.observation_comment"/></td>
+                                    <td><t t-esc="line.recommendation"/></td>
+                                    <td><t t-esc="line.action_by.name"/></td>
+                                    <td><t t-esc="line.date_completed"/></td>
+                                </tr>
+                            </t>
+
+                            <!-- Dusts -->
+                            <tr class="category-header">
+                                <td colspan="5">DUSTS</td>
+                            </tr>
+                            <t t-foreach="doc.survey_line_ids.filtered(lambda l: l.category == 'dusts')" t-as="line">
+                                <tr>
+                                    <td><t t-esc="line.item_observed"/></td>
+                                    <td><t t-esc="line.observation_comment"/></td>
+                                    <td><t t-esc="line.recommendation"/></td>
+                                    <td><t t-esc="line.action_by.name"/></td>
+                                    <td><t t-esc="line.date_completed"/></td>
+                                </tr>
+                            </t>
+
+                             <!-- Mists or Vapours -->
+                             <tr class="category-header">
+                                <td colspan="5">MISTS OR VAPOURS</td>
+                            </tr>
+                            <t t-foreach="doc.survey_line_ids.filtered(lambda l: l.category == 'mists_vapours')" t-as="line">
+                                <tr>
+                                    <td><t t-esc="line.item_observed"/></td>
+                                    <td><t t-esc="line.observation_comment"/></td>
+                                    <td><t t-esc="line.recommendation"/></td>
+                                    <td><t t-esc="line.action_by.name"/></td>
+                                    <td><t t-esc="line.date_completed"/></td>
+                                </tr>
+                            </t>
+
+                            <!-- Gasses -->
+                             <tr class="category-header">
+                                <td colspan="5">GASSES</td>
+                            </tr>
+                            <t t-foreach="doc.survey_line_ids.filtered(lambda l: l.category == 'gasses')" t-as="line">
+                                <tr>
+                                    <td><t t-esc="line.item_observed"/></td>
+                                    <td><t t-esc="line.observation_comment"/></td>
+                                    <td><t t-esc="line.recommendation"/></td>
+                                    <td><t t-esc="line.action_by.name"/></td>
+                                    <td><t t-esc="line.date_completed"/></td>
+                                </tr>
+                            </t>
+
+                            <!-- Systems -->
+                             <tr class="category-header">
+                                <td colspan="5">SYSTEMS</td>
+                            </tr>
+                            <t t-foreach="doc.survey_line_ids.filtered(lambda l: l.category == 'systems')" t-as="line">
+                                <tr>
+                                    <td><t t-esc="line.item_observed"/></td>
+                                    <td><t t-esc="line.observation_comment"/></td>
+                                    <td><t t-esc="line.recommendation"/></td>
+                                    <td><t t-esc="line.action_by.name"/></td>
+                                    <td><t t-esc="line.date_completed"/></td>
+                                </tr>
+                            </t>
+
+                        </tbody>
+                    </table>
+                    <div class="row mt-3">
+                            <table class="col-12">
+                                <table class="table table-bordered"
+                                       style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:70px;">
+                                    <tr>
+                                        <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Procedure Reference</td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Revision Number</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">Ventilation Survey</td>
+                                        <td class="text-center">
+                                            <span t-field="doc.procedure_reference"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_number"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_date"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.approved_by"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                           </table>
+                    </div>
+
+
+                     <div style="page-break-before: always;"></div>
+
+
+                     <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                <h4 style="margin-top: 5px;">OHS-PR-09-09-F30 (A) VENTILATION SURVEY (INTERNAL)</h4>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                    <!-- Second page header information -->
+                    <div class="row mt-4" style="border: 1px solid black;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.departments"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                     <div class="row" style="border: 1px solid black; margin-top:30px;">
+                    <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Location:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.location"/>
+                            </div>
+                    <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Survey Date:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.survey_date"/>
+                            </div>
+                     </div>
+
+                    <!-- Other Observations Section -->
+                    <table class="table table-bordered survey-table">
+                        <thead>
+                            <tr>
+                                <th width="20%">ITEM OBSERVED</th>
+                                <th width="25%">OBSERVATION COMMENT</th>
+                                <th width="25%">RECOMMENDATION</th>
+                                <th width="15%">ACTION BY</th>
+                                <th width="15%">DATE COMPLETED</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-header">
+                                <td colspan="5">OTHER OBSERVATIONS</td>
+                            </tr>
+                            <!-- Add rows for other observations if needed -->
+                            <tr>
+                                <td style="height: 50px;">&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                            </tr>
+                            <tr>
+                                <td style="height: 50px;">&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                            </tr>
+                            <tr>
+                                <td style="height: 50px;">&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                                <td>&#160;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Signature Section -->
+                    <div class="row mt-4" style="border: 1px solid ;">
+                            <div class="col-2"
+                                 style="border: 1px solid ; padding: 8px;">
+                                <strong>CONDUCTED BY NAME:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid ; padding: 8px;">
+                                <span t-field="doc.conducted_by"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid ; padding: 8px;">
+                                <strong>SITE MANAGER</strong><br/>
+                                        <span style="font-size: 8px;">NAME</span><br/>
+                                        <strong>SIGNATURE</strong>
+                            </div>
+                                                <div class="col-4" style="padding: 8px; border: 1px solid ;">
+                                <span t-field="doc.site_manager_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid ;">
+                                <strong>Date</strong>
+                            </div>
+                            <div class="col-4" style="border: 1px solid ;">
+                                <span t-field="doc.survey_date"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid black;">
+                                <strong>Date</strong><br/>
+                            </div>
+                            <div class="col-4">
+                                <span t-field="doc.survey_date"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid ;">
+                                <strong>Signature</strong>
+                            </div>
+                            <div class="col-4" style="border: 1px solid ;">
+                                <span t-field="doc.conducted_by_signature"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid ;">
+                                <strong>Signature</strong><br/>
+                            </div>
+                            <div class="col-4" style="padding: 8px; border: 1px solid ;">
+                                <span t-field="doc.site_manager_signature"/>
+                            </div>
+                        </div>
+                    <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                    <!-- Footer table -->
+                    <div class="row mt-3">
+                            <table class="col-12">
+                                <table class="table table-bordered"
+                                       style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top: 50px;">
+                                    <tr>
+                                        <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Procedure Reference</td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Revision Number</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">Ventilation Survey</td>
+                                        <td class="text-center">
+                                            <span t-field="doc.procedure_reference"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_number"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_date"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.approved_by"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                           </table>
+                    </div>
+
+                </div>
+            </t>
+                 </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ncc_project_dashboard_tree" model="ir.ui.view">
+        <field name="name">ncc.project.dashboard.tree</field>
+        <field name="model">ncc.project.dashboard</field>
+        <field name="arch" type="xml">
+            <tree string="Project HSE Performance - KPI (Leading &amp; Lagging Indicators)" create="0" edit="0" decoration-bf="need_bf_decoration == True">
+                <field name="pjt_year" column_invisible="1"/>
+                <field name="ncc_project_id" invisible="1"/>
+                <field name="is_first_record" column_invisible="1"/>
+                <field name="need_bf_decoration" column_invisible="1"/>
+                <field name="dash_main_title" nolabel="1" invisible="is_first_record == False"/>
+                <field name="dashboard_title" nolabel="1"/>
+                <field name="january_month"/>
+                <field name="february_month"/>
+                <field name="march_month"/>
+                <field name="april_month"/>
+                <field name="may_month"/>
+                <field name="june_month"/>
+                <field name="july_month"/>
+                <field name="august_month"/>
+                <field name="september_month"/>
+                <field name="october_month"/>
+                <field name="november_month"/>
+                <field name="december_month"/>
+                <button name="open_project_remarks" string="Remarks" type="object" class="oe_highlight" invisible="is_first_record == False"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ncc_project_dashboard_filter" model="ir.ui.view">
+        <field name="name">ncc.project.dashboard.search</field>
+        <field name="model">ncc.project.dashboard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ncc_project_id"/>
+                <field name="dash_main_title"/>
+                <field name="dashboard_title"/>
+                <group expand="0" string="Group By">
+                    <filter string="Year" name="ncc_project_year" context="{'group_by': 'pjt_year'}"/>
+                    <filter string="Project" name="ncc_project_title" context="{'group_by': 'ncc_project_id'}"/>
+<!--                    <filter name="dash_title" string="Title" context="{'group_by':'dash_main_title'}"/>-->
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ncc_project_dashboard" model="ir.actions.act_window">
+        <field name="name">Project HSE Performance - KPI (Leading &amp; Lagging Indicators)"</field>
+        <field name="res_model">ncc.project.dashboard</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_ncc_project_dashboard_tree"/>
+        <field name="context">{'search_default_ncc_project_year': 1,'search_default_ncc_project_title': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            </p>
+        </field>
+    </record>
+</odoo>

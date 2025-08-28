@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_manning_level_form" model="ir.ui.view">
+         <field name="name">manning.level.line.form</field>
+         <field name="model">manning.level.line</field>
+        <field name="arch" type="xml">
+            <form string="Manning Level">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="month_sel" required="1"/>
+                        </group>
+                        <group>
+                             <field name="pjt_year" readonly="1"/>
+                            <field name="ncc_project_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Manhours &amp; ManPower">
+                        <group string="Manhours">
+                            <field name="manhours_ncc"/>
+                            <field name="manhours_subcon"/>
+                            <field name="total_manhours" readonly="1" style="font-weight:bold;"/>
+                            <field name="total_managers_site"/>
+                            <field name="total_supervisors_site"/>
+                        </group>
+                        <group string="ManPower">
+                            <field name="manpower_ncc"/>
+                            <field name="manpower_subcon"/>
+                            <field name="total_manpower" readonly="1" style="font-weight:bold;"/>
+                            <field name="total_engineers_site"/>
+                        </group>
+                    </group>
+                    <group string="HSE Staff on site">
+                        <group>
+                            <field name="ncc_hse_staff"/>
+                            <field name="subcon_hse_staff"/>
+                            <field name="total_hse_staff_site" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                        <group>
+                            <field name="ncc_hired_hse_staff"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

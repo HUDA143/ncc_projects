@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_chain_sling_inspection_tree" model="ir.ui.view">
+        <field name="name">chain.sling.inspection.tree</field>
+        <field name="model">chain.sling.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Chain Sling Inspections">
+                <field name="inspection_date"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="inspector_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_chain_sling_inspection_form" model="ir.ui.view">
+        <field name="name">chain.sling.inspection.form</field>
+        <field name="model">chain.sling.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Chain Sling Inspection">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="inspection_date"/>
+                        </group>
+                        <group string="Contractor Information">
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Lines">
+                            <field name="inspection_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="id_no"/>
+                                    <field name="department_location"/>
+                                    <field name="twisted_stretched_bent"/>
+                                    <field name="nicked_gouged_cracked"/>
+                                    <field name="inter_link_side_barrel_wear"/>
+                                    <field name="distorted_damaged_master_links"/>
+                                    <field name="distorted_damaged_coupling_links"/>
+                                    <field name="distorted_damaged_attachments"/>
+                                    <field name="spread_throat_opening"/>
+                                    <field name="cracked_nicked_chaffed"/>
+                                    <field name="wear_eye_clevis_saddle"/>
+                                    <field name="side_bending"/>
+                                    <field name="general_condition"/>
+                                    <field name="wear_pin_threads"/>
+                                    <field name="maximum_mass_load"/>
+                                    <field name="accepted_rejected"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Comments &amp; Signatures">
+                            <group>
+                                <field name="fault_comments" placeholder="Comments for ID No (Fault)"/>
+                            </group>
+
+                            <group>
+                                <group string="Inspector">
+                                    <field name="inspector_name"/>
+                                    <field name="inspector_signature" widget="image" class="oe_avatar"/>
+                                    <field name="inspector_date"/>
+                                </group>
+                                <group string="Site Manager">
+                                    <field name="site_manager_name"/>
+                                    <field name="site_manager_signature" widget="image" class="oe_avatar"/>
+                                    <field name="site_manager_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_chain_sling_inspection" model="ir.actions.act_window">
+        <field name="name">Chain Sling Inspections</field>
+        <field name="res_model">chain.sling.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Chain Sling Inspection
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_chain_sling_inspection" name="Chain Sling Inspections"
+              parent="menu_lifting_machinery_root" action="action_chain_sling_inspection" sequence="60"/>
+</odoo>

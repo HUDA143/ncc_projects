@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="safety_inspection_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .safety-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                            }
+                            .safety-table th, .safety-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                text-align: left;
+                                vertical-align: top;
+                            }
+                            .safety-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                            }
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                            }
+                            .instruction-box {
+                                border: 2px solid black;
+                                padding: 10px;
+                                margin: 10px 0;
+                                background-color: #f9f9f9;
+                            }
+                            .section-header {
+                                background-color: #e0e0e0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .check-mark {
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .photo-section {
+                                border: 1px solid black;
+                                padding: 10px;
+                                margin: 10px 0;
+                                min-height: 200px;
+                            }
+                        </style>
+<div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F04 (A) PORTA-CABIN INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+
+                        <!-- Instructions -->
+                        <div class="instruction-box">
+                            <strong>Instruction:</strong><br/>
+                            Place next ✔ to each item that is satisfactory. Place <strong>X</strong> next to items with deficiencies.
+                            Mark deficiencies in CORRECTIVE ACTION section. Once corrected, record Corrective Action and Date next to item.
+                            If item is not applicable, place <strong>NA</strong>.
+                        </div>
+
+                        <div class="instruction-box">
+                            <strong>Note:</strong><br/>
+                            This MONTHLY checklist is to identify minimum Health &amp; Safety conditions on site and should not limit
+                            awareness to other health and safety hazards at the jobsite.
+                        </div>
+
+                        <!-- Main Checklist Table -->
+                        <table class="safety-table">
+                            <tr>
+                                <th class="section-header" colspan="3">1. SITE (Porta Cabin)</th>
+                                <th class="section-header" colspan="3">2. Facility Security and Public Safety</th>
+                            </tr>
+                            <tr>
+                                <td>A.</td>
+                                <td>Safety Officer/Safety Representative</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_safety_officer == 'check'">✔</span>
+                                    <span t-if="doc.site_safety_officer == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_safety_officer == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>A.</td>
+                                <td>Site Perimeter Fence</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_perimeter_fence == 'check'">✔</span>
+                                    <span t-if="doc.facility_perimeter_fence == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_perimeter_fence == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>B.</td>
+                                <td>Project Management Organogram</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_project_organogram == 'check'">✔</span>
+                                    <span t-if="doc.site_project_organogram == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_project_organogram == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>B.</td>
+                                <td>Warning Signs (PPE, No Trespassing, etc.)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_warning_signs == 'check'">✔</span>
+                                    <span t-if="doc.facility_warning_signs == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_warning_signs == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>C.</td>
+                                <td>First Aid Facilities/Boxes Accessible</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_first_aid == 'check'">✔</span>
+                                    <span t-if="doc.site_first_aid == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_first_aid == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>C.</td>
+                                <td>Access Control / Employees &amp; Vehicles/ID Cards</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_access_control == 'check'">✔</span>
+                                    <span t-if="doc.facility_access_control == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_access_control == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D.</td>
+                                <td>Approved Project Safety Plan</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_safety_plan == 'check'">✔</span>
+                                    <span t-if="doc.site_safety_plan == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_safety_plan == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>D.</td>
+                                <td>Travel/Access ways (unobstructed and maintained)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_travel_ways == 'check'">✔</span>
+                                    <span t-if="doc.facility_travel_ways == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_travel_ways == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>E.</td>
+                                <td>Copy of Company Health &amp; Safety Program/ Files &amp; MSDS's</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_health_program == 'check'">✔</span>
+                                    <span t-if="doc.site_health_program == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_health_program == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>E.</td>
+                                <td>Adequate Lighting for Site and Public</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_lighting == 'check'">✔</span>
+                                    <span t-if="doc.facility_lighting == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_lighting == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>F.</td>
+                                <td>Safety Notice Board (Safety Posters / Regulatory Notices/Incident Stats etc.)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_notice_board == 'check'">✔</span>
+                                    <span t-if="doc.site_notice_board == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_notice_board == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>F.</td>
+                                <td>Necessary Detours, Canopies, Sidewalks</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_detours == 'check'">✔</span>
+                                    <span t-if="doc.facility_detours == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_detours == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>G.</td>
+                                <td>Emergency Phone Numbers Posted</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_emergency_numbers == 'check'">✔</span>
+                                    <span t-if="doc.site_emergency_numbers == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_emergency_numbers == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>G.</td>
+                                <td>Traffic Control Plan / Necessary Traffic Details</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_traffic_control == 'check'">✔</span>
+                                    <span t-if="doc.facility_traffic_control == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_traffic_control == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H.</td>
+                                <td>Training Records including Tool Box Safety Meeting Records/RA's/JSA'/SWMS</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_training_records == 'check'">✔</span>
+                                    <span t-if="doc.site_training_records == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_training_records == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>H.</td>
+                                <td>Excavations/Holes - protected by barriers/barricades/Marked covers</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_excavations == 'check'">✔</span>
+                                    <span t-if="doc.facility_excavations == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_excavations == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>I.</td>
+                                <td>Fire Extinguishers</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_fire_extinguishers == 'check'">✔</span>
+                                    <span t-if="doc.site_fire_extinguishers == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_fire_extinguishers == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>I.</td>
+                                <td>Guardrails &gt; 6 feet high</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_guardrails == 'check'">✔</span>
+                                    <span t-if="doc.facility_guardrails == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_guardrails == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>J.</td>
+                                <td>Evacuation Plan</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.site_evacuation_plan == 'check'">✔</span>
+                                    <span t-if="doc.site_evacuation_plan == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.site_evacuation_plan == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>J.</td>
+                                <td>Visitor Controls (Signs, Visitor PPE, etc.)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.facility_visitor_controls == 'check'">✔</span>
+                                    <span t-if="doc.facility_visitor_controls == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.facility_visitor_controls == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- PPE and Housekeeping Section -->
+                        <table class="safety-table">
+                            <tr>
+                                <th class="section-header" colspan="3">3. PPE</th>
+                                <th class="section-header" colspan="3">4. Housekeeping</th>
+                            </tr>
+                            <tr>
+                                <td>A.</td>
+                                <td>Hard Hats AT ALL TIMES</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_hard_hats == 'check'">✔</span>
+                                    <span t-if="doc.ppe_hard_hats == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_hard_hats == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>A.</td>
+                                <td>Exits and Access ways: Maintained / Unobstructed</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_exits == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_exits == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_exits == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>B.</td>
+                                <td>Safety Glasses (goggles for liquids)<br/>Double eye protection for grinding, welding etc.</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_safety_glasses == 'check'">✔</span>
+                                    <span t-if="doc.ppe_safety_glasses == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_safety_glasses == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>B.</td>
+                                <td>Trash Receptacles: Adequate Number / Maintained</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_trash_receptacles == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_trash_receptacles == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_trash_receptacles == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>C.</td>
+                                <td>Hand Protection</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_hand_protection == 'check'">✔</span>
+                                    <span t-if="doc.ppe_hand_protection == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_hand_protection == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>C.</td>
+                                <td>Materials Stacking and Storage/Lay Down Area</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_materials_storage == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_materials_storage == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_materials_storage == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D.</td>
+                                <td>Foot Protection</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_foot_protection == 'check'">✔</span>
+                                    <span t-if="doc.ppe_foot_protection == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_foot_protection == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>D.</td>
+                                <td>Projecting Nails</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_projecting_nails == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_projecting_nails == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_projecting_nails == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>E.</td>
+                                <td>Hearing Protection</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_hearing_protection == 'check'">✔</span>
+                                    <span t-if="doc.ppe_hearing_protection == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_hearing_protection == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>E.</td>
+                                <td>Trash Piles</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_trash_piles == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_trash_piles == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_trash_piles == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>F.</td>
+                                <td>Protective Coveralls/Aprons (Chemical or Flame Resistant)<br/>Arc Flash CAT 2 &amp; CAT 4</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_coveralls == 'check'">✔</span>
+                                    <span t-if="doc.ppe_coveralls == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_coveralls == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>F.</td>
+                                <td>Enclosed Trash Chutes (&gt; 20 feet high)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_trash_chutes == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_trash_chutes == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_trash_chutes == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>G.</td>
+                                <td>Visibility Vests</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_visibility_vests == 'check'">✔</span>
+                                    <span t-if="doc.ppe_visibility_vests == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_visibility_vests == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>G.</td>
+                                <td>Toilet /Rest Facilities (adequate number)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_toilet_facilities == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_toilet_facilities == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_toilet_facilities == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H.</td>
+                                <td>Approved Life Jackets (work over water)</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.ppe_life_jackets == 'check'">✔</span>
+                                    <span t-if="doc.ppe_life_jackets == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.ppe_life_jackets == 'na'"><strong>NA</strong></span>
+                                </td>
+                                <td>H.</td>
+                                <td>Contractors' Responsibilities</td>
+                                <td class="check-mark">
+                                    <span t-if="doc.housekeeping_contractor_responsibilities == 'check'">✔</span>
+                                    <span t-if="doc.housekeeping_contractor_responsibilities == 'x'"><strong>X</strong></span>
+                                    <span t-if="doc.housekeeping_contractor_responsibilities == 'na'"><strong>NA</strong></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Corrective Actions Section -->
+                        <table class="safety-table" style="margin-top: 20px;">
+                            <tr>
+                                <th style="width: 10%;">NO.</th>
+                                <th style="width: 60%;">CORRECTIVE ACTION</th>
+                                <th style="width: 15%;">ACTION BY</th>
+                                <th style="width: 15%;">CLOSEOUT DATE</th>
+                            </tr>
+                            <t t-if="doc.corrective_action_ids">
+                                <t t-foreach="doc.corrective_action_ids" t-as="action">
+                                    <tr>
+                                        <td><span t-esc="action.sequence"/></td>
+                                        <td><span t-field="action.corrective_action"/></td>
+                                        <td><span t-field="action.action_by"/></td>
+                                        <td><span t-field="action.closeout_date"/></td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td>1.A</td>
+                                    <td>(Ex) Approved safety officer was assigned on the project site.</td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                            </t>
+                        </table>
+
+                        <!-- Approvals Section -->
+                        <table class="safety-table" style="margin-top: 20px;">
+                            <tr>
+                                <th style="width: 15%;">APPROVALS</th>
+                                <th style="width: 25%;">NAME</th>
+                                <th style="width: 25%;">DESIGNATION</th>
+                                <th style="width: 15%;">DATE</th>
+                                <th style="width: 20%;">SIGNATURE</th>
+                            </tr>
+                            <tr>
+                                <td><strong>PREPARED By:</strong></td>
+                                <td><span t-field="doc.prepared_by"/></td>
+                                <td><span t-field="doc.prepared_designation"/></td>
+                                <td><span t-field="doc.prepared_date"/></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>VERIFIED By:</strong></td>
+                                <td><span t-field="doc.verified_by"/></td>
+                                <td><span t-field="doc.verified_designation"/></td>
+                                <td><span t-field="doc.verified_date"/></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>APPROVED By:</strong></td>
+                                <td><span t-field="doc.approved_by"/></td>
+                                <td><span t-field="doc.approved_designation"/></td>
+                                <td><span t-field="doc.approved_date"/></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                        <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:150px;">
+                                        <tr>
+                                            <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Revision Number
+                                            </td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                        <!-- Page Break for Correction Report -->
+                        <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F04 (A) PORTA-CABIN INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+
+                        <!-- Correction Report Header -->
+                        <table class="header-table">
+                            <tr>
+                                <td><strong>Operating Area:</strong><br/><span t-field="doc.operating_area"/></td>
+                                <td><strong>Department:</strong><br/><span t-field="doc.department"/></td>
+                                <td rowspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>Project Name:</strong><br/><span t-field="doc.project_name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contractor Name:</strong><br/><span t-field="doc.contractor_name"/></td>
+                                <td><strong>Project Type:</strong><br/><span t-field="doc.project_type"/></td>
+                                <td><strong>Contract No.:</strong><br/><span t-field="doc.contract_no"/></td>
+                            </tr>
+                        </table>
+
+                        <h3 style="text-align: center; margin: 20px 0;">CORRECTION REPORT</h3>
+
+                        <!-- Correction Report Details -->
+                        <table class="safety-table">
+                            <tr>
+                                <th style="width: 16%;">Inspection Report</th>
+                                <th style="width: 16%;">Date</th>
+                                <th style="width: 16%;">Correction Report</th>
+                                <th style="width: 16%;">Date</th>
+                                <th style="width: 16%;">Inspected by</th>
+                                <th style="width: 16%;">Corrected by</th>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td><span t-field="doc.inspection_date"/></td>
+                                <td></td>
+                                <td></td>
+                                <td><span t-field="doc.prepared_by"/></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td><strong>Signature</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong>Signature</strong></td>
+                                <td><strong>Signature</strong></td>
+                            </tr>
+                        </table>
+
+                        <!-- Photo Observations Section -->
+                        <t t-if="doc.observation_ids">
+                            <t t-foreach="doc.observation_ids" t-as="observation">
+                                <table class="safety-table" style="margin-top: 20px;">
+                                    <tr>
+                                        <th style="width: 50%;">BEFORE</th>
+                                        <th style="width: 50%;">AFTER</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="photo-section">
+                                            <t t-if="observation.before_photo">
+                                                <img t-att-src="'data:image/png;base64,' + observation.before_photo.decode('utf-8')"
+                                                     style="max-width: 100%; max-height: 150px;"/>
+                                            </t>
+                                            <t t-else="">
+                                                <strong>PHOTO HERE</strong>
+                                            </t>
+                                        </td>
+                                        <td class="photo-section">
+                                            <t t-if="observation.after_photo">
+                                                <img t-att-src="'data:image/png;base64,' + observation.after_photo.decode('utf-8')"
+                                                     style="max-width: 100%; max-height: 150px;"/>
+                                            </t>
+                                            <t t-else="">
+                                                <strong>PHOTO HERE</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong><span t-esc="observation.sequence"/>. Safety Observation:</strong><br/>
+                                            <span t-field="observation.safety_observation"/>
+                                        </td>
+                                        <td>
+                                            <strong>Action Taken:</strong><br/>
+                                            <span t-field="observation.action_taken"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <!-- Default empty photo sections -->
+                            <t t-for="i" t-in="range(1, 4)">
+                                <table class="safety-table" style="margin-top: 20px;">
+                                    <tr>
+                                        <th style="width: 50%;">BEFORE</th>
+                                        <th style="width: 50%;">AFTER</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="photo-section">
+                                            <strong>PHOTO HERE</strong>
+                                        </td>
+                                        <td class="photo-section">
+                                            <strong>PHOTO HERE</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong><span t-esc="i"/>. Safety Observation:</strong><br/>
+                                            Text here
+                                        </td>
+                                        <td>
+                                            <strong>Action Taken:</strong><br/>
+                                            Text here
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </t>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:250px;">
+                                        <tr>
+                                            <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Revision Number
+                                            </td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

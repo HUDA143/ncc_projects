@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ncc_project_data_tree" model="ir.ui.view">
+        <field name="name">ncc.project.data.tree</field>
+        <field name="model">ncc.project.data</field>
+        <field name="arch" type="xml">
+            <tree string="Project HSE Performance - KPI (Leading &amp; Lagging Indicators)">
+                <field name="project_id"/>
+                <field name="contract_no"/>
+                <field name="project_scope_id"/>
+                <field name="project_region_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ncc_project_data_form" model="ir.ui.view">
+         <field name="name">ncc.project.data.form</field>
+         <field name="model">ncc.project.data</field>
+        <field name="arch" type="xml">
+            <form string="Project HSE PerformanceProject HSE Performance - KPI (Leading &amp; Lagging Indicators)">
+                 <header>
+                        <button name="action_report_xlsx" string="Report xlsx" type="object" class="btn-primary"/>
+                    </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="project_id" required="1"/>
+                            <field name="project_scope_id"/>
+                            <field name="pjt_year" required="1"/>
+                        </group>
+                        <group>
+                            <field name="contract_no"/>
+                            <field name="project_region_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="manning_level_ids" string="Manning Level">
+                            <field name="manning_level_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="total_manpower"/>
+                                    <field name="total_manhours"/>
+                                    <field name="total_hse_staff_site"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="proactive_indicator_ids" string="Proactive Indicators">
+                            <field name="proactive_indicators_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="safety_inductions"/>
+                                    <field name="task_specific_training"/>
+                                    <field name="pre_task_meeting"/>
+                                    <field name="ohs_meeting"/>
+                                    <field name="ohs_inspections"/>
+                                    <field name="ohs_internal"/>
+                                    <field name="ohs_external"/>
+                                    <field name="observations_total"/>
+                                    <field name="observations_status"/>
+                                    <field name="stop_work_total"/>
+                                    <field name="change_work_total"/>
+                                    <field name="stop_work_status_total"/>
+                                    <field name="change_work_status_total"/>
+                                    <field name="ms_review_update"/>
+                                    <field name="subcon_vendor_prequalif"/>
+                                    <field name="subcon_ohs_performance"/>
+                                    <field name="vehicle_equipment"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="reactive_indicator_ids" string="Reactive Indicators">
+                            <field name="reactive_indicators_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="environmental_incidents"/>
+                                    <field name="nearmiss"/>
+                                    <field name="dangerous_occur"/>
+                                    <field name="mvi"/>
+                                     <field name="property_damage"/>
+                                    <field name="first_aid_cases"/>
+                                    <field name="medical_treatment_cases"/>
+                                    <field name="restricted_workday_cases"/>
+                                    <field name="lost_workday"/>
+                                    <field name="owr_lti"/>
+                                    <field name="wr_lti"/>
+                                    <field name="fatal"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="general_status_ids" string="General Status">
+                            <field name="general_status_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="incidents_investigated"/>
+                                    <field name="completed_actions"/>
+                                    <field name="hse_alerts"/>
+                                    <field name="suggested_feedback"/>
+                                     <field name="approx_cost_incident"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="training_certification_ids" string="Training &amp; Certification Details">
+                            <field name="training_certification_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="risk_assessor"/>
+                                    <field name="incidents_investigators"/>
+                                    <field name="fire_warden"/>
+                                    <field name="first_aider"/>
+                                     <field name="ptw_issuer"/>
+                                    <field name="ptw_receiver"/>
+                                    <field name="emergency_coordinator"/>
+                                    <field name="work_height"/>
+                                    <field name="work_height_emergency"/>
+                                    <field name="rigger1"/>
+                                    <field name="rigger2"/>
+                                    <field name="rigger3"/>
+                                    <field name="scaffolding_inspector"/>
+                                    <field name="scaffolding_supervisor"/>
+                                    <field name="scaffolder_erectors"/>
+                                    <field name="loto"/>
+                                    <field name="hazcom"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="pjt_remark_ids" string="Remarks">
+                            <field name="pjt_remark_ids">
+                                <tree>
+                                    <field name="ncc_project_id" column_invisible="1"/>
+                                    <field name="month_sel"/>
+                                    <field name="remarks"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="action_ncc_project_data" model="ir.actions.act_window">
+        <field name="name">Project HSE Performance - KPI (Leading &amp; Lagging Indicators)"</field>
+        <field name="res_model">ncc.project.data</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_ncc_project_data_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Template -->
+    <template id="scaffolding_inspection_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                <style>
+                    .scaffolding-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 10px;
+
+                    }
+                    .scaffolding-table th, .scaffolding-table td {
+                        border: 1px solid black;
+                        padding: 4px;
+                        text-align: left;
+                        vertical-align: top;
+                    }
+                    .header-row {
+                        background-color: #E38F09;
+                        font-weight: bold;
+                    }
+                    .header-info {
+
+                    }
+                    .header-info table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+                    .header-info td {
+                        border: 1px solid black;
+                        padding: 5px;
+                        font-size: 11px;
+                    }
+                    .inspection-note {
+                        background-color: #C4C4C4;
+                        padding: 8px;
+                        border: 1px solid black;
+                        font-size: 9px;
+                        font-weight: bold;
+                    }
+                    .signature-section {
+
+                        page-break-inside: avoid;
+                    }
+                    .signature-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 10px;
+                    }
+                    .signature-table td {
+                        border: 1px solid black;
+                        padding: 8px;
+                        height: 40px;
+                    }
+                    .reason-section {
+
+                    }
+                </style>
+
+                <!-- Header with Logos -->
+                <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">SCAFFOLDING INSPECTION</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F06(A) SCAFFOLDING INSPECTION REGISTER - WOA</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Information Section -->
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Operating Area:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.operating_area"/>
+                    </div>
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Department:</strong>
+                    </div>
+                    <div class="col-3" style="padding: 8px;">
+                        <span t-field="doc.department"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Name:</strong>
+                    </div>
+                    <div class="col-9" style="padding: 8px;">
+                        <span t-field="doc.project_name"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 20px;">
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contractor Name:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.contractor_name"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Type:</strong>
+                    </div>
+                    <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.project_type"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contract No.:</strong>
+                    </div>
+                    <div class="col-1" style="padding: 8px;">
+                        <span t-field="doc.contract_no"/>
+                    </div>
+                </div>
+
+                <!-- Inspection Details -->
+                <div class="row header-info">
+                    <table>
+                        <tr>
+                            <td style="width: 20%;"><strong>INSPECTION DATE:</strong></td>
+                            <td style="width: 10%;"><t t-esc="doc.inspection_date"/></td>
+                            <td style="width: 20%;"><strong>LOAD CAPACITY M2:</strong></td>
+                            <td style="width: 20%;"><t t-esc="doc.load_capacity_m2 or ''"/></td>
+                            <td style="width: 20%;"><strong>SCAFFOLD NO:</strong></td>
+                            <td style="width: 10%;"><t t-esc="doc.scaffold_no or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LOCATION:</strong></td>
+                            <td colspan="6"><t t-esc="doc.location or ''"/></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Important Note -->
+                <div class="row inspection-note">
+                    <strong style="color:red;">NOTE:</strong> Do not "tick". Use the number of the specific item given in the guidelines.
+                    A person who has adequate experience in the erection and maintenance of scaffolds must inspect
+                    scaffolding once a week, if not used for more than one day and every time after bad weather,
+                    and record all findings.
+                </div>
+
+                <!-- Guidelines -->
+                        <div class="row header-info">
+                    <table>
+                        <tr>
+                            <td width="30%">GUIDELINES:</td>
+                            <td width="70%">Always check the specific type of scaffold in the guidelines e.g., 1 – Scaffold Framework, 2 – Scaffold Platform</td>
+                        </tr>
+                    </table>
+                        </div>
+
+                <!-- Reason for Inspection -->
+                <div class="row reason-section">
+                    <table class="scaffolding-table">
+                        <tr class="header-row" style="background-color: #f0f0f0;">
+                            <td colspan="2"><strong>Reason for Inspection:</strong></td>
+                            <td><strong>Erection</strong></td>
+                            <td t-if="doc.reason_erection">✓</td>
+                            <td t-else=""></td>
+                            <td><strong>After Modification</strong></td>
+                            <td t-if="doc.reason_modification">✓</td>
+                            <td t-else=""></td>
+                            <td><strong>Dismantle</strong></td>
+                            <td t-if="doc.reason_dismantle">✓</td>
+                            <td t-else=""></td>
+                            <td><strong>Inspection No.</strong></td>
+                            <td><t t-esc="doc.inspection_no or ''"/></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Scaffold Framework Section --><div class="row">
+                <table class="scaffolding-table">
+                    <thead>
+                        <tr class="header-row">
+                            <th style="width: 40%;">SCAFFOLD FRAMEWORK</th>
+                            <th style="width: 25%;">DEVIATIONS/FAULTS FOUND DURING INSPECTION</th>
+                            <th style="width: 25%;">CORRECTIVE ACTION</th>
+                            <th style="width: 10%;">SIGNATURE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.framework_ids" t-as="framework">
+                            <tr>
+                                <td><t t-esc="framework.sequence"/>. <t t-esc="framework.description"/></td>
+                                <td><t t-esc="framework.deviations_faults or ''"/></td>
+                                <td><t t-esc="framework.corrective_action or ''"/></td>
+                                <td>
+                                    <t t-if="framework.signature">
+                                        <img t-att-src="image_data_uri(framework.signature)" style="max-height: 30px; max-width: 60px;"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                    </div>
+                        <div class="row">
+
+                <!-- Scaffold Platform Section -->
+                <table class="scaffolding-table">
+                    <thead>
+                        <tr class="header-row">
+                            <th style="width: 40%;">SCAFFOLD PLATFORM</th>
+                            <th style="width: 25%;">DEVIATIONS/FAULTS FOUND DURING INSPECTION</th>
+                            <th style="width: 25%;">CORRECTIVE ACTION</th>
+                            <th style="width: 10%;">SIGNATURE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.platform_ids" t-as="platform">
+                            <tr>
+                                <td><t t-esc="platform.sequence"/>. <t t-esc="platform.description"/></td>
+                                <td><t t-esc="platform.deviations_faults or ''"/></td>
+                                <td><t t-esc="platform.corrective_action or ''"/></td>
+                                <td>
+                                    <t t-if="platform.signature">
+                                        <img t-att-src="image_data_uri(platform.signature)" style="max-height: 30px; max-width: 60px;"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                        </div>
+
+
+                <!-- Signature Section -->
+                         <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">SCAFFOLDING INSPECTION</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F06(A) SCAFFOLDING INSPECTION REGISTER - WOA</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row signature-section">
+                    <table class="signature-table">
+                        <tr>
+                            <td style="width: 15%;"><strong>Inspected By:</strong></td>
+                            <td style="width: 15%;"><t t-esc="doc.inspected_by or ''"/></td>
+                            <td style="width: 20%;"><strong>Scaffolding Inspector:</strong></td>
+                            <td style="width: 15%;"><t t-esc="doc.inspector_name or ''"/></td>
+                            <td style="width: 10%;"><strong>DATE:</strong></td>
+                            <td style="width: 10%;"><t t-esc="doc.inspector_date or ''"/></td>
+                            <td style="width: 15%;"><strong>SIGNATURE:</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Checked By:</strong></td>
+                            <td><t t-esc="doc.checked_by or ''"/></td>
+                            <td><strong>Safety Officer Name:</strong></td>
+                            <td><t t-esc="doc.safety_officer_name or ''"/></td>
+                            <td><strong>DATE:</strong></td>
+                            <td><t t-esc="doc.safety_officer_date or ''"/></td>
+                            <td><strong>SIGNATURE:</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Approved By:</strong></td>
+                            <td><t t-esc="doc.approved_by or ''"/></td>
+                            <td><strong>Site Manager Name:</strong></td>
+                            <td><t t-esc="doc.site_manager_name or ''"/></td>
+                            <td><strong>DATE:</strong></td>
+                            <td><t t-esc="doc.site_manager_date or ''"/></td>
+                            <td><strong>SIGNATURE:</strong></td>
+                        </tr>
+                    </table>
+                </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                <!-- Footer Section -->
+                <div class="row" style="margin-top: 430px;">
+                    <div class="col-12">
+                        <table class="table table-bordered" style="border: 2px solid black; margin-bottom: 0;">
+                            <tr>
+                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                    <strong>OHS Forms</strong>
+                                </td>
+                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                    <strong>Procedure Reference</strong>
+                                </td>
+                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                    <strong>Revision Number</strong>
+                                </td>
+                                <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                    <strong>Revision Date</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid black;">OHS Scaffolding Inspection</td>
+                                <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-15</td>
+                                <td style="padding: 8px; border: 1px solid black;">1</td>
+                                <td style="padding: 8px; border: 1px solid black;">April 2025</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

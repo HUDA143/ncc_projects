@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Safety Inspection Form View -->
+    <record id="view_safety_inspection_form" model="ir.ui.view">
+        <field name="name">safety.inspection.form</field>
+        <field name="model">safety.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Safety Inspection">
+                <header>
+                    <button name="action_pdf_report"
+                            string="PDF Report"
+                            type="object"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Location &amp; Date">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="inspection_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Other Info">
+                            <field name="ohs_forms"/>
+                            <field name="procedure_reference"/>
+                            <field name="revision_number"/>
+                            <field name="revision_date"/>
+                            <field name="approved_by"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Site (Porta Cabin)">
+                            <group>
+                                <group>
+                                    <field name="site_safety_officer"/>
+                                    <field name="site_project_organogram"/>
+                                    <field name="site_first_aid"/>
+                                    <field name="site_safety_plan"/>
+                                    <field name="site_health_program"/>
+                                </group>
+                                <group>
+                                    <field name="site_notice_board"/>
+                                    <field name="site_emergency_numbers"/>
+                                    <field name="site_training_records"/>
+                                    <field name="site_fire_extinguishers"/>
+                                    <field name="site_evacuation_plan"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Facility Security">
+                            <group>
+                                <group>
+                                    <field name="facility_perimeter_fence"/>
+                                    <field name="facility_warning_signs"/>
+                                    <field name="facility_access_control"/>
+                                    <field name="facility_travel_ways"/>
+                                    <field name="facility_lighting"/>
+                                </group>
+                                <group>
+                                    <field name="facility_detours"/>
+                                    <field name="facility_traffic_control"/>
+                                    <field name="facility_excavations"/>
+                                    <field name="facility_guardrails"/>
+                                    <field name="facility_visitor_controls"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="PPE">
+                            <group>
+                                <group>
+                                    <field name="ppe_hard_hats"/>
+                                    <field name="ppe_safety_glasses"/>
+                                    <field name="ppe_hand_protection"/>
+                                    <field name="ppe_foot_protection"/>
+                                </group>
+                                <group>
+                                    <field name="ppe_hearing_protection"/>
+                                    <field name="ppe_coveralls"/>
+                                    <field name="ppe_visibility_vests"/>
+                                    <field name="ppe_life_jackets"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Housekeeping">
+                            <group>
+                                <group>
+                                    <field name="housekeeping_exits"/>
+                                    <field name="housekeeping_trash_receptacles"/>
+                                    <field name="housekeeping_materials_storage"/>
+                                    <field name="housekeeping_projecting_nails"/>
+                                </group>
+                                <group>
+                                    <field name="housekeeping_trash_piles"/>
+                                    <field name="housekeeping_trash_chutes"/>
+                                    <field name="housekeeping_toilet_facilities"/>
+                                    <field name="housekeeping_contractor_responsibilities"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Corrective Actions">
+                            <field name="corrective_action_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="corrective_action"/>
+                                    <field name="action_by"/>
+                                    <field name="closeout_date"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Observations">
+                            <field name="observation_ids">
+                                <tree>
+                                    <field name="sequence"/>
+                                    <field name="safety_observation"/>
+                                    <field name="action_taken"/>
+                                    <field name="inspection_report_date"/>
+                                    <field name="inspected_by"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="sequence"/>
+                                            <field name="safety_observation"/>
+                                            <field name="action_taken"/>
+                                        </group>
+                                        <group>
+                                            <field name="inspection_report_date"/>
+                                            <field name="inspected_by"/>
+                                            <field name="correction_report_date"/>
+                                            <field name="corrected_by"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group string="Before Photo">
+                                            <field name="before_photo" widget="image"/>
+                                        </group>
+                                        <group string="After Photo">
+                                            <field name="after_photo" widget="image"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Approvals">
+                            <group>
+                                <group string="Prepared By">
+                                    <field name="prepared_by"/>
+                                    <field name="prepared_designation"/>
+                                    <field name="prepared_date"/>
+                                </group>
+                                <group string="Verified By">
+                                    <field name="verified_by"/>
+                                    <field name="verified_designation"/>
+                                    <field name="verified_date"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Approved By">
+                                    <field name="approved_by"/>
+                                    <field name="approved_designation"/>
+                                    <field name="approved_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Safety Inspection Tree View -->
+    <record id="view_safety_inspection_tree" model="ir.ui.view">
+        <field name="name">safety.inspection.tree</field>
+        <field name="model">safety.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Safety Inspections">
+                <field name="inspection_date"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="operating_area"/>
+                <field name="prepared_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Safety Inspection Search View -->
+    <record id="view_safety_inspection_search" model="ir.ui.view">
+        <field name="name">safety.inspection.search</field>
+        <field name="model">safety.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Safety Inspections">
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="operating_area"/>
+                <field name="inspection_date"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="group_project" domain="[]" context="{'group_by': 'project_name'}"/>
+                    <filter string="Contractor" name="group_contractor" domain="[]" context="{'group_by': 'contractor_name'}"/>
+                    <filter string="Date" name="group_date" domain="[]" context="{'group_by': 'inspection_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Safety Inspection Action -->
+    <record id="action_safety_inspection" model="ir.actions.act_window">
+        <field name="name">Safety Inspections</field>
+        <field name="res_model">safety.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_safety_inspection_tree"/>
+        <field name="search_view_id" ref="view_safety_inspection_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first safety inspection
+            </p>
+            <p>
+                Create and manage construction safety inspections with detailed checklists
+                covering all aspects of site safety including PPE, housekeeping, and facility security.
+            </p>
+        </field>
+    </record>
+
+
+
+    <menuitem id="menu_safety_inspection"
+              name="Construction Safety Representative Inspections Checklist"
+              parent="menu_cabin_inspection"
+              action="action_safety_inspection"
+              sequence="150"/>
+
+</odoo>

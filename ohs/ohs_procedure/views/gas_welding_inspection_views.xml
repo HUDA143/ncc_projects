@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_gas_welding_inspection_form" model="ir.ui.view">
+        <field name="name">gas.welding.inspection.form</field>
+        <field name="model">gas.welding.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Gas Welding and Cutting Inspection">
+                 <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                    </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="project_name" placeholder="Project Name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                        </group>
+                        <group>
+                            <field name="department"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Equipment Tracking">
+                            <field name="equipment_tracking_ids">
+                                <tree editable="bottom">
+                                    <field name="id_no"/>
+                                    <field name="location"/>
+                                    <field name="jan"/>
+                                    <field name="feb"/>
+                                    <field name="mar"/>
+                                    <field name="apr"/>
+                                    <field name="may"/>
+                                    <field name="jun"/>
+                                    <field name="jul"/>
+                                    <field name="aug"/>
+                                    <field name="sep"/>
+                                    <field name="oct"/>
+                                    <field name="nov"/>
+                                    <field name="dec"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Comments">
+                            <field name="comment_ids">
+                                <tree editable="bottom">
+                                    <field name="id_no"/>
+                                    <field name="comment"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Inspector Info">
+                            <group>
+                                <field name="inspector_name"/>
+                                <field name="inspection_date"/>
+                                <field name="inspector_signature" widget="image"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gas_welding_inspection_tree" model="ir.ui.view">
+        <field name="name">gas.welding.inspection.tree</field>
+        <field name="model">gas.welding.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Gas Welding Inspections">
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="department"/>
+                <field name="inspection_date"/>
+                <field name="inspector_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gas_welding_inspection" model="ir.actions.act_window">
+        <field name="name">Gas Welding Inspections</field>
+        <field name="res_model">gas.welding.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Gas Welding Inspection
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_gas_welding_inspection" name="Gas Welding And Cutting Inspections"
+              parent="menu_machinery_tool_equipment_root"
+              action="action_gas_welding_inspection"
+              sequence="90"/>
+</odoo>

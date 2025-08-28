@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pressure_vessel_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .pressure-vessel-form {
+                                font-family: Arial, sans-serif;
+                                font-size: 10px;
+                                line-height: 1.2;
+                            }
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                vertical-align: top;
+                            }
+                            .main-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                            }
+                            .main-table td, .main-table th {
+                                border: 1px solid black;
+                                padding: 4px;
+                                vertical-align: top;
+                                font-size: 9px;
+                            }
+                            .section-header {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .checkbox {
+                                width: 15px;
+                                height: 15px;
+                                border: 1px solid black;
+                                display: inline-block;
+                                text-align: center;
+                                margin-right: 5px;
+                            }
+                            .checked {
+                                background-color: black;
+                                color: white;
+                            }
+                            .cert-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+                            .cert-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                vertical-align: top;
+                            }
+                        </style>
+                         <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border-right: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h4 style="margin-top: 10px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY</h4>
+                                <h5 style="margin-top: 5px;">OHS-PR-09-10-F04 (A) HANDTOOL INSPECTION CONTROL</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border-left: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                        <!-- Project Information Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-1" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+
+                         <!-- Main Content Table -->
+                            <table class="main-table">
+                                <tr>
+                                    <th colspan="4" class="section-header">RECORD OF INSPECTION AND TESTS</th>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="section-header"><strong>PRESSURE VESSEL</strong><br/>Manufacturer's particulars</td>
+                                    <td colspan="2" class="section-header"><strong>INSPECTION AND TEST</strong></td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 25%;">Country of Origin:</td>
+                                    <td style="width: 25%;"><span t-field="doc.country_of_origin"/></td>
+                                    <td rowspan="10" style="width: 25%;"><strong>1. Approved inspection authority</strong><br/>
+                                        * Before commissioning<br/>
+                                        * After installation<br/>
+                                        * After re-erection<br/>
+                                        * After modification or repair<br/><br/>
+                                        <strong>2. Competent person</strong><br/>
+                                        * Every 36 months
+                                    </td>
+<!--                                    <td rowspan="10" style="width: 25%;"></td>-->
+                                </tr>
+                                <tr>
+                                    <td>Manufacturer's serial number:</td>
+                                    <td><span t-field="doc.manufacturer_serial_number"/></td>
+<!--                                    <td rowspan="10"></td>-->
+<!--                                    <td rowspan="10"></td>-->
+                                </tr>
+                                <tr>
+                                    <td>Year of manufacture:</td>
+                                    <td><span t-field="doc.year_of_manufacture"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Capacity:</td>
+                                    <td><span t-field="doc.capacity"/> m³</td>
+                                </tr>
+                                <tr>
+                                    <td>Name, number, and date of the standard design:</td>
+                                    <td><span t-field="doc.standard_design"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Maximum permissible operating pressure: (MPOP)</td>
+                                    <td><span t-field="doc.mpop"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Design gauge pressure:</td>
+                                    <td><span t-field="doc.design_gauge_pressure"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Inspection/test date:</td>
+                                    <td><span t-field="doc.inspection_test_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Operating temperature:</td>
+                                    <td><span t-field="doc.operating_temperature"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Mark of an approved inspection authority:</td>
+                                    <td>
+                                        <span class="checkbox" t-att-class="'checkbox checked' if doc.approved_inspection_authority else 'checkbox'">
+                                            <t t-if="doc.approved_inspection_authority">✓</t>
+                                        </span>YES
+                                        <span class="checkbox" t-att-class="'checkbox checked' if not doc.approved_inspection_authority else 'checkbox'">
+                                            <t t-if="not doc.approved_inspection_authority">✓</t>
+                                        </span>NO
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Inspection Items Table -->
+                            <table class="main-table">
+                                <tr style="background-color:#C4C1BB; ">
+                                    <th style="width: 60%;">ITEMS</th>
+                                    <th style="width: 40%;">REMARKS / REPAIRS / MODIFICATIONS</th>
+                                </tr>
+                                <tr>
+                                    <td>Clean and free of carbonized oil and other matter</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Chemically reactive matters</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+
+                                </tr>
+                                <tr>
+                                    <td>Internal surfaces and all seams</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+
+                                </tr>
+                                <tr>
+                                    <td>External and internal plates: cleaned</td>
+                                   <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>All plates are hammer tested</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>All welds checked</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Corrosion, internal and external</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Internal pitting</td>
+                                   <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Oil deposits</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Red mark on dial (MPOP)</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Safety valve set, locked or sealed</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Drain cock</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Stop valve</td>
+                                   <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Automatic controls, indicators, and appearances are in good condition and efficiency tested</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Door interlocks</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Hydraulic test to (1,25 X MPOP)/non-flammable gas (1,1 x MPOP)</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Leaks detected</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Other defects detected</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Access/exit safely and unobstructed</td>
+                                    <td><span t-field="doc.remarks_repairs_modifications"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Others:</td>
+                                    <td></td>
+
+                                </tr>
+                                 <tr>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+
+                            </table>
+
+
+                         <div class="row" style="margin-top: 0px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div><div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-10-F09 (A) PRESSURE VESSEL RECORD OF INSPECTION</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                            <!-- Certification Section -->
+                            <table class="cert-table">
+                                <tr>
+                                    <td style="width: 50%;background-color:#C4C1BB; border: 1px solid black; padding: 15px;"><strong>CERTIFICATION</strong><br/><br/>
+                                        <span t-field="doc.certification_text"/><br/><br/>
+
+                                        <strong>...............................</strong><br/>
+
+                                        <strong>Signature:</strong><br/>
+                                        <span t-field="doc.competent_person_signature"/><br/><br/>
+
+                                    </td>
+                                    <td style="width: 50%;border: 1px solid black; background-color:#C4C1BB;padding: 15px;"><strong>SYSTEM MAY / MAY NOT BE USED</strong><br/><br/>
+                                        <strong>...............................</strong><br/>
+
+                                        <strong>Signature of competent person:</strong><br/>
+                                        <span t-field="doc.competent_person_signature"/><br/><br/>
+                                        <strong>...............................</strong><br/>
+
+                                        <strong>(Print name):</strong><br/>
+                                        <span t-field="doc.competent_person_name"/><br/><br/>
+
+                                         <strong>...............................</strong><br/>
+
+
+                                        <strong>Date of test and inspection:</strong><br/>
+                                        <span t-field="doc.competent_person_date"/><br/><br/>
+                                         <strong>...............................</strong><br/>
+
+                                        <strong>Signature of approved inspection authority:</strong><br/>
+                                        <span t-field="doc.approved_inspector_signature"/><br/><br/>
+                                         <strong>...............................</strong><br/>
+                                        <strong>Name:</strong><br/>
+                                        <span t-field="doc.approved_inspector_name"/><br/><br/>
+     <strong>...............................</strong><br/>
+
+                                        <strong>Date of test and inspection:</strong><br/>
+                                        <span t-field="doc.approved_inspector_date"/><br/><br/>
+
+                                        <strong>TYPE OF TEST</strong><br/>
+                                        Periodic test:
+                                        <span class="checkbox" t-att-class="'checkbox checked' if doc.periodic_test else 'checkbox'">
+                                            <t t-if="doc.periodic_test">✓</t>
+                                        </span>Yes /
+                                        <span class="checkbox" t-att-class="'checkbox checked' if not doc.periodic_test else 'checkbox'">
+                                            <t t-if="not doc.periodic_test">✓</t>
+                                        </span>No<br/><br/>
+
+                                        Commissioning test:
+                                        <span class="checkbox" t-att-class="'checkbox checked' if doc.commissioning_test else 'checkbox'">
+                                            <t t-if="doc.commissioning_test">✓</t>
+                                        </span>Yes /
+                                        <span class="checkbox" t-att-class="'checkbox checked' if not doc.commissioning_test else 'checkbox'">
+                                            <t t-if="not doc.commissioning_test">✓</t>
+                                        </span>No<br/><br/>
+
+                                        Modification/repair/out of use:
+                                        <span class="checkbox" t-att-class="'checkbox checked' if doc.modification_repair_test else 'checkbox'">
+                                            <t t-if="doc.modification_repair_test">✓</t>
+                                        </span>Yes /
+                                        <span class="checkbox" t-att-class="'checkbox checked' if not doc.modification_repair_test else 'checkbox'">
+                                            <t t-if="not doc.modification_repair_test">✓</t>
+                                        </span>No
+                                    </td>
+                                </tr>
+                            </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+
+                         <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

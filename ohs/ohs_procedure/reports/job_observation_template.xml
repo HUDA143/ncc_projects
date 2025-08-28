@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="job_observation_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">HAZARD IDENTIFICATION &amp;
+                                    RISK ASSESSMENT
+                                </h3>
+                                <h4 style="margin: 5px 0; font-weight: bold; font-size: 16px;">(HIRA)</h4>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-03-F10 (A)
+                                    PLANNED JOB
+                                </h5>
+                                <h5 style="margin: 0; font-weight: bold; font-size: 14px;">OBSERVATION REPORT</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+
+                        <!-- Job/Task and Date Information -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>JOB/TASK:</strong>
+                            </div>
+                            <div class="col-9" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.job_task"/>
+                            </div>
+                        </div>
+                         <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>TIME:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.time"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.date"/>
+                            </div>
+                        </div>
+
+                        <!-- Observer Information -->
+                        <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 15px;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>NAME (Person Observing):</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.observer_name"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>NAME (Person Observed):</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.observed_person"/>
+                            </div>
+                        </div>
+
+                        <!-- Reason for Observation -->
+                        <div class="row">
+                            <div class="col-12" style="border: 1px solid black;">
+                                <h5 style="text-align: center; font-weight: bold; margin-bottom: 10px;">REASON FOR
+                                    OBSERVATION
+                                </h5>
+                            </div>
+                        </div>
+                         <div class="row">
+                            <table style="border: 1px solid black;">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                            1. NEW WORKER
+                                        </td>
+                                        <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '1'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                        <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                            2. GOOD PERFORMER
+                                        </td>
+                                        <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '2'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            3. POOR PERFORMER
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '3'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            4. WORKER WITH KNOWN ABILITY PROBLEM
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '4'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            5. RISK TAKERS
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '5'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            6. ROUTINE OBSERVATION
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '6'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            7. ACCIDENT/INCIDENT (INJURY)
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '7'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            8. INCIDENT (DAMAGE)
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-if="o.reason_observation == '8'"
+                                                  style="font-weight: bold; font-size: 16px;">✓
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <!-- Evaluation Section -->
+                        <div class="row">
+                            <div class="col-12" style="border: 1px solid black;">
+                                <h5 style="text-align: center; font-weight: bold; margin-bottom: 10px;">EVALUATION</h5>
+                            </div>
+                             </div>
+                         <div class="row">
+                            <table style="border: 2px solid black;">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50%; padding: 8px; border: 1px solid black; text-align: center;">
+                                            <strong>EVALUATION</strong>
+                                        </th>
+                                        <th style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                            <strong>YES/NO/NA</strong>
+                                        </th>
+                                        <th style="width: 35%; padding: 8px; border: 1px solid black; text-align: center;">
+                                            <strong>COMMENTS</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">1. SAFE AND LOGICAL STEPS
+                                            FOLLOWED
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.safe_steps"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.safe_steps_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">2. RISK ASSESSMENT AND
+                                            JOB SAFETY PROCEDURE CONDUCTED / ATTENDED
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.risk_assessment"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.risk_assessment_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">3. WORK PERMIT AND / OR
+                                            LOTO APPLIED
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.work_permit"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.work_permit_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">4. USED CORRECT TOOLS
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.correct_tools"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.correct_tools_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">5. USED CORRECT P.P.E.
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.correct_ppe"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.correct_ppe_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">6. WORKPLACE SAFE</td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.workplace_safe"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.workplace_safe_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">7. CONSIDERED THE OTHER
+                                            WORKERS IN THE AREA
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.considered_workers"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.considered_workers_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">8. WORK ORDERLY AND CLEAN
+                                            UP
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.work_orderly"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.work_orderly_comment"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">9. HAZARDS RECOGNISED AND
+                                            CORRECTED
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                            <span t-field="o.hazards_recognized"/>
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">
+                                            <span t-field="o.hazards_recognized_comment"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <!-- Comments and Findings -->
+                        <div class="row">
+                            <div class="col-12" style="border: 1px solid black;">
+                                <h5 style="text-align: center; font-weight: bold; margin-bottom: 10px;">COMMENTS AND
+                                    FINDINGS
+                                </h5>
+                            </div>
+                            <div style="border: 2px solid black; padding: 15px; min-height: 100px;">
+                                <span t-field="o.comments_findings"/>
+                            </div>
+                        </div>
+
+
+                            <!-- Recommendations -->
+                            <div class="row">
+                            <div class="col-12" style="border: 1px solid black;">
+                                    <h5 style="text-align: center; font-weight: bold; margin-bottom: 10px;">
+                                        RECOMMENDATIONS
+                                    </h5>
+                            </div>
+                                 </div>
+                         <div class="row">
+                                    <table style="border: 1px solid black;">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 30%; padding: 8px; border: 1px solid black; text-align: center;">
+                                                    <strong>RECOMMENDATIONS</strong>
+                                                </th>
+                                                <th style="width: 10%; padding: 8px; border: 1px solid black; text-align: center;">
+                                                    <strong>YES/NO</strong>
+                                                </th>
+                                                <th style="width: 20%; padding: 8px; border: 1px solid black; text-align: center;">
+                                                    <strong>PERSON RESPONSIBLE</strong>
+                                                </th>
+                                                <th style="width: 20%; padding: 8px; border: 1px solid black; text-align: center;">
+                                                    <strong>SIGNATURE</strong>
+                                                </th>
+                                                <th style="width: 20%; padding: 8px; border: 1px solid black; text-align: center;">
+                                                    <strong>DATE</strong>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="o.recommendation_ids" t-as="rec">
+                                                <tr>
+                                                    <td style="padding: 8px; border: 1px solid black;">
+                                                        <t t-if="rec.recommendation_type == '1'">1. WRITE NEW JSP</t>
+                                                        <t t-if="rec.recommendation_type == '2'">2. MODIFY EXISTING JSP
+                                                            /PTW
+                                                        </t>
+                                                        <t t-if="rec.recommendation_type == '3'">3. MODIFY OR UPDATE
+                                                            RISK ASSESSMENT
+                                                        </t>
+                                                        <t t-if="rec.recommendation_type == '4'">4. REPAIR EQUIPMENT</t>
+                                                        <t t-if="rec.recommendation_type == '5'">5. REARRANGE EQUIPMENT
+                                                            / WORKPLACE
+                                                        </t>
+                                                        <t t-if="rec.recommendation_type == '6'">6. INTRODUCE NEW OR
+                                                            MODIFY OHS RULE
+                                                        </t>
+                                                        <t t-if="rec.recommendation_type == '7'">7. RETRAIN WORKER</t>
+                                                        <t t-if="rec.recommendation_type == '8'">8. DO ERGONOMIC STUDY
+                                                        </t>
+                                                        <t t-if="rec.recommendation_type == '9'">9. OTHER:
+                                                            <span t-field="rec.other_description"/>
+                                                        </t>
+                                                    </td>
+                                                    <td style="padding: 8px; border: 1px solid black; text-align: center;">
+                                                        <span t-field="rec.required"/>
+                                                    </td>
+                                                    <td style="padding: 8px; border: 1px solid black;">
+                                                        <span t-field="rec.person_responsible"/>
+                                                    </td>
+                                                    <td style="padding: 8px; border: 1px solid black;">
+                                                        <span t-field="rec.signature"/>
+                                                    </td>
+                                                    <td style="padding: 8px; border: 1px solid black;">
+                                                        <span t-field="rec.date"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </div>
+
+                            <!-- Review with Employee -->
+                               <div class="row">
+                            <div class="col-12" style="border: 1px solid black;">
+                                    <h4 style="text-align: center; font-weight: bold; margin-bottom: 10px;">REVIEWED
+                                        WITH EMPLOYEE (AGREEMENT ON ACTION OF RECOMMENDATIONS)
+                                    </h4>
+                            </div>
+                                    <div style="border: 1px solid black; padding: 15px; min-height: 80px;">
+                                        <span t-field="o.reviewed_with_employee"/>
+                                    </div>
+                            </div>
+
+                            <!-- Signatures -->
+
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE OBSERVER:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.signature_observer"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE EMPLOYEE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.signature_employee"/>
+                            </div>
+                        </div>
+
+
+                            <!-- Footer Information -->
+                            <div class="row" style="margin-top: 138px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;width:100%l">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+
+
+                        <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">HAZARD IDENTIFICATION &amp;
+                                    RISK ASSESSMENT
+                                </h3>
+                                <h4 style="margin: 5px 0; font-weight: bold; font-size: 16px;">(HIRA)</h4>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-03-F10 (A)
+                                    PLANNED JOB
+                                </h5>
+                                <h5 style="margin: 0; font-weight: bold; font-size: 14px;">OBSERVATION REPORT</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Root Cause Analysis -->
+                        <div class="row mb-3">
+                            <div class="col-12" style="border: 1px solid black;">
+                                <h4 style="text-align: center; font-weight: bold; margin-bottom: 10px;">
+                                    BASIC (ROOT) CAUSES ANALYSIS
+                                </h4>
+                            </div>
+                             </div>
+                         <div class="row">
+
+                            <table>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE CAPABILITY
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_capability' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE PURCHASING
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_purchasing' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        LACK OF KNOWLEDGE (COMPETENCY)
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'lack_knowledge' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE MAINTENANCE
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_maintenance' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        STRESS – PHYSICAL OR MENTAL
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'stress' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE TOOLS AND OTHER EQUIPMENT
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_tools' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        IMPROPER MOTIVATION / BEHAVIOUR
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'improper_motivation' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE WORK STANDARDS
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_standards' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE SUPERVISION/LEADERSHIP
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_supervision' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        ABUSE OR MISUSE
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'abuse_misuse' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE ENGINEERING/EQUIPMENT/SAFETY DEVICES
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_engineering' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                    <td style="width: 35%; padding: 8px; border: 1px solid black;">
+                                        INADEQUATE ERGONOMIC DESIGN
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; border: 1px solid black; text-align: center;">
+                                        <span t-if="o.root_cause_ids.filtered(lambda x: x.cause_type == 'inadequate_ergonomic' and x.selected)"
+                                              style="font-weight: bold; font-size: 16px;">✓
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+
+                        <!-- Compilation Information -->
+                        <div class="row"  style="border: 1px solid black; margin-bottom: 10;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>COMPILED BY:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.compiled_by"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>MANAGER NAME:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.manager_name"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>COMPILATION DATE:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.compilation_date"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE APPROVED:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.date_approved"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.compilation_signature"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.manager_signature"/>
+                            </div>
+                        </div>
+
+
+                        <!-- Footer Information -->
+                        <div class="row" style="margin-top: 330px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;width:100%l">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">HAZARD IDENTIFICATION &amp;
+                                    RISK ASSESSMENT
+                                </h3>
+                                <h4 style="margin: 5px 0; font-weight: bold; font-size: 16px;">(HIRA)</h4>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-03-F10 (A)
+                                    PLANNED JOB
+                                </h5>
+                                <h5 style="margin: 0; font-weight: bold; font-size: 14px;">OBSERVATION REPORT</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                    <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+                     <div class="row" style="margin-top: 30px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;width:100%l">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

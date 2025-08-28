@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+    <!-- Tree View -->
+    <record id="view_quaterly_stacking_inspection_tree" model="ir.ui.view">
+        <field name="name">stacking.inspection.tree</field>
+        <field name="model">storage.inspections</field>
+        <field name="arch" type="xml">
+            <tree string="Stacking Inspections">
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="inspector_name"/>
+                <field name="inspection_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_quaterly_stacking_inspection_form" model="ir.ui.view">
+        <field name="name">stacking.inspection.form</field>
+        <field name="model">storage.inspections</field>
+        <field name="arch" type="xml">
+            <form string="Stacking Inspection">
+                <header>
+                     <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Inspection Details">
+                            <field name="inspector_name"/>
+                            <field name="inspection_date"/>
+                            <field name="inspector_signature" widget="image" class="oe_avatar"/>
+                            <field name="site_manager_name"/>
+                            <field name="site_manager_date"/>
+                            <field name="site_manager_signature" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Other Info">
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+                            </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Items">
+                            <field name="inspection_items">
+                                <tree string="Inspection Items" editable="bottom">
+                                    <field name="item_no"/>
+                                    <field name="category"/>
+                                    <field name="description"/>
+                                    <field name="yes"/>
+                                    <field name="no"/>
+                                    <field name="na"/>
+                                    <field name="observation"/>
+                                    <field name="due_date"/>
+                                    <field name="responsible_person"/>
+                                    <field name="closed_out"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_quaterly_stacking_inspection_search" model="ir.ui.view">
+        <field name="name">stacking.inspection.search</field>
+        <field name="model">storage.inspections</field>
+        <field name="arch" type="xml">
+            <search string="Stacking Inspections">
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="inspector_name"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="department" context="{'group_by': 'department'}"/>
+                    <filter string="Inspector" name="inspector" context="{'group_by': 'inspector_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_quaterly_stacking_inspection" model="ir.actions.act_window">
+        <field name="name">Stacking Inspections</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">storage.inspections</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first stacking inspection!
+            </p>
+            <p>
+                Track and manage quarterly stacking and storage inspections with detailed checklists.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Menu Items -->
+     <menuitem id="menu_stacking_and_storage_inspection" name="Quaterly Stacking And Storage Inspections"
+              parent="menu_cabin_inspection"
+              action="action_quaterly_stacking_inspection" sequence="20"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_waste_reuse_form" model="ir.ui.view">
+        <field name="name">waste.reuse.form</field>
+        <field name="model">waste.reuse</field>
+        <field name="arch" type="xml">
+            <form string="Waste Reuse">
+                <sheet>
+
+                    <group string="Document Information">
+                        <group>
+                            <field name="document_no"/>
+                            <field name="rev_no"/>
+                        </group>
+                        <group>
+                            <field name="issue_no"/>
+                            <field name="effective_date"/>
+                        </group>
+                    </group>
+                    <group string="Period Selection">
+                        <group>
+                            <field name="select_month"/>
+                        </group>
+                        <group>
+                            <field name="select_year"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Waste Reuse Details">
+                            <field name="waste_reuse_ids">
+                                <tree string="Waste Reuse Lines" editable="bottom">
+                                    <field name="project_location_id"/>
+                                    <field name="paper" sum="Total Liters"/>
+                                    <field name="wood" sum="Total Liters"/>
+                                    <field name="metal" sum="Total Liters"/>
+                                    <field name="plastic" sum="Total Liters"/>
+                                </tree>
+                            </field>
+                            <div class="oe_subtotal_footer">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td class="text-right">
+                                            <label for="total_paper" string="Total Paper :"/>
+                                            <field name="total_paper" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <label for="total_wood" string="Total Wood :"/>
+                                            <field name="total_wood" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <label for="total_metal" string="Total Metal :"/>
+                                            <field name="total_metal" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <label for="total_plastic" string="Total Plastic :"/>
+                                            <field name="total_plastic" nolabel="1"
+                                                   class="oe_subtotal_footer_separator"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_waste_reuse_tree" model="ir.ui.view">
+        <field name="name">waste.reuse.tree</field>
+        <field name="model">waste.reuse</field>
+        <field name="arch" type="xml">
+            <tree string="WAste Reuse">
+                <field name="document_no"/>
+                <field name="issue_no"/>
+                <field name="rev_no"/>
+                <field name="effective_date"/>
+                <field name="select_month"/>
+                <field name="select_year"/>
+                <field name="total_paper" sum="Total Paper"/>
+                <field name="total_wood" sum="Total Wood"/>
+                <field name="total_metal" sum="Total Metal"/>
+                <field name="total_plastic" sum="Total Plastic"/>
+            </tree>
+
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_waste_reuse_search" model="ir.ui.view">
+        <field name="name">waste.reuse.search</field>
+        <field name="model">waste.reuse</field>
+        <field name="arch" type="xml">
+            <search string="Search Waste Reuse">
+                <field name="document_no"/>
+                <field name="select_month"/>
+                <field name="select_year"/>
+                <field name="effective_date"/>
+                <filter string="Current Month" name="current_month"
+                        domain="[('select_month', '=', context.get('current_month'))]"/>
+                <filter string="Current Year" name="current_year"
+                        domain="[('select_year', '=', context.get('current_year'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Month" name="group_month" context="{'group_by': 'select_month'}"/>
+                    <filter string="Year" name="group_year" context="{'group_by': 'select_year'}"/>
+                    <filter string="Effective Date" name="group_date" context="{'group_by': 'effective_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Action for Water Consumption -->
+    <record id="action_waste_reuse" model="ir.actions.act_window">
+        <field name="name">Waste Reuse</field>
+        <field name="res_model">waste.reuse</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'current_month': context.get('current_month'),
+            'current_year': context.get('current_year')
+            }
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Waste Reuse!
+            </p>
+            <p>
+                Track Waste Reuse across different projects and locations
+                with monthly breakdown and detailed monitoring.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_waste_reuse"
+              name="Waste Reuse"
+              parent="menu_rcmr"
+              action="action_waste_reuse"
+              sequence="100"/>
+
+</odoo>

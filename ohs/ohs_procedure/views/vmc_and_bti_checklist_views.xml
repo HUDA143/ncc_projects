@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="crane_inspection_tree" model="ir.ui.view">
+            <field name="name">crane.inspection.tree</field>
+            <field name="model">crane.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Crane Inspections">
+                     <field name="inspection_date"/>
+                    <field name="operator_name"/>
+                    <field name="crane_make_type"/>
+                    <field name="project_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="crane_inspection_form" model="ir.ui.view">
+            <field name="name">crane.inspection.form</field>
+            <field name="model">crane.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Crane Inspection">
+                    <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                            </group>
+                            <group>
+                                <field name="project_name"/>
+                            </group>
+                            <group>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group>
+                                <field name="operator_name"/>
+                                <field name="crane_make_type"/>
+                                <field name="year_of_manufacture"/>
+                            </group>
+                            <group>
+                                <field name="registration_no"/>
+                                <field name="crane_id_no"/>
+                                <field name="week_date"/>
+                                <field name="inspection_date"/>
+                            </group>
+                        </group>
+
+<!--                        <div class="oe_title">-->
+<!--                            <label string="INDICATE IN THE COLUMN UNDER EACH DAY LEGEND: [OK] &#45;&#45; ALL IN GOOD CONDITION, [DEF]&#45;&#45; DEFECTED/ MISSING, [N/A]"/>-->
+<!--                        </div>-->
+
+                        <field name="inspection_line_ids" mode="tree,kanban">
+                            <tree editable="bottom">
+                                <field name="sequence" invisible="1"/>
+                                <field name="part_item"/>
+                                <field name="description"/>
+                                <field name="sunday_status"/>
+                                <field name="monday_status"/>
+                                <field name="tuesday_status"/>
+                                <field name="wednesday_status"/>
+                                <field name="thursday_status"/>
+                                <field name="inspection_photo" widget="image" options="{'size': [100, 100]}"/>
+                                <field name="reference_photo" widget="image" options="{'size': [100, 100]}"/>
+                            </tree>
+                        </field>
+
+                        <group>
+                            <group>
+                                <field name="operator_name" readonly="1"/>
+                                <field name="operator_signature" widget="image_signature" options="{'size': [150, 50]}"/>
+                            </group>
+                            <group>
+                                <field name="supervisor_name"/>
+                                <field name="supervisor_signature" widget="image_signature" options="{'size': [150, 50]}"/>
+                            </group>
+                            <group>
+                                <field name="safety_officer_name"/>
+                                <field name="safety_officer_signature" widget="image_signature" options="{'size': [150, 50]}"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <field name="comments_log" widget="textarea" placeholder="Item No. -- COMMENTS LOG"/>
+                        </group>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="crane_inspection_action" model="ir.actions.act_window">
+            <field name="name">Vehicle Mounted Crane And Boom Truck Inspections Checklist</field>
+            <field name="res_model">crane.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first crane inspection!
+                </p>
+                <p>
+                    Use this form to conduct daily inspections of vehicle-mounted cranes and boom trucks.
+                </p>
+            </field>
+        </record>
+
+
+        <menuitem id="crane_inspection_menu"
+                  name="Vehicle Mounted Crane And Boom Truck Inspections Checklist"
+                  parent="menu_lifting_machinery_root"
+                  action="crane_inspection_action"
+                  sequence="100"/>
+
+    </data>
+</odoo>

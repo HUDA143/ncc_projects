@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_ergonomics_checklist" model="ir.sequence">
+            <field name="name">Ergonomics Checklist</field>
+            <field name="code">ergonomics.checklist</field>
+            <field name="prefix">ECL</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+    <!-- Form View -->
+    <record id="view_ergonomics_checklist_form" model="ir.ui.view">
+        <field name="name">ergonomics.checklist.form</field>
+        <field name="model">ergonomics.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Ergonomics Checklist">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object"  class="oe_highlight"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Checklist Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                        </group>
+                        <group>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                            <field name="date_conducted"/>
+                            <field name="conducted_by"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Other Info">
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+                            </group>
+                         <group>
+                        <field name="equipment_area_checked"/>
+                        <field name="section"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Items">
+                            <field name="checklist_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="section"/>
+                                    <field name="name"/>
+                                    <field name="is_header"/>
+                                    <field name="check_1"/>
+                                    <field name="check_2"/>
+                                    <field name="check_3"/>
+                                    <field name="notes"/>
+                                    <field name="action_required"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Follow-up Actions">
+                            <field name="followup_action_ids">
+                                <tree editable="bottom">
+                                    <field name="identified_problem"/>
+                                    <field name="action_required"/>
+                                    <field name="responsible_person"/>
+                                    <field name="date_completed"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Acknowledgments">
+                            <group>
+                                <group>
+                                    <field name="project_manager_id"/>
+                                    <field name="project_manager_date"/>
+                                    <field name="project_manager_signature" widget="image" class="oe_avatar"/>
+                                </group>
+                                <group>
+                                    <field name="site_manager_id"/>
+                                    <field name="site_manager_date"/>
+                                    <field name="site_manager_signature" widget="image" class="oe_avatar"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_ergonomics_checklist_tree" model="ir.ui.view">
+        <field name="name">ergonomics.checklist.tree</field>
+        <field name="model">ergonomics.checklist</field>
+        <field name="arch" type="xml">
+            <tree string="Ergonomics Checklists">
+                <field name="name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="date_conducted"/>
+                <field name="conducted_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_ergonomics_checklist_search" model="ir.ui.view">
+        <field name="name">ergonomics.checklist.search</field>
+        <field name="model">ergonomics.checklist</field>
+        <field name="arch" type="xml">
+            <search string="Search Ergonomics Checklists">
+                <field name="name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="conducted_by"/>
+                <separator/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('date_conducted', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="this_week" string="This Week" domain="[('date_conducted', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month" string="This Month" domain="[('date_conducted', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_department" string="Department" context="{'group_by': 'department'}"/>
+                    <filter name="group_by_conducted_by" string="Conducted By" context="{'group_by': 'conducted_by'}"/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'date_conducted'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ergonomics_checklist" model="ir.actions.act_window">
+        <field name="name">Ergonomics Checklists</field>
+        <field name="res_model">ergonomics.checklist</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ergonomics checklist
+            </p>
+            <p>
+                Track workplace ergonomics assessments and safety evaluations.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Submenu -->
+
+    <menuitem id="menu_ergonomics_checklist" name="General Ergonomics Checklist"
+              parent="menu_cabin_inspection" action="action_ergonomics_checklist" sequence="40"/>
+
+</odoo>

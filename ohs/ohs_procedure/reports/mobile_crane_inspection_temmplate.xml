@@ -1,0 +1,313 @@
+<odoo>
+    <template id="report_mobile_crane_inspection">
+         <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">SLIFITING MACHINERY AND EQUIPMENT</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-19-F12 (A) MOBILE CRANE DAILY INSPECTION CHECKLIST</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Information Section -->
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Operating Area:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.operating_area"/>
+                    </div>
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Department:</strong>
+                    </div>
+                    <div class="col-3" style="padding: 8px;">
+                        <span t-field="doc.department"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Name:</strong>
+                    </div>
+                    <div class="col-9" style="padding: 8px;">
+                        <span t-field="doc.project_name"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 20px;">
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contractor Name:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.contractor_name"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Type:</strong>
+                    </div>
+                    <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.project_type"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contract No.:</strong>
+                    </div>
+                    <div class="col-1" style="padding: 8px;">
+                        <span t-field="doc.contract_no"/>
+                    </div>
+                </div>
+                       <!-- Crane Information Section -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px; border: 1px solid black;">
+                        <tr>
+                            <td style="width: 25%; border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Operator Name:</strong></td>
+                            <td style="width: 25%; border: 1px solid black; padding: 5px;"><span t-field="doc.operator_name"/></td>
+                            <td style="width: 25%; border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Crane Make And Type:</strong></td>
+                            <td style="width: 25%; border: 1px solid black; padding: 5px;"><span t-field="doc.crane_make_type"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Year of Manufacture:</strong></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="doc.year_of_manufacture"/></td>
+                            <td style="border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Registration No.:</strong></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="doc.registration_no"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Crane ID No.:</strong></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="doc.crane_id_no"/></td>
+                            <td style="border: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Date:</strong></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="doc.inspection_date"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Legend Section -->
+                    <div style="border: 1px solid black; padding: 5px; margin-bottom: 12px; background-color: #558EF2;">
+                        <p style="margin: 0; font-weight: bold;">INDICATE IN THE COLUMN UNDER EACH DAY LEGEND: [OK] -- ALL IN GOOD CONDITION, [DEF]-- DEFECTED/ MISSING, [N/A]</p>
+                    </div>
+
+                    <!-- Inspection Items Table -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid black; page-break-inside: avoid;">
+                        <thead>
+                            <tr style="background-color: #f2f2f2;">
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">No.</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: left; width: 15%;">Part Item</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: left; width: 30%;">Description</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">S</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">M</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">T</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">W</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 5%;">TH</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 15%;">Inspection Photo</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 15%;">Reference Photo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="doc.inspection_line_ids" t-as="line">
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.sequence"/></td>
+                                <td style="border: 1px solid black; padding: 5px;"><span t-field="line.part_item"/></td>
+                                <td style="border: 1px solid black; padding: 5px;"><span t-field="line.description"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.sunday_status"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.monday_status"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.tuesday_status"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.wednesday_status"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.thursday_status"/></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                    <img t-if="line.inspection_photo" t-att-src="'data:image/png;base64,%s' % line.inspection_photo" style="max-width: 100px; max-height: 60px;"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                    <img t-if="line.reference_photo" t-att-src="'data:image/png;base64,%s' % line.reference_photo" style="max-width: 100px; max-height: 60px;"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid black; padding: 5px;:text-align: center;">Operators Name</td>
+                                <td style="border: 1px solid black; padding: 5px;"></td>
+                                <td style="border: 1px solid black; padding: 5px;">sign</td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid black; padding: 5px;:text-align: center;">Supervisors Name</td>
+                                <td style="border: 1px solid black; padding: 5px;"></td>
+                                <td style="border: 1px solid black; padding: 5px;">Sign</td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid black; padding: 5px;:text-align: center;">Safety Officer Name</td>
+                                <td style="border: 1px solid black; padding: 5px;"></td>
+                                <td style="border: 1px solid black; padding: 5px;">Sign</td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                    <!-- Comments Log Section -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid black;">
+                        <tr style="background-color: #558EF2;">
+                            <td style="width: 10%; border-right: 1px solid black; padding: 5px; background-color: #f2f2f2;"><strong>Item No.</strong></td>
+                            <td style="padding: 5px; background-color: #f2f2f2;"><strong>COMMENTS LOG</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"><span t-field="doc.comments_log"/></td>
+                        </tr>
+                        <tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr><tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr><tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr><tr>
+                          <td style="border-right: 1px solid black; border-top: 1px solid black; padding: 5px;"></td>
+                            <td style="border-top: 1px solid black; padding: 5px; min-height: 100px;"></td>
+                        </tr>
+
+
+
+
+                    </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+         </t>
+    </template>
+</odoo>

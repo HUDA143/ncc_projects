@@ -1,0 +1,207 @@
+<odoo>
+
+    <record id="seq_cabin_inspection" model="ir.sequence">
+        <field name="name">Cabin Inspection</field>
+        <field name="code">cabin.inspection</field>
+        <field name="prefix">CAB</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Defect Code Tree View -->
+    <record id="view_cabin_defect_code_tree" model="ir.ui.view">
+        <field name="name">cabin.defect.code.tree</field>
+        <field name="model">cabin.defect.code</field>
+        <field name="arch" type="xml">
+            <tree string="Defect Codes">
+                <field name="name"/>
+                <field name="severity"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Inspection Line Form View -->
+    <record id="view_cabin_inspection_line_form" model="ir.ui.view">
+        <field name="name">cabin.inspection.line.form</field>
+        <field name="model">cabin.inspection.line</field>
+        <field name="arch" type="xml">
+            <form string="Cabin Inspection Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cabin_no"/>
+                            <field name="cabin_type"/>
+                            <field name="location"/>
+                            <field name="company"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="lux_reading"/>
+                            <field name="required_lux" readonly="1"/>
+                            <field name="lux_compliance" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="defect_codes" widget="many2many_tags"/>
+                        <field name="remarks"/>
+                        <field name="other_comments"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inspection Line Tree View -->
+    <record id="view_cabin_inspection_line_tree" model="ir.ui.view">
+        <field name="name">cabin.inspection.line.tree</field>
+        <field name="model">cabin.inspection.line</field>
+        <field name="arch" type="xml">
+            <tree string="Cabin Inspection Lines">
+                <field name="cabin_no"/>
+                <field name="cabin_type"/>
+                <field name="location"/>
+                <field name="status"/>
+                <field name="lux_compliance"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Inspection Form View -->
+    <record id="view_cabin_inspection_form" model="ir.ui.view">
+        <field name="name">cabin.inspection.form</field>
+        <field name="model">cabin.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Porta-Cabin Inspection">
+                <header>
+                    <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" class="oe_inline"/>
+                        </h1>
+                    </div>
+
+                    <!-- Header Information -->
+                    <group string="Header Information">
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <!-- Inspection Details -->
+                    <group string="Inspection Details">
+                        <group>
+                            <field name="inspector_name"/>
+                            <field name="inspection_date"/>
+                            <field name="inspection_month"/>
+                        </group>
+                        <group>
+                            <field name="total_cabins" readonly="1"/>
+                            <field name="defective_cabins" readonly="1"/>
+                        </group>
+
+                    </group>
+                    <group>
+                        <group string="Other Info">
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+                            </group>
+                    </group>
+
+                    <!-- Inspection Lines -->
+                    <notebook>
+                        <page string="Cabins">
+                            <field name="inspection_line_ids" mode="tree,form">
+                            <tree editable="bottom">
+                                <field name="cabin_no"/>
+                                <field name="cabin_type"/>
+                                <field name="location"/>
+                                <field name="company"/>
+                                <field name="date"/>
+                                <field name="lux_reading"/>
+                                <field name="remarks"/>
+                                <field name="other_comments"/>
+                                <field name="required_lux" readonly="1"/>
+                                <field name="lux_compliance"/>
+                            </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                     <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inspection Tree View -->
+    <record id="view_cabin_inspection_tree" model="ir.ui.view">
+        <field name="name">cabin.inspection.tree</field>
+        <field name="model">cabin.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Porta-Cabin Inspections">
+                <field name="name"/>
+                <field name="project_name"/>
+                <field name="inspector_name"/>
+                <field name="inspection_date"/>
+                <field name="total_cabins"/>
+                <field name="defective_cabins"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action for Defect Codes -->
+    <record id="action_cabin_defect_code" model="ir.actions.act_window">
+        <field name="name">Defect Codes</field>
+        <field name="res_model">cabin.defect.code</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Action for Inspections -->
+    <record id="action_cabin_inspection" model="ir.actions.act_window">
+        <field name="name">Porta-Cabin Inspections</field>
+        <field name="res_model">cabin.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first portable cabin inspection
+            </p>
+            <p>
+                Track workplace safety through systematic cabin inspection.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_cabin_inspection" name="Plant And Facility Society" parent="job_observation_main_menu"
+              sequence="20"/>
+    <menuitem id="cabin_inspection_submenu_menu" name="Portable Cabin Inspection"
+              parent="menu_cabin_inspection"
+              action="action_cabin_inspection" sequence="10"/>
+
+</odoo>

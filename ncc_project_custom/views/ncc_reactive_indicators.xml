@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reactive_indicators_form" model="ir.ui.view">
+         <field name="name">reactive.indicators.form</field>
+         <field name="model">reactive.indicators</field>
+        <field name="arch" type="xml">
+            <form string="Reactive Indicators">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="month_sel" required="1"/>
+                        </group>
+                        <group>
+                             <field name="pjt_year" readonly="1"/>
+                            <field name="ncc_project_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="environmental_incidents"/>
+                            <field name="dangerous_occur"/>
+                            <field name="first_aid_cases"/>
+                            <field name="restricted_workday_cases"/>
+                            <field name="owr_lti"/>
+                            <field name="fatal"/>
+                        </group>
+                        <group>
+                            <field name="nearmiss"/>
+                            <field name="mvi"/>
+                            <field name="property_damage"/>
+                             <field name="medical_treatment_cases"/>
+                             <field name="lost_workday"/>
+                             <field name="wr_lti"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

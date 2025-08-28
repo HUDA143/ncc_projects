@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mewp_inspection_form" model="ir.ui.view">
+        <field name="name">mewp.inspection.form</field>
+        <field name="model">mewp.inspection</field>
+        <field name="arch" type="xml">
+            <form string="MEWP Inspection">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="operator_name"/>
+                            <field name="load_capacity_m2"/>
+                        </group>
+                        <group>
+                            <field name="supervisor_name"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                      <page string="Machine Operation">
+                            <group>
+                                <group>
+                                    <field name="lockable_isolator"/>
+                                    <field name="battery_condition"/>
+                                    <field name="guardrails_condition"/>
+                                    <field name="operating_instructions"/>
+                                    <field name="estop_button"/>
+                                    <field name="fire_extinguisher"/>
+                                    <field name="tires_condition"/>
+                                    <field name="exhaust_system"/>
+                                    <field name="control_panel"/>
+                                    <field name="lifting_hooks"/>
+                                    <field name="radiator_cap"/>
+                                    <field name="fuel_cap"/>
+                                    <field name="safety_decals"/>
+                                </group>
+                                <group>
+                                    <field name="maintenance_records"/>
+                                    <field name="hydraulic_pump"/>
+                                    <field name="tow_frame"/>
+                                    <field name="push_bar"/>
+                                    <field name="pipework"/>
+                                    <field name="statutory_inspection"/>
+                                    <field name="reversing_alarm"/>
+                                    <field name="harness_points"/>
+                                    <field name="safety_equipment"/>
+                                    <field name="pivot_points"/>
+                                    <field name="control_levers"/>
+                                    <field name="other_machine"/>
+                                    <field name="other_machine_notes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Work Environment">
+                            <group>
+                                <field name="operating_surface"/>
+                                <field name="working_area"/>
+                                <field name="obstructions_weather"/>
+                                <field name="fall_protection"/>
+                                <field name="controls"/>
+                                <field name="work_position"/>
+                                <field name="loads"/>
+                                <field name="guardrails_outriggers"/>
+                            </group>
+                        </page>
+                        <page string="Other Information">
+                            <group>
+                                <field name="current_hours"/>
+                                <field name="registration_no"/>
+                                <field name="location"/>
+                                <field name="insurance_no"/>
+                                <field name="fuel_level"/>
+                            </group>
+                            <group>
+                                <field name="comments"/>
+                                <field name="reinspection_required"/>
+                            </group>
+                            <group>
+                                <field name="operator_signature" widget="signature"/>
+                                <field name="operator_signature_date"/>
+                                <field name="supervisor_signature" widget="signature"/>
+                                <field name="supervisor_signature_date"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mewp_inspection_tree" model="ir.ui.view">
+        <field name="name">mewp.inspection.tree</field>
+        <field name="model">mewp.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="MEWP Inspections">
+                <field name="inspection_date"/>
+                <field name="project_name"/>
+                <field name="operator_name"/>
+                <field name="supervisor_name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_mewp_inspection" model="ir.actions.act_window">
+        <field name="name">MEWP Inspections</field>
+        <field name="res_model">mewp.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first MEWP inspection
+            </p>
+            <p>
+                Track and manageMEWP inspections with detailed checklists
+                for framework and platform components.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_mewp_inspection" name="MEWP Inspections" parent="menu_safety_harness_inspection_root"
+              action="action_mewp_inspection" sequence="30"/>
+
+
+</odoo>

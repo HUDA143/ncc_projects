@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_medical_oxygen_inspection_form" model="ir.ui.view">
+        <field name="name">medical.oxygen.inspection.form</field>
+        <field name="model">medical.oxygen.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Medical Oxygen Inspection">
+                <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                    </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group string="Contractor Information">
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Inspection Details">
+                            <field name="date_inspection"/>
+                            <field name="inspector_name"/>
+                            <field name="inspector_signature" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Equipment Inspection">
+                            <field name="equipment_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="equipment_name"/>
+                                    <field name="oxygen_tank_no"/>
+                                    <field name="jan"/>
+                                    <field name="feb"/>
+                                    <field name="mar"/>
+                                    <field name="apr"/>
+                                    <field name="may"/>
+                                    <field name="jun"/>
+                                    <field name="jul"/>
+                                    <field name="aug"/>
+                                    <field name="sep"/>
+                                    <field name="oct"/>
+                                    <field name="nov"/>
+                                    <field name="dec"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Comments">
+                            <field name="comment_line_ids">
+                                <tree editable="bottom">
+                                    <field name="date"/>
+                                    <field name="deviation"/>
+                                    <field name="action_taken"/>
+                                    <field name="signature" widget="image"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_medical_oxygen_inspection_tree" model="ir.ui.view">
+        <field name="name">medical.oxygen.inspection.tree</field>
+        <field name="model">medical.oxygen.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Medical Oxygen Inspections">
+                <field name="date_inspection"/>
+                <field name="inspector_name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_medical_oxygen_inspection_search" model="ir.ui.view">
+        <field name="name">medical.oxygen.inspection.search</field>
+        <field name="model">medical.oxygen.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Medical Oxygen Inspection">
+                <field name="inspector_name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="date_inspection"/>
+                <group expand="0" string="Group By">
+                    <filter string="Inspector" name="group_inspector" context="{'group_by': 'inspector_name'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_medical_oxygen_inspection" model="ir.actions.act_window">
+        <field name="name">Medical Oxygen Inspections</field>
+        <field name="res_model">medical.oxygen.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Medical Oxygen Inspection!
+            </p>
+        </field>
+    </record>
+
+
+
+     <!-- Menu Items -->
+
+    <menuitem id="menu_medical_oxygen_inspection" name="Medical Oxygen Inspections"
+              parent="menu_machinery_tool_equipment_root" action="action_medical_oxygen_inspection" sequence="100"/>
+</odoo>

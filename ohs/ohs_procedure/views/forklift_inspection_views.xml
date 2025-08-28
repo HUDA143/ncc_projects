@@ -1,0 +1,388 @@
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_forklift_inspection_tree" model="ir.ui.view">
+            <field name="name">forklift.inspection.tree</field>
+            <field name="model">forklift.inspection</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="week_no"/>
+                    <field name="operator_name"/>
+                    <field name="forklift_make_type"/>
+                    <field name="equipment_no"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_forklift_inspection_form" model="ir.ui.view">
+            <field name="name">forklift.inspection.form</field>
+            <field name="model">forklift.inspection</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_pdf_report" string="Print Report" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <!-- Project Information -->
+                        <group string="Project Information">
+                            <group>
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="project_name"/>
+                            </group>
+                            <group>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <!-- Equipment and Operator Information -->
+                        <group string="Equipment &amp; Operator Information">
+                            <group>
+                                <field name="operator_name"/>
+                                <field name="certificate_expiry_date"/>
+                                <field name="forklift_make_type"/>
+                            </group>
+                            <group>
+                                <field name="equipment_no"/>
+                                <field name="year_of_manufacture"/>
+                                <field name="registration_no"/>
+                            </group>
+                        </group>
+
+                        <!-- Week Information -->
+                        <group string="Week Information">
+                            <field name="week_no"/>
+                            <field name="date"/>
+                        </group>
+
+                        <notebook>
+                            <!-- Saturday Inspection -->
+                            <page string="Saturday">
+                                <group string="Saturday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_sat"/>
+                                        <field name="switches_working_sat"/>
+                                        <field name="gauges_working_sat"/>
+                                        <field name="brakes_working_sat"/>
+                                        <field name="hoisting_working_sat"/>
+                                        <field name="horn_working_sat"/>
+                                        <field name="lights_working_sat"/>
+                                        <field name="pedal_rubbers_sat"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_sat"/>
+                                        <field name="wheel_rims_tires_sat"/>
+                                        <field name="pipes_condition_sat"/>
+                                        <field name="oil_coolant_sat"/>
+                                        <field name="fan_belts_sat"/>
+                                        <field name="caps_secure_sat"/>
+                                        <field name="battery_mounting_sat"/>
+                                        <field name="control_levers_sat"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_sat"/>
+                                        <field name="safety_belt_sat"/>
+                                        <field name="hydraulic_oil_sat"/>
+                                        <field name="gas_shutoff_sat"/>
+                                        <field name="gas_tank_mountings_sat"/>
+                                        <field name="reverse_siren_sat"/>
+                                        <field name="beacon_light_sat"/>
+                                        <field name="fire_extinguisher_sat"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_sat"/>
+                                </group>
+                            </page>
+
+                            <!-- Sunday Inspection -->
+                            <page string="Sunday">
+                                <group string="Sunday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_sun"/>
+                                        <field name="switches_working_sun"/>
+                                        <field name="gauges_working_sun"/>
+                                        <field name="brakes_working_sun"/>
+                                        <field name="hoisting_working_sun"/>
+                                        <field name="horn_working_sun"/>
+                                        <field name="lights_working_sun"/>
+                                        <field name="pedal_rubbers_sun"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_sun"/>
+                                        <field name="wheel_rims_tires_sun"/>
+                                        <field name="pipes_condition_sun"/>
+                                        <field name="oil_coolant_sun"/>
+                                        <field name="fan_belts_sun"/>
+                                        <field name="caps_secure_sun"/>
+                                        <field name="battery_mounting_sun"/>
+                                        <field name="control_levers_sun"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_sun"/>
+                                        <field name="safety_belt_sun"/>
+                                        <field name="hydraulic_oil_sun"/>
+                                        <field name="gas_shutoff_sun"/>
+                                        <field name="gas_tank_mountings_sun"/>
+                                        <field name="reverse_siren_sun"/>
+                                        <field name="beacon_light_sun"/>
+                                        <field name="fire_extinguisher_sun"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_sun"/>
+                                </group>
+                            </page>
+
+                            <!-- Monday Inspection -->
+                            <page string="Monday">
+                                <group string="Monday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_mon"/>
+                                        <field name="switches_working_mon"/>
+                                        <field name="gauges_working_mon"/>
+                                        <field name="brakes_working_mon"/>
+                                        <field name="hoisting_working_mon"/>
+                                        <field name="horn_working_mon"/>
+                                        <field name="lights_working_mon"/>
+                                        <field name="pedal_rubbers_mon"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_mon"/>
+                                        <field name="wheel_rims_tires_mon"/>
+                                        <field name="pipes_condition_mon"/>
+                                        <field name="oil_coolant_mon"/>
+                                        <field name="fan_belts_mon"/>
+                                        <field name="caps_secure_mon"/>
+                                        <field name="battery_mounting_mon"/>
+                                        <field name="control_levers_mon"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_mon"/>
+                                        <field name="safety_belt_mon"/>
+                                        <field name="hydraulic_oil_mon"/>
+                                        <field name="gas_shutoff_mon"/>
+                                        <field name="gas_tank_mountings_mon"/>
+                                        <field name="reverse_siren_mon"/>
+                                        <field name="beacon_light_mon"/>
+                                        <field name="fire_extinguisher_mon"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_mon"/>
+                                </group>
+                            </page>
+
+                            <!-- Tuesday Inspection -->
+                            <page string="Tuesday">
+                                <group string="Tuesday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_tue"/>
+                                        <field name="switches_working_tue"/>
+                                        <field name="gauges_working_tue"/>
+                                        <field name="brakes_working_tue"/>
+                                        <field name="hoisting_working_tue"/>
+                                        <field name="horn_working_tue"/>
+                                        <field name="lights_working_tue"/>
+                                        <field name="pedal_rubbers_tue"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_tue"/>
+                                        <field name="wheel_rims_tires_tue"/>
+                                        <field name="pipes_condition_tue"/>
+                                        <field name="oil_coolant_tue"/>
+                                        <field name="fan_belts_tue"/>
+                                        <field name="caps_secure_tue"/>
+                                        <field name="battery_mounting_tue"/>
+                                        <field name="control_levers_tue"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_tue"/>
+                                        <field name="safety_belt_tue"/>
+                                        <field name="hydraulic_oil_tue"/>
+                                        <field name="gas_shutoff_tue"/>
+                                        <field name="gas_tank_mountings_tue"/>
+                                        <field name="reverse_siren_tue"/>
+                                        <field name="beacon_light_tue"/>
+                                        <field name="fire_extinguisher_tue"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_tue"/>
+                                </group>
+                            </page>
+
+                            <!-- Wednesday Inspection -->
+                            <page string="Wednesday">
+                                <group string="Wednesday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_wed"/>
+                                        <field name="switches_working_wed"/>
+                                        <field name="gauges_working_wed"/>
+                                        <field name="brakes_working_wed"/>
+                                        <field name="hoisting_working_wed"/>
+                                        <field name="horn_working_wed"/>
+                                        <field name="lights_working_wed"/>
+                                        <field name="pedal_rubbers_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_wed"/>
+                                        <field name="wheel_rims_tires_wed"/>
+                                        <field name="pipes_condition_wed"/>
+                                        <field name="oil_coolant_wed"/>
+                                        <field name="fan_belts_wed"/>
+                                        <field name="caps_secure_wed"/>
+                                        <field name="battery_mounting_wed"/>
+                                        <field name="control_levers_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_wed"/>
+                                        <field name="safety_belt_wed"/>
+                                        <field name="hydraulic_oil_wed"/>
+                                        <field name="gas_shutoff_wed"/>
+                                        <field name="gas_tank_mountings_wed"/>
+                                        <field name="reverse_siren_wed"/>
+                                        <field name="beacon_light_wed"/>
+                                        <field name="fire_extinguisher_wed"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_wed"/>
+                                </group>
+                            </page>
+
+                            <!-- Thursday Inspection -->
+                            <page string="Thursday">
+                                <group string="Thursday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_thu"/>
+                                        <field name="switches_working_thu"/>
+                                        <field name="gauges_working_thu"/>
+                                        <field name="brakes_working_thu"/>
+                                        <field name="hoisting_working_thu"/>
+                                        <field name="horn_working_thu"/>
+                                        <field name="lights_working_thu"/>
+                                        <field name="pedal_rubbers_thu"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_thu"/>
+                                        <field name="wheel_rims_tires_thu"/>
+                                        <field name="pipes_condition_thu"/>
+                                        <field name="oil_coolant_thu"/>
+                                        <field name="fan_belts_thu"/>
+                                        <field name="caps_secure_thu"/>
+                                        <field name="battery_mounting_thu"/>
+                                        <field name="control_levers_thu"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_thu"/>
+                                        <field name="safety_belt_thu"/>
+                                        <field name="hydraulic_oil_thu"/>
+                                        <field name="gas_shutoff_thu"/>
+                                        <field name="gas_tank_mountings_thu"/>
+                                        <field name="reverse_siren_thu"/>
+                                        <field name="beacon_light_thu"/>
+                                        <field name="fire_extinguisher_thu"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_thu"/>
+                                </group>
+                            </page>
+
+                            <!-- Friday Inspection -->
+                            <page string="Friday">
+                                <group string="Friday Inspection">
+                                    <group>
+                                        <field name="lubrication_adequate_fri"/>
+                                        <field name="switches_working_fri"/>
+                                        <field name="gauges_working_fri"/>
+                                        <field name="brakes_working_fri"/>
+                                        <field name="hoisting_working_fri"/>
+                                        <field name="horn_working_fri"/>
+                                        <field name="lights_working_fri"/>
+                                        <field name="pedal_rubbers_fri"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_fri"/>
+                                        <field name="wheel_rims_tires_fri"/>
+                                        <field name="pipes_condition_fri"/>
+                                        <field name="oil_coolant_fri"/>
+                                        <field name="fan_belts_fri"/>
+                                        <field name="caps_secure_fri"/>
+                                        <field name="battery_mounting_fri"/>
+                                        <field name="control_levers_fri"/>
+                                    </group>
+                                    <group>
+                                        <field name="compartment_seat_fri"/>
+                                        <field name="safety_belt_fri"/>
+                                        <field name="hydraulic_oil_fri"/>
+                                        <field name="gas_shutoff_fri"/>
+                                        <field name="gas_tank_mountings_fri"/>
+                                        <field name="reverse_siren_fri"/>
+                                        <field name="beacon_light_fri"/>
+                                        <field name="fire_extinguisher_fri"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="fit_for_use_fri"/>
+                                </group>
+                            </page>
+
+                            <!-- Signatures -->
+                            <page string="Signatures">
+                                <group string="Personnel Information">
+                                    <group>
+                                        <field name="checked_by"/>
+                                    </group>
+                                    <group>
+                                        <field name="review_by"/>
+                                    </group>
+                                    <group>
+                                        <field name="audit_by"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Comments -->
+                            <page string="Comments">
+                                <group string="Comments Log">
+                                    <field name="comments_1" string="Comment 1" nolabel="0" placeholder="Enter comment 1..."/>
+                                    <field name="comments_2" string="Comment 2" nolabel="0" placeholder="Enter comment 2..."/>
+                                    <field name="comments_3" string="Comment 3" nolabel="0" placeholder="Enter comment 3..."/>
+                                    <field name="comments_4" string="Comment 4" nolabel="0" placeholder="Enter comment 4..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_forklift_inspection" model="ir.actions.act_window">
+            <field name="name">Forklift Daily Inspections</field>
+            <field name="res_model">forklift.inspection</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_forklift_inspection" name="Forklift Daily Inspections" sequence="30"
+                  parent="menu_lifting_machinery_root" action="action_forklift_inspection"/>
+    </data>
+</odoo>

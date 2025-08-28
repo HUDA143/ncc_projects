@@ -1,0 +1,106 @@
+<!-- views/fixed_ladder_checklist_views.xml -->
+
+<odoo>
+    <record id="view_fixed_ladder_checklist_form" model="ir.ui.view">
+        <field name="name">fixed.ladder.checklist.form</field>
+        <field name="model">fixed.ladder.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Fixed Ladder Checklist">
+                 <header>
+                    <button name="print_report" string="Print Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Checklist">
+                            <field name="checklist_line_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="id_no"/>
+                                    <field name="department"/>
+                                    <field name="location"/>
+                                    <field name="q1_status"/>
+                                    <field name="q2_status"/>
+                                    <field name="q3_status"/>
+                                    <field name="q4_status"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Deviations">
+                            <field name="deviation_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="id_no"/>
+                                    <field name="action"/>
+                                    <field name="action_by"/>
+                                    <field name="date_closed_out"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Inspection Details">
+                            <group>
+                                <field name="inspection_date"/>
+                                <field name="inspector_name"/>
+                                <field name="inspector_signature" widget="image"/>
+                                <field name="spot_check_audit"/>
+                            </group>
+                        </page>
+
+                        <page string="Notes">
+                            <field name="notes" readonly="1"/>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fixed_ladder_checklist_tree" model="ir.ui.view">
+        <field name="name">fixed.ladder.checklist.tree</field>
+        <field name="model">fixed.ladder.checklist</field>
+        <field name="arch" type="xml">
+            <tree string="Fixed Ladder Checklists">
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="project_name"/>
+                <field name="inspection_date"/>
+                <field name="inspector_name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_fixed_ladder_checklist" model="ir.actions.act_window">
+        <field name="name">Fixed Ladder Checklists</field>
+        <field name="res_model">fixed.ladder.checklist</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--  Menu Items -->
+    <menuitem id="menu_fixed_ladder_checklist" name="Fixed Ladder Checklists"  action="action_fixed_ladder_checklist"
+              parent="menu_safety_harness_inspection_root" sequence="60"/>
+
+
+
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_training_certificate_form" model="ir.ui.view">
+         <field name="name">training.certificate.form</field>
+         <field name="model">training.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Training &amp; Certifcation">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="month_sel" required="1"/>
+                        </group>
+                        <group>
+                            <field name="pjt_year" readonly="1"/>
+                            <field name="ncc_project_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="iirsm_managing_risk"/>
+                            <field name="incidents_investigators"/>
+                            <field name="first_aider"/>
+                            <field name="ptw_receiver"/>
+                            <field name="work_height"/>
+                            <field name="rigger1"/>
+                            <field name="scaffolding_inspector"/>
+                            <field name="scaffolder_erectors"/>
+                            <field name="hazcom"/>
+                        </group>
+                        <group>
+                            <field name="risk_assessor"/>
+                            <field name="fire_warden"/>
+                            <field name="ptw_issuer"/>
+                             <field name="emergency_coordinator"/>
+                             <field name="work_height_emergency"/>
+                             <field name="rigger2"/>
+                            <field name="rigger2"/>
+                            <field name="scaffolding_supervisor"/>
+                            <field name="loto"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

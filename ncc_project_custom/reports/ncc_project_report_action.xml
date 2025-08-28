@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Definition -->
+    <record id="ncc_project_xlsx_report" model="ir.actions.report">
+        <field name="name">NCC Project XLSX Report</field>
+        <field name="model">ncc.project.data</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">ncc_project.ncc_project_xlsx</field>
+        <field name="report_file">ncc_project.ncc_project_xlsx</field>
+        <field name="binding_model_id" ref="model_ncc_project_data"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

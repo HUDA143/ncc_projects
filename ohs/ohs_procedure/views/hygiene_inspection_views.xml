@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="hygiene_inspection_tree_view" model="ir.ui.view">
+        <field name="name">hygiene.inspection.tree</field>
+        <field name="model">hygiene.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="weekend_date"/>
+                <field name="operating_area"/>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="location"/>
+                <field name="inspector_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="hygiene_inspection_form_view" model="ir.ui.view">
+        <field name="name">hygiene.inspection.form</field>
+        <field name="model">hygiene.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pdf_report" type="object" string="PDF Report" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="department"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                            <field name="weekend_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+
+                            </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Items">
+                            <field name="inspection_line_ids" nolabel="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="item_no" readonly="1"/>
+                                    <field name="description" readonly="1"/>
+                                    <field name="is_header" invisible="1"/>
+                                    <field name="saturday" widget="selection"/>
+                                    <field name="sunday" widget="selection"/>
+                                    <field name="monday" widget="selection"/>
+                                    <field name="tuesday" widget="selection"/>
+                                    <field name="wednesday" widget="selection"/>
+                                    <field name="thursday" widget="selection"/>
+                                    <field name="friday" widget="selection"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Corrective Actions">
+                            <field name="corrective_action_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="corrective_action"/>
+                                    <field name="action_date"/>
+                                    <field name="closed_out"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Signatures">
+                            <group>
+                                <group string="Inspector">
+                                    <field name="inspector_name"/>
+                                    <field name="inspector_date"/>
+                                    <field name="inspector_signature" widget="image" options="{'size': [200, 100]}"/>
+                                </group>
+                                <group string="Manager">
+                                    <field name="manager_name"/>
+                                    <field name="manager_date"/>
+                                    <field name="manager_signature" widget="image" options="{'size': [200, 100]}"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+
+                    <group string="Comments">
+                        <field name="comments" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="hygiene_inspection_action" model="ir.actions.act_window">
+        <field name="name">Hygiene Inspections</field>
+        <field name="res_model">hygiene.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first hygiene inspection!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="hygiene_inspection_menu" name="Hygiene Inspections" parent="menu_cabin_inspection" action="hygiene_inspection_action" sequence="130"/>
+</odoo>

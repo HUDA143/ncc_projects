@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_earth_leakage_inspection_form" model="ir.ui.view">
+            <field name="name">earth.leakage.inspection.form</field>
+            <field name="model">earth.leakage.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Earth Leakage Inspection">
+                    <header>
+                        <button name="action_print_report" string="Print Report" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="operating_area"/>
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="inspector_name"/>
+                            </group>
+                            <group>
+                                <field name="department"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                                <field name="year"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Inspection Details">
+                                <field name="inspection_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="location"/>
+                                        <field name="db_no"/>
+                                        <field name="el_setting"/>
+                                        <field name="circuit"/>
+                                        <field name="switch_socket_no"/>
+                                        <field name="q1_check"/>
+                                        <field name="q1_action"/>
+                                        <field name="q2_check"/>
+                                        <field name="q2_action"/>
+                                        <field name="q3_check"/>
+                                        <field name="q3_action"/>
+                                        <field name="q4_check"/>
+                                        <field name="q4_action"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Comments">
+                                <field name="comment_ids">
+                                    <tree editable="bottom">
+                                        <field name="id_number"/>
+                                        <field name="comments"/>
+                                        <field name="action"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_earth_leakage_inspection_tree" model="ir.ui.view">
+            <field name="name">earth.leakage.inspection.tree</field>
+            <field name="model">earth.leakage.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Earth Leakage Inspections">
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="inspector_name"/>
+                    <field name="year"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_earth_leakage_inspection" model="ir.actions.act_window">
+            <field name="name">Earth Leakage Inspection</field>
+            <field name="res_model">earth.leakage.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Earth Leakage Inspection!
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_earth_leakage_inspection" name="Earth Leakage Inspections" parent="menu_electrical_guarding_root"
+                  action="action_earth_leakage_inspection" sequence="40"/>
+    </data>
+</odoo>

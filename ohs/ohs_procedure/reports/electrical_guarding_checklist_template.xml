@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <template id="electrical_guarding_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                vertical-align: top;
+                            }
+                            .checklist-table {
+                                width: 100%;
+                                border-collapse: collapse;
+
+                            }
+                            .checklist-table th, .checklist-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                text-align: left;
+                            }
+                            .inspection-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                                font-size: 10px;
+                            }
+                            .inspection-table th, .inspection-table td {
+                                border: 1px solid black;
+                                padding: 4px;
+                                text-align: center;
+                            }
+                            .notes-box {
+                                border: 1px solid black;
+                                padding: 10px;
+                                margin-bottom: 20px;
+                                background-color: #f9f9f9;
+                            }
+                            .legend-box {
+                                border: 1px solid black;
+                                padding: 10px;
+                                margin-bottom: 20px;
+                                background-color: #e9e9e9;
+                            }
+                            .comments-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .comments-table th, .comments-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                            }
+                            .signature-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .signature-table td {
+                                border: 1px solid black;
+                                padding: 15px;
+                                vertical-align: top;
+                            }
+                            .photo-grid {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+                            .photo-cell {
+                                border: 1px solid black;
+                                padding: 10px;
+                                width: 50%;
+                                height: 200px;
+                                vertical-align: top;
+                            }
+                        </style>
+                         <!-- Header Section with Logos -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">GENERAL ELECTRICAL SAFETY</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-11-F03 (A) ELECTRICAL GUARDING CHECKLIST</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/plant_and_facility_safety/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+                        <!-- Notes Section -->
+                        <div class="row">
+                        <div class="notes-box">
+                            <strong>Notes: Do not "tick". Write Ok or use the code of the specific deviation in the legend. If the Guard is defective, it must be tagged "Defective" and must be reported to the person responsible for the repair of the equipment. If the guard is beyond repair, it must be replaced by a new guard to discourage the use of makeshift equipment.</strong>
+                        </div>
+                            </div>
+
+                        <!-- Checklist Items -->
+                        <div class="row">
+                        <table class="checklist-table">
+                            <thead>
+                                <tr>
+                                    <th width="15%" style="background-color:#E89C3A;">ITEMS TO BE CHECKED</th>
+                                    <th width="85%" style="background-color:#BFEFF8;">LEGEND: OK-ALL IN GOOD CONDITION, DM-DAMAGED/ MISSING, REP-REQUIRES REPAIR, C-COMMENTS</th>
+                                </tr>
+                            </thead>
+                           </table>
+                             <table class="checklist-table">
+                            <tbody>
+                                <tr>
+                                    <td>1. Panel covers and doors</td>
+
+                                </tr>
+                                <tr>
+                                    <td>2. Buss bars enclosed</td>
+
+                                </tr>
+                                <tr>
+                                    <td>3. Contacts enclosed</td>
+
+                                </tr>
+                                <tr>
+                                    <td>4. Back covers in place</td>
+
+                                </tr>
+                                <tr>
+                                    <td>5. DB's face plates enclosed</td>
+
+                                </tr>
+                                <tr>
+                                    <td>6. Transformer bays fenced and locked</td>
+
+                                </tr>
+                                <tr>
+                                    <td>7. Energized equipment within normal reach enclosed</td>
+                                </tr>
+                                <tr>
+                                    <td>8. Electrical and Arc Flash labeling</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <!-- Monthly Inspection Table -->
+                         <div class="row">
+                        <table class="inspection-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">GUARD ID NO</th>
+                                    <th rowspan="2">LOCATION</th>
+                                    <th colspan="12" style="background-color:#D96C0D;">MONTH (YEAR: <span t-field="doc.inspection_year"/>)</th>
+                                </tr>
+                                <tr style="background-color:#D96C0D;">
+                                    <th>Jan.</th>
+                                    <th>Feb.</th>
+                                    <th>Mar.</th>
+                                    <th>Apr.</th>
+                                    <th>May</th>
+                                    <th>Jun.</th>
+                                    <th>Jul.</th>
+                                    <th>Aug</th>
+                                    <th>Sep.</th>
+                                    <th>Oct</th>
+                                    <th>Nov.</th>
+                                    <th>Dec.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.guard_inspection_lines" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.guard_id_no"/></td>
+                                        <td><span t-field="line.location"/></td>
+                                        <td><span t-field="line.jan_status"/></td>
+                                        <td><span t-field="line.feb_status"/></td>
+                                        <td><span t-field="line.mar_status"/></td>
+                                        <td><span t-field="line.apr_status"/></td>
+                                        <td><span t-field="line.may_status"/></td>
+                                        <td><span t-field="line.jun_status"/></td>
+                                        <td><span t-field="line.jul_status"/></td>
+                                        <td><span t-field="line.aug_status"/></td>
+                                        <td><span t-field="line.sep_status"/></td>
+                                        <td><span t-field="line.oct_status"/></td>
+                                        <td><span t-field="line.nov_status"/></td>
+                                        <td><span t-field="line.dec_status"/></td>
+                                    </tr>
+                                </t>
+                                <!-- Empty rows for manual filling -->
+                                <t t-foreach="range(10)" t-as="i">
+                                    <tr style="height: 30px;">
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="2">Date of Inspection</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="2">Name of Inspector</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="2">Signature</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                        <!-- Comments Section -->
+                        <h4>COMMENTS:</h4>
+                        <table class="comments-table">
+                            <thead>
+                                <tr>
+                                    <th width="15%">ID NO</th>
+                                    <th width="85%">COMMENTS LOG</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.comment_lines" t-as="comment">
+                                    <tr>
+                                        <td><span t-field="comment.id_no"/></td>
+                                        <td><span t-field="comment.comment"/></td>
+                                    </tr>
+                                </t>
+                                <!-- Empty rows for manual filling -->
+                                <t t-foreach="range(5)" t-as="i">
+                                    <tr style="height: 40px;">
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                         </div>
+                         <!-- Footer Information -->
+                        <div class="row" style="margin-top: 38px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                         <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">GENERAL ELECTRICAL SAFETY</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-11-F03 (A) ELECTRICAL GUARDING CHECKLIST</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/plant_and_facility_safety/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                         <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>Compiled by:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.compiled_by"/>
+                            </div>
+                            <div class="col-3"
+                                 style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>MANAGER NAME:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.manager_name"/>
+                            </div>
+                        </div>
+
+                         <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>COMPILED DATE:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.compiled_date"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE APPROVED:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.approved_date"/>
+                            </div>
+                        </div>
+
+                         <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+<!--                                <span t-field="doc.operating_area"/>-->
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+<!--                                <span t-field="doc.department"/>-->
+                            </div>
+                        </div>
+                        <!-- Photos Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+
+                            <h3 style="text-align: center; margin-bottom: 20px;color:blue;">Photos of an electrical machine with safeguard</h3>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+
+                            <table class="photo-grid">
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_1">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_1" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_2">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_2" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_3">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_3" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_4">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_4" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_5">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_5" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                    <td class="photo-cell">
+                                        <strong>Ref. No____________</strong><br/><br/>
+                                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                                        <t t-if="doc.photo_6">
+                                            <br/><br/>
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.photo_6" style="max-width: 100%; max-height: 150px;"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                         <!-- Footer Information -->
+                        <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">GENERAL ELECTRICAL SAFETY</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-11-F03 (A) ELECTRICAL GUARDING CHECKLIST</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/plant_and_facility_safety/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <h4 style="text-decoration: underline; text-align: center; margin-top: 30px;">Example of a machine with a safety guard for your reference</h4>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <!-- Reference Photos Section -->
+                            <table class="photo-grid" style="margin-top: 20px;">
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong style="text-decoration: underline;">Diesel Generator</strong>
+                                        <!-- Placeholder for reference image -->
+                                    </td>
+                                    <td class="photo-cell">
+                                        <strong style="text-decoration: underline;">Diesel Generator</strong>
+                                        <!-- Placeholder for reference image -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong style="text-decoration: underline;">Welding machine</strong>
+                                        <!-- Placeholder for reference image -->
+                                    </td>
+                                    <td class="photo-cell">
+                                        <strong style="text-decoration: underline;">Portable Electrical Generator</strong>
+                                        <!-- Placeholder for reference image -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="photo-cell">
+                                        <strong style="text-decoration: underline;">Mobile Light Tower</strong>
+                                        <!-- Placeholder for reference image -->
+                                    </td>
+                                    <td class="photo-cell">
+                                        <!-- Empty cell -->
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+                         <!-- Footer Information -->
+                        <div class="row" style="margin-top: 338px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+     </template>
+</odoo>

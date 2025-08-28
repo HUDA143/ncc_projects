@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_machine_guard_checklist">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                vertical-align: top;
+                            }
+                            .checklist-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .checklist-table th, .checklist-table td {
+                                border: 1px solid black;
+                                padding: 6px;
+                                text-align: left;
+                                vertical-align: middle;
+                            }
+                            .description-col {
+                                text-align: left;
+                            }
+                            .quarter-col {
+                                width: 12%;
+                            }
+                            .photo-grid {
+                                display: table;
+                                width: 100%;
+                                margin-top: 20px;
+                            }
+                            .photo-row {
+                                display: table-row;
+                            }
+                            .photo-cell {
+                                display: table-cell;
+                                width: 50%;
+                                padding: 10px;
+                                border: 1px solid black;
+                                vertical-align: top;
+                            }
+                            .signature-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 20px;
+                            }
+                            .signature-table td {
+                                border: 1px solid black;
+                                padding: 10px;
+                                height: 60px;
+                            }
+                        </style>
+                        <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border-right: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h4 style="margin-top: 10px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY</h4>
+                                <h5 style="margin-top: 5px;">OHS-PR-09-10-F03 (A) MACHINE GUARD CHECKLIST</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border-left: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                        <!-- Project Information Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-1" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                        <!-- Legend and Checklist -->
+                        <div class="row">
+                        <table class="checklist-table">
+                            <thead>
+                                <tr>
+                                    <th colspan="2" style="writing-mode: vertical-rl; text-orientation: mixed; width: 5%;">ITEMS TO BE CHECKED</th>
+                                    <th colspan="5" class="description-col">
+                                        <strong>LEGEND:</strong> OK -- ALL IN GOOD CONDITION, DM-- DAMAGED/MISSING, REP --REQUIRES REPAIR, C -- COMMENTS
+                                    </th>
+                                </tr>
+                                <tr class="description-col">
+                                    <td colspan="7">1. The guard is damaged or missing.</td>
+                                </tr>
+                                <tr>
+                                     <td  colspan="7" class="description-col">2. All machines that cannot be properly guarded are enclosed.</td>
+                                </tr>
+                                <tr>
+                                     <td  colspan="7" class="description-col">3.The guard does not cover the back side of the danger area.</td>
+                                </tr>
+                                <tr>
+                                     <td  colspan="7" class="description-col">4. Nip Points Guarded. (areas that could injure, crush, amputate or otherwise harm persons).</td>
+                                </tr>
+                                <tr>
+                                    <td  colspan="7" class="description-col">5.Rotating elements guarded.</td>
+                                </tr>
+                                <tr>
+                                   <td  colspan="7" class="description-col">6. V-Belts guarded.</td>
+                                </tr>
+                                <tr>
+                                   <td  colspan="7"  class="description-col">7.Chain drives guarded.</td>
+                                </tr>
+                                <tr>
+                                     <td  colspan="7" class="description-col">8. Shaft ends guarded.</td>
+                                </tr>
+                                <tr>
+                                     <td colspan="7" class="description-col">9. Guards are robust and made of correct material.</td>
+                                </tr>
+                                <tr>
+                                    <td  colspan="7" class="description-col">10. Easily to be removed, and replaced.</td>
+                                </tr>
+                                <tr>
+                                     <td  colspan="7" class="description-col">11. Moving parts within normal reach enclosed.</td>
+                                </tr>
+                                <tr>
+                                    <th style="width: 8%;">SNo</th>
+                                    <th style="width: 8%;">GUARD ID NO</th>
+                                    <th style="width: 8%;">LOCATION</th>
+                                    <th class="quarter-col" style="background-color:#3EC50D;"><strong>1st QUARTER</strong></th>
+                                    <th class="quarter-col" style="background-color:#F2EB2C;"><strong>2nd QUARTER</strong></th>
+                                    <th class="quarter-col" style="background-color:#2C7EF2;"><strong>3rd QUARTER</strong></th>
+                                    <th class="quarter-col" style="background-color:#F0CA0F;"><strong>4th QUARTER</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <!-- Dynamic checklist items -->
+                                <t t-foreach="doc.checklist_line_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line.sequence"/></td>
+                                        <td><t t-esc="line.guard_id_no"/></td>
+                                        <td><t t-esc="line.location"/></td>
+                                        <td><t t-esc="dict(line._fields['q1_status'].selection).get(line.q1_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['q2_status'].selection).get(line.q2_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['q3_status'].selection).get(line.q3_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['q4_status'].selection).get(line.q4_status, '')"/></td>
+                                    </tr>
+                                </t>
+
+                                <!-- Empty rows for manual completion -->
+                                <t t-foreach="range(10)" t-as="i">
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                        <td colspan="3" style="background-color:#DFDED8;">Name of Inspector:</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                <tr>
+                                        <td colspan="3" style="background-color:#DFDED8;">Date of Inspection</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                <tr>
+                                        <td colspan="3" style="background-color:#DFDED8;">Signature</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                        <!-- Comments Section -->
+                        <div class="row">
+                            <h5><strong>COMMENTS:</strong></h5>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid black; padding: 8px; background-color:#DFDED8;width: 15%;"><strong>ID NO</strong></th>
+                                        <th style="border: 1px solid black; padding: background-color:#DFDED8;8px;"><strong>COMMENTS LOG</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.comments_ids" t-as="comment">
+                                        <tr>
+                                            <td style="border: 1px solid black; padding: 8px;"><t t-esc="comment.id_no"/></td>
+                                            <td style="border: 1px solid black; padding: 8px;"><t t-esc="comment.comment"/></td>
+                                        </tr>
+                                    </t>
+                                    <!-- Empty rows for manual completion -->
+                                    <t t-foreach="range(5)" t-as="i">
+                                        <tr>
+                                            <td style="border: 1px solid black; padding: 20px;"></td>
+                                            <td style="border: 1px solid black; padding: 20px;"></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                         <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <strong>Compiled by:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.compiled_by"/>
+                            </div>
+                            <div class="col-2" style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>MANAGER NAME:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.manager_name"/>
+                            </div>
+                        </div>
+                         <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <strong>COMPILED DATE:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.compiled_date"/>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE APPROVED:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.date_approved"/>
+                            </div>
+                        </div>
+                         <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style=" border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.compiler_signature"/>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.manager_signature"/>
+                            </div>
+                        </div>
+
+                        <!-- Photos Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                        <div style="page-break-before: always;color:blue; background-color:#DFDED8;">
+                            <h5><strong>Photos for machine with safeguard</strong></h5>
+                        </div>
+                        </div>
+                       <div class="row">
+    <div class="photo-grid">
+        <t t-set="photo_count" t-value="0"/>
+        <t t-foreach="doc.photo_ids" t-as="photo">
+            <t t-if="photo_count % 2 == 0">
+            </t>
+
+            <div class="photo-cell">
+                <p><strong>Ref. No:</strong> <t t-esc="photo.ref_no"/></p>
+                <t t-if="photo.photo">
+                    <img t-att-src="image_data_uri(photo.photo)" style="max-width: 100%; max-height: 200px;"/>
+                </t>
+                <t t-else="">
+                    <div style="border: 1px dashed #ccc; height: 150px; text-align: center; line-height: 150px;">
+                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                    </div>
+                </t>
+                <p><t t-esc="photo.description"/></p>
+            </div>
+
+            <t t-set="photo_count" t-value="photo_count + 1"/>
+            <t t-if="photo_count % 2 == 0">
+
+            </t>
+        </t>
+
+        <!-- Fill remaining cells if odd number of photos -->
+        <t t-if="photo_count % 2 != 0">
+            <div class="photo-cell">
+                <p><strong>Ref. No:</strong> ________________</p>
+                <div style="border: 1px dashed #ccc; height: 150px; text-align: center; line-height: 150px;">
+                    Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                </div>
+                <p></p>
+            </div>
+        </t>
+
+        <!-- Add empty photo slots -->
+        <t t-foreach="range(3)" t-as="i">
+            <div class="photo-row">
+                <div class="photo-cell">
+                    <p><strong>Ref. No:</strong> ________________</p>
+                    <div style="border: 1px dashed #ccc; height: 150px; text-align: center; line-height: 150px;">
+                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                    </div>
+                    <p></p>
+                </div>
+                <div class="photo-cell">
+                    <p><strong>Ref. No:</strong> ________________</p>
+                    <div style="border: 1px dashed #ccc; height: 150px; text-align: center; line-height: 150px;">
+                        Put Your Photos here (Select from photos Below or Take photo of the Machine if not available)
+                    </div>
+                    <p></p>
+                </div>
+            </div>
+        </t>
+    </div>
+</div>
+<!--                            &lt;!&ndash; Example Images Section &ndash;&gt;-->
+                           <div class="row">
+                            <div style="margin-top: 40px;">
+                                <h4><u>Example of a machine with a safety guard for your reference</u></h4>
+                            </div>
+                           </div>
+                        <div class="row">
+
+
+    <!-- Electrical Machines Section -->
+    <table class="photo-table" style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+        <tr>
+            <td colspan="2" style="text-align: center; font-weight: bold;color:blue; background-color:#DFDED8;border: 1px solid black; padding: 8px;">
+                Photos for Electrical machine with safeguard
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px; width: 50%;">
+                <img t-att-src="'/web/image/reference_photos/column_drill.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Column drilling machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px; width: 50%;">
+                <img t-att-src="'/web/image/reference_photos/gasoline_drill.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Gasoline power drill ground drilling machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/diesel_generator1.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Diesel Generator</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/diesel_generator2.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Diesel Generator</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/grinder.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Grinder machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/portable_generator.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Portable Electrical Generator</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/wood_cutter.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Wood cutting machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/metal_cutter.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Metal cutter machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/air_compressor1.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Air compressor machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/air_compressor2.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Air compressor machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/welding_machine.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Welding machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/compactor1.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Compactor machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/plate_compactor1.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Plate compactor machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/plate_compactor2.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Plate compactor machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/plate_compactor3.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Plate compactor machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/road_cutter.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Asphalt Road Cutter Machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/transmission_line.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Overhead Transmission Line Conductor Stringing Machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/cement_mixer.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Industrial cement mixer machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/paint_mixer.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Paint mixer</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/cable_pulling.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Pulling cable machine for OHTL</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/light_tower.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Mobile Light Tower</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/curing_machine.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Curing machine</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/bending_machine.png'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Bending machine</strong>
+            </td>
+            <td style="border: 1px solid black; padding: 8px;">
+                <img t-att-src="'/web/image/reference_photos/jack_hammer.jpg'" style="width: 100%; height: auto; max-height: 200px;"/>
+                <br/>
+                <strong>Jack hammer</strong>
+            </td>
+        </tr>
+    </table>
+</div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                           <!-- Footer Information -->
+                        <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+      </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

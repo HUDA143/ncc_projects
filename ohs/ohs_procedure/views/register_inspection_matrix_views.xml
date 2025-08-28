@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_ohs_inspection_matrix_tree" model="ir.ui.view">
+        <field name="name">ohs.inspection.matrix.tree</field>
+        <field name="model">ohs.inspection.matrix</field>
+        <field name="arch" type="xml">
+            <tree string="Register Inspection Matrix">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="verified_by_id"/>
+                <field name="verification_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_ohs_inspection_matrix_form" model="ir.ui.view">
+        <field name="name">ohs.inspection.matrix.form</field>
+        <field name="model">ohs.inspection.matrix</field>
+        <field name="arch" type="xml">
+            <form string="Register Inspection Matrix">
+                <header>
+                    <button name="action_pdf_report"
+                            string="Pdf Report"
+                            type="object"
+                            class="btn-primary"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="verified_by_id"/>
+                            <field name="verification_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Lines">
+                            <field name="inspection_line_ids">
+                                <tree string="Inspection Items" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="form_description"/>
+                                    <field name="action_by"/>
+                                    <field name="followed_up_by"/>
+                                    <field name="review_frequency"/>
+                                    <field name="jan_status"/>
+                                    <field name="feb_status"/>
+                                    <field name="mar_status"/>
+                                    <field name="apr_status"/>
+                                    <field name="may_status"/>
+                                    <field name="jun_status"/>
+                                    <field name="jul_status"/>
+                                    <field name="aug_status"/>
+                                    <field name="sep_status"/>
+                                    <field name="oct_status"/>
+                                    <field name="nov_status"/>
+                                    <field name="dec_status"/>
+                                    <field name="completion_percentage" widget="progressbar"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Monthly Verification">
+                            <field name="inspection_line_ids" mode="kanban">
+                                <kanban>
+                                    <field name="form_description"/>
+                                    <field name="completion_percentage"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_card">
+                                                <div class="oe_kanban_content">
+                                                    <strong><field name="form_description"/></strong>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <field name="completion_percentage" widget="progressbar"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-2"><field name="jan_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Jan</div>
+                                                        <div class="col-2"><field name="feb_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Feb</div>
+                                                        <div class="col-2"><field name="mar_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Mar</div>
+                                                        <div class="col-2"><field name="apr_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Apr</div>
+                                                        <div class="col-2"><field name="may_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>May</div>
+                                                        <div class="col-2"><field name="jun_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Jun</div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-2"><field name="jul_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Jul</div>
+                                                        <div class="col-2"><field name="aug_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Aug</div>
+                                                        <div class="col-2"><field name="sep_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Sep</div>
+                                                        <div class="col-2"><field name="oct_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Oct</div>
+                                                        <div class="col-2"><field name="nov_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Nov</div>
+                                                        <div class="col-2"><field name="dec_status" widget="boolean_button" options="{'terminology': 'check'}"/><br/>Dec</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_ohs_inspection_matrix_search" model="ir.ui.view">
+        <field name="name">ohs.inspection.matrix.search</field>
+        <field name="model">ohs.inspection.matrix</field>
+        <field name="arch" type="xml">
+            <search string="OHS Inspection Matrix">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="verified_by_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Year" name="group_year" context="{'group_by': 'year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ohs_inspection_matrix" model="ir.actions.act_window">
+        <field name="name">Register Inspection Matrix</field>
+        <field name="res_model">ohs.inspection.matrix</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_ohs_inspection_matrix_tree"/>
+        <field name="search_view_id" ref="view_ohs_inspection_matrix_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first register Inspection Matrix
+            </p>
+            <p>
+                Track and manage your occupational health and safety inspections
+                with monthly monitoring and verification.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_ohs_main"
+              name="Confined and Enclosed Space Entry"
+              parent="job_observation_main_menu"
+              sequence="70"/>
+
+    <menuitem id="menu_ohs_inspection"
+              name="Register Inspection Matrix"
+              parent="menu_ohs_main"
+              action="action_ohs_inspection_matrix"
+              sequence="10"/>
+</odoo>

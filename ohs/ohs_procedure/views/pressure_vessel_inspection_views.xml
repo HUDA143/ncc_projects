@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_pressure_vessel_inspection_tree" model="ir.ui.view">
+        <field name="name">pressure.vessel.inspection.tree</field>
+        <field name="model">pressure.vessel.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Pressure Vessel Inspections">
+                <field name="vessel_id"/>
+                <field name="content_gas_air"/>
+                <field name="color_code"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="year"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_pressure_vessel_inspection_form" model="ir.ui.view">
+        <field name="name">pressure.vessel.inspection.form</field>
+        <field name="model">pressure.vessel.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Pressure Vessel Inspection">
+                 <header>
+                    <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <!-- Header Information -->
+                    <group string="Project Information">
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <!-- Vessel Information -->
+                    <group string="Vessel Information">
+                        <group>
+                            <field name="vessel_id"/>
+                            <field name="content_gas_air"/>
+<field name="content_other"
+       invisible="content_gas_air != 'other'"
+       required="content_gas_air == 'other'"/>
+                        </group>
+                        <group>
+                            <field name="color_code"/>
+                            <field name="year"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Monthly Inspections -->
+                        <page string="Monthly Inspections">
+                            <group string="First Quarter">
+                                <group>
+                                    <field name="jan_result"/>
+                                    <field name="jan_date"/>
+                                    <field name="jan_inspector"/>
+                                    <field name="jan_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="feb_result"/>
+                                    <field name="feb_date"/>
+                                    <field name="feb_inspector"/>
+                                    <field name="feb_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="mar_result"/>
+                                    <field name="mar_date"/>
+                                    <field name="mar_inspector"/>
+                                    <field name="mar_signature" widget="image"/>
+                                </group>
+                            </group>
+
+                            <group string="Second Quarter">
+                                <group>
+                                    <field name="apr_result"/>
+                                    <field name="apr_date"/>
+                                    <field name="apr_inspector"/>
+                                    <field name="apr_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="may_result"/>
+                                    <field name="may_date"/>
+                                    <field name="may_inspector"/>
+                                    <field name="may_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="jun_result"/>
+                                    <field name="jun_date"/>
+                                    <field name="jun_inspector"/>
+                                    <field name="jun_signature" widget="image"/>
+                                </group>
+                            </group>
+
+                            <group string="Third Quarter">
+                                <group>
+                                    <field name="jul_result"/>
+                                    <field name="jul_date"/>
+                                    <field name="jul_inspector"/>
+                                    <field name="jul_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="aug_result"/>
+                                    <field name="aug_date"/>
+                                    <field name="aug_inspector"/>
+                                    <field name="aug_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="sep_result"/>
+                                    <field name="sep_date"/>
+                                    <field name="sep_inspector"/>
+                                    <field name="sep_signature" widget="image"/>
+                                </group>
+                            </group>
+
+                            <group string="Fourth Quarter">
+                                <group>
+                                    <field name="oct_result"/>
+                                    <field name="oct_date"/>
+                                    <field name="oct_inspector"/>
+                                    <field name="oct_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="nov_result"/>
+                                    <field name="nov_date"/>
+                                    <field name="nov_inspector"/>
+                                    <field name="nov_signature" widget="image"/>
+                                </group>
+                                <group>
+                                    <field name="dec_result"/>
+                                    <field name="dec_date"/>
+                                    <field name="dec_inspector"/>
+                                    <field name="dec_signature" widget="image"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Correction Reports -->
+                        <page string="Correction Reports">
+                            <field name="correction_report_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="inspection_report_date"/>
+                                    <field name="inspected_by"/>
+                                    <field name="correction_report_date"/>
+                                    <field name="corrected_by"/>
+                                    <field name="safety_observation"/>
+                                    <field name="action_taken"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="sequence"/>
+                                                <field name="inspection_report_date"/>
+                                                <field name="inspected_by"/>
+                                                <field name="inspector_signature" widget="image"/>
+                                            </group>
+                                            <group>
+                                                <field name="correction_report_date"/>
+                                                <field name="corrected_by"/>
+                                                <field name="corrector_signature" widget="image"/>
+                                            </group>
+                                        </group>
+
+                                        <group string="Photos">
+                                            <group>
+                                                <field name="before_photo" widget="image"/>
+                                            </group>
+                                            <group>
+                                                <field name="after_photo" widget="image"/>
+                                            </group>
+                                        </group>
+
+                                        <group string="Observations and Actions">
+                                            <group>
+                                                <field name="safety_observation" widget="text"/>
+                                            </group>
+                                            <group>
+                                                <field name="action_taken" widget="text"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pressure_vessel_inspection" model="ir.actions.act_window">
+        <field name="name">Pressure Vessel Inspections</field>
+        <field name="res_model">pressure.vessel.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first pressure vessel inspection!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+
+    <menuitem id="menu_pressure_vessel_inspection" name="Pressure Vessel Inspections"
+              parent="menu_machinery_tool_equipment_root" action="action_pressure_vessel_inspection" sequence="50"/>
+</odoo>

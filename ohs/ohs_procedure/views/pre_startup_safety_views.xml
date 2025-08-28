@@ -1,0 +1,190 @@
+<!-- views/pre_startup_safety_views.xml -->
+
+<odoo>
+    <record id="view_pre_startup_safety_tree" model="ir.ui.view">
+        <field name="name">pre.startup.safety.tree</field>
+        <field name="model">pre.startup.safety</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="review_number"/>
+                <field name="project_name"/>
+                <field name="review_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pre_startup_safety_form" model="ir.ui.view">
+        <field name="name">pre.startup.safety.form</field>
+        <field name="model">pre.startup.safety</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>PRE-STARTUP SAFETY REVIEW CHECKLIST</h1>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <!-- Header Information -->
+                    <group>
+                        <group>
+                            <field name="review_number"/>
+                            <field name="review_date"/>
+                        </group>
+                        <group>
+                            <field name="department_area"/>
+                            <field name="plant_process_equipment"/>
+                        </group>
+                        <group>
+                            <field name="moc_number"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Initial Signatures Page -->
+                        <page string="Initial Signatures">
+                            <div class="o_form_label" style="margin-bottom: 10px; font-style: italic;">
+                                Sign below to indicate acceptance that the equipment or project is safe and satisfactory to startup with the exception of the noted constraining action items.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="dept_manager_name"/>
+                                    <field name="dept_manager_signature" widget="image"/>
+                                    <field name="dept_manager_date"/>
+                                </group>
+                                <group>
+                                    <field name="tech_services_name"/>
+                                    <field name="tech_services_signature" widget="image"/>
+                                    <field name="tech_services_date"/>
+                                </group>
+                                <group>
+                                    <field name="asset_mgmt_name"/>
+                                    <field name="asset_mgmt_signature" widget="image"/>
+                                    <field name="asset_mgmt_date"/>
+                                </group>
+                                <group>
+                                    <field name="health_safety_name"/>
+                                    <field name="health_safety_signature" widget="image"/>
+                                    <field name="health_safety_date"/>
+                                </group>
+                                <group>
+                                    <field name="environmental_name"/>
+                                    <field name="environmental_signature" widget="image"/>
+                                    <field name="environmental_date"/>
+                                </group>
+                                <group>
+                                    <field name="project_mgr_name"/>
+                                    <field name="project_mgr_signature" widget="image"/>
+                                    <field name="project_mgr_date"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Constraining Action Items Page -->
+                        <page string="Constraining Action Items">
+                            <div class="o_form_label" style="margin-bottom: 10px; font-weight: bold;">
+                                Items to be completed BEFORE authorization and startup
+                            </div>
+                            <field name="constraining_line_ids">
+                                <tree editable="bottom">
+                                    <field name="item_no"/>
+                                    <field name="details"/>
+                                    <field name="responsibility"/>
+                                    <field name="completion_date"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- Final Approval Page -->
+                        <page string="Final Approval">
+                            <div class="o_form_label" style="margin-bottom: 10px; font-style: italic;">
+                                Sign below only when all constraining action items are completed.
+                            </div>
+                            <group>
+                                <field name="final_dept_manager_name"/>
+                                <field name="final_dept_manager_signature" widget="image"/>
+                                <field name="final_dept_manager_date"/>
+                            </group>
+                        </page>
+
+                        <!-- Non-Constraining Action Items Page -->
+                        <page string="Non-Constraining Action Items">
+                            <div class="o_form_label" style="margin-bottom: 10px; font-weight: bold;">
+                                Items to be completed AFTER startup
+                            </div>
+                            <field name="non_constraining_line_ids">
+                                <tree editable="bottom">
+                                    <field name="item_no"/>
+                                    <field name="details"/>
+                                    <field name="responsibility"/>
+                                    <field name="completion_date"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- Checklist Items Page -->
+                        <page string="Safety Checklist">
+                            <div class="o_form_label" style="margin-bottom: 10px; font-weight: bold;">
+                                PRE-STARTUP SAFETY REVIEW CHECKLIST
+                            </div>
+                            <field name="checklist_line_ids">
+                                <tree editable="bottom">
+                                    <field name="pssr_item_no"/>
+                                    <field name="category_item"/>
+                                    <field name="response"/>
+                                    <field name="comments"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pre_startup_safety" model="ir.actions.act_window">
+        <field name="name">Pre-Startup Safety Reviews</field>
+        <field name="res_model">pre.startup.safety</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No change managements registered yet
+            </p>
+            <p>
+                Register identified change management ....
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_pre_startup_safety" name="Pre-Startup Safety Review Checklist"
+              parent="menu_change_management_root" action="action_pre_startup_safety" sequence="30"/>
+</odoo>

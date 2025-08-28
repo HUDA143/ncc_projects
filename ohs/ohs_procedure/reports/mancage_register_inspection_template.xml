@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mancage_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                    <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                        <h3 style="margin: 0; font-weight: bold; font-size: 18px;">LIFITING MACHINERY AND EQUIPMENT</h3>
+                        <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-19-F14 (A) MANCAGE REGISTER AND INSPECTION</h5>
+                    </div>
+                    <div class="col-3 text-center" style="padding: 15px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <img class="logo-cell" src="/ohs_procedure/static/img/img2.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Information Section -->
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Operating Area:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.operating_area"/>
+                    </div>
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Department:</strong>
+                    </div>
+                    <div class="col-3" style="padding: 8px;">
+                        <span t-field="doc.department"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                    <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Name:</strong>
+                    </div>
+                    <div class="col-9" style="padding: 8px;">
+                        <span t-field="doc.project_name"/>
+                    </div>
+                </div>
+
+                <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 20px;">
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contractor Name:</strong>
+                    </div>
+                    <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.contractor_name"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Project Type:</strong>
+                    </div>
+                    <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                        <span t-field="doc.project_type"/>
+                    </div>
+                    <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                        <strong>Contract No.:</strong>
+                    </div>
+                    <div class="col-1" style="padding: 8px;">
+                        <span t-field="doc.contract_no"/>
+                    </div>
+                </div>
+                         <!-- Main Inspection Table -->
+                        <table class="table table-bordered" style="font-size: 10px;">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" style="width: 25%;background-color:#9EAB54; vertical-align: middle; text-align: center;">
+                                        <strong>ITEMS TO BE INSPECTED</strong><br/>
+                                        <strong>(Write "OK" if correct, mark "X" if faulty, DO NOT TICK!)</strong>
+                                    </th>
+                                    <th rowspan="2" style="width: 8%;background-color:#EDA90C; vertical-align: middle; text-align: center;">
+                                        <strong>Cage No:</strong><br/>
+                                        <span t-field="doc.cage_number"/>
+                                    </th>
+                                    <th rowspan="2" style="width: 12%;background-color:#EDA90C;  vertical-align: middle; text-align: center;">
+                                        <strong>Location of Cage</strong><br/>
+                                        <span t-field="doc.cage_location"/>
+                                    </th>
+                                    <th rowspan="2" style="width: 10%;background-color:#EDA90C;  vertical-align: middle; text-align: center;">
+                                        <strong>MML / Rated capacity</strong><br/>
+                                        <span t-field="doc.mml_rated_capacity"/>
+                                    </th>
+                                    <th rowspan="2" style="width: 8%;background-color:#EDA90C;  vertical-align: middle; text-align: center;">
+                                        <strong>Max no of persons:</strong><br/>
+                                        <span t-field="doc.max_persons"/>
+                                    </th>
+                                    <th colspan="12" style="text-align: center;background-color:#EDA90C; ">
+                                        <strong>Month (Year: <span t-field="doc.year"/>)</strong>
+                                    </th>
+                                </tr>
+                                <tr style="background-color:#EDA90C; ">
+                                    <th style="width: 3%; text-align: center;"><strong>Jan</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Feb</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Mar</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Apr</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>May</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>June</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>July</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Aug</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Sep</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Oct</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Nov</strong></th>
+                                    <th style="width: 3%; text-align: center;"><strong>Dec</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Static Inspection Items -->
+                                <tr>
+                                    <td rowspan="26" style="vertical-align: top; padding: 8px;">
+                                        <div><strong>1 WELDS</strong></div>
+                                        <div>1.1 Inspect all welds for signs of wear, cracks</div>
+                                        <div>1.2 Are all sides closed to prevent tools falling off the cage?</div>
+                                        <br/>
+                                        <div><strong>2 SAFETY LATCHES</strong></div>
+                                        <div>2.1 Inspect the safety latch on the door of cage.</div>
+                                        <div>2.2 Inspect the safety bar inserted at rear of cage</div>
+                                        <div>2.3 Ensure the split pin on safety bar is in place.</div>
+                                        <br/>
+                                        <div><strong>3 GENERALS</strong></div>
+                                        <div>3.1 Check for damage.</div>
+                                        <div>3.2 Ensure the cage is used for personnel only.</div>
+                                        <div>3.3 No materials to be lifted inside the cage.</div>
+                                        <div>3.4 Is the rated capacity marked on the side of the cage?</div>
+                                        <div>3.5 Are the employees inside the cage harnessed to the frame. (Safety Belt)</div>
+                                        <div>3.6 Is the hook attachment on the telescopic handler showing signs of wear?</div>
+                                    </td>
+                                    <td style="text-align: center;"></td>
+                                    <td style="text-align: center;"></td>
+                                    <td style="text-align: center;"></td>
+                                    <td style="text-align: center;"></td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.january_result == 'ok'">OK</t>
+                                        <t t-if="doc.january_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.february_result == 'ok'">OK</t>
+                                        <t t-if="doc.february_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.march_result == 'ok'">OK</t>
+                                        <t t-if="doc.march_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.april_result == 'ok'">OK</t>
+                                        <t t-if="doc.april_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.may_result == 'ok'">OK</t>
+                                        <t t-if="doc.may_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.june_result == 'ok'">OK</t>
+                                        <t t-if="doc.june_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.july_result == 'ok'">OK</t>
+                                        <t t-if="doc.july_result == 'x'">X</t>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-if="doc.august_result == 'ok'">OK</t>
+                                        <t t-if="doc.august_result == 'x'">X</t>
+                                    </td>
+                                     <td style="text-align: center;">
+                                        <t t-if="doc.september_result == 'ok'">OK</t>
+                                        <t t-if="doc.september_result == 'x'">X</t>
+                                    </td>
+                                     <td style="text-align: center;">
+                                        <t t-if="doc.october_result == 'ok'">OK</t>
+                                        <t t-if="doc.october_result == 'x'">X</t>
+                                    </td>
+                                     <td style="text-align: center;">
+                                        <t t-if="doc.november_result == 'ok'">OK</t>
+                                        <t t-if="doc.november_result == 'x'">X</t>
+                                    </td>
+                                     <td style="text-align: center;">
+                                        <t t-if="doc.december_result == 'ok'">OK</t>
+                                        <t t-if="doc.december_result == 'x'">X</t>
+                                    </td>
+                                </tr>
+                                <!-- Additional empty rows for spacing -->
+                                <t t-foreach="range(14)" t-as="i">
+                                    <tr>
+                                        <td style="height: 20px;"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="text-align: center;">
+                                            <t t-if="doc.september_result == 'ok' and i == 0">OK</t>
+                                            <t t-if="doc.september_result == 'x' and i == 0">X</t>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-if="doc.october_result == 'ok' and i == 0">OK</t>
+                                            <t t-if="doc.october_result == 'x' and i == 0">X</t>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-if="doc.november_result == 'ok' and i == 0">OK</t>
+                                            <t t-if="doc.november_result == 'x' and i == 0">X</t>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-if="doc.december_result == 'ok' and i == 0">OK</t>
+                                            <t t-if="doc.december_result == 'x' and i == 0">X</t>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <!-- Signature Section -->
+                                <tr>
+                                    <td  style="background-color: #f8f9fa;"><strong>Assignment</strong></td>
+                                    <td colspan="2" style="background-color: #f8f9fa;"><strong>Name</strong></td>
+                                    <td  style="background-color: #f8f9fa;"><strong>Designation</strong></td>
+                                    <td colspan="12" style="background-color: #f8f9fa; text-align: center;"><strong>SIGNATURE</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Checked by:</td>
+                                    <td colspan="2"><span t-field="doc.checked_by_name"/></td>
+                                    <td ><span t-field="doc.checked_by_designation"/></td>
+                                     <td></td>
+                                     <td></td>
+                                     <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                     <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                                <tr>
+                                    <td>Review by:</td>
+                                    <td colspan="2"><span t-field="doc.reviewed_by_name"/></td>
+                                    <td><span t-field="doc.reviewed_by_designation"/></td>
+                                     <td></td>
+                                     <td></td>
+                                     <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                     <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Approved by:</td>
+                                    <td colspan="2"><span t-field="doc.approved_by_name"/></td>
+                                    <td><span t-field="doc.approved_by_designation"/></td>
+                                     <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                     <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="16"><strong>Corrective Action Plan</strong></td>
+                                </tr>
+                                <tr>
+                                     <td><strong>Cage No:</strong></td>
+                                        <td colspan="10"><strong>Remedial Action</strong></td>
+                                        <td colspan="3"><strong>By Whom</strong></td>
+                                        <td colspan="3"><strong>Action Date</strong></td>
+                                </tr>
+                                 <t t-if="doc.corrective_action_ids">
+                                        <t t-foreach="doc.corrective_action_ids" t-as="action">
+                                            <tr>
+                                                <td><span t-field="action.cage_number"/></td>
+                                                <td colspan="10"><span t-field="action.remedial_action"/></td>
+                                                <td colspan="3"><span t-field="action.by_whom"/></td>
+                                                <td colspan="3"><span t-field="action.action_date"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                <t t-if="not doc.corrective_action_ids">
+                                        <t t-foreach="range(5)" t-as="i">
+                                            <tr>
+                                                <td></td>
+                                                <td colspan="10"></td>
+                                                <td colspan="3"></td>
+                                                <td colspan="3"></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                            </tbody>
+                        </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                          <div class="row">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

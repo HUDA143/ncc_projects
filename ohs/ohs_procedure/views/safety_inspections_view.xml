@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OHS Inspection Form View -->
+    <record id="ohs_inspection_form_view" model="ir.ui.view">
+        <field name="name">ohs.inspection.form</field>
+        <field name="model">ohs.inspection</field>
+        <field name="arch" type="xml">
+            <form string="OHS Monthly Safety Inspection">
+                <header>
+                    <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                    <button name="action_load_default_standards" string="Load Default Standards" type="object"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="contractor_name"/>
+                            <field name="project_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group>
+                            <field name="location"/>
+                            <field name="inspector_name"/>
+                            <field name="inspection_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Safety Standards" name="standards">
+                            <field name="standard_ids">
+                                <tree editable="bottom">
+                                    <field name="standard_text" style="width: 50%"/>
+                                    <field name="compliant"/>
+                                    <field name="comments"/>
+                                    <field name="has_hazard"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Hazard Report" name="hazard_report">
+                            <group>
+                                <group>
+                                    <field name="has_hazard"/>
+                                    <field name="report_method" invisible="has_hazard != 'yes'"/>
+                                </group>
+                                <group>
+                                    <field name="reported_to" invisible="has_hazard != 'yes'"/>
+                                    <field name="report_date" invisible="has_hazard != 'yes'"/>
+                                </group>
+                            </group>
+
+                            <group string="Signatures">
+                                <group>
+                                    <field name="ohs_representative_signature"/>
+                                    <field name="manager_signature"/>
+                                </group>
+                                <group>
+                                    <field name="manager_signature_date"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Corrective Actions" name="corrective_actions">
+                            <field name="corrective_action_ids">
+                                <tree editable="bottom">
+                                    <field name="deviation_no"/>
+                                    <field name="corrective_action"/>
+                                    <field name="action_by"/>
+                                    <field name="closeout_date"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Correction Report" name="correction_report">
+                            <field name="correction_report_ids">
+                                <form string="Correction Report">
+                                    <group>
+                                        <group>
+                                            <field name="inspection_report_date"/>
+                                            <field name="inspected_by"/>
+                                            <field name="inspector_signature"/>
+                                        </group>
+                                        <group>
+                                            <field name="correction_report_date"/>
+                                            <field name="corrected_by"/>
+                                            <field name="corrector_signature"/>
+                                        </group>
+                                    </group>
+
+                                    <group string="Before/After">
+                                        <group>
+                                            <field name="before_notes"/>
+                                        </group>
+                                        <group>
+                                            <field name="after_notes"/>
+                                        </group>
+                                    </group>
+
+                                    <group string="Safety Observations">
+                                        <group>
+                                            <field name="safety_observation_1"/>
+                                            <field name="action_taken_1"/>
+                                        </group>
+                                        <group>
+                                            <field name="safety_observation_2"/>
+                                            <field name="action_taken_2"/>
+                                        </group>
+                                    </group>
+
+                                    <group>
+                                        <field name="safety_observation_3"/>
+                                        <field name="action_taken_3"/>
+                                    </group>
+                                </form>
+                                <tree>
+                                    <field name="inspection_report_date"/>
+                                    <field name="inspected_by"/>
+                                    <field name="correction_report_date"/>
+                                    <field name="corrected_by"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- OHS Inspection Tree View -->
+    <record id="ohs_inspection_tree_view" model="ir.ui.view">
+        <field name="name">ohs.inspection.tree</field>
+        <field name="model">ohs.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="OHS Monthly Safety Inspections">
+                <field name="name"/>
+                <field name="location"/>
+                <field name="inspector_name"/>
+                <field name="inspection_date"/>
+                <field name="has_hazard"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- OHS Inspection Search View -->
+    <record id="ohs_inspection_search_view" model="ir.ui.view">
+        <field name="name">ohs.inspection.search</field>
+        <field name="model">ohs.inspection</field>
+        <field name="arch" type="xml">
+            <search string="OHS Inspections">
+                <field name="name"/>
+                <field name="location"/>
+                <field name="inspector_name"/>
+                <field name="inspection_date"/>
+                <filter name="has_hazard" string="Has Hazard" domain="[('has_hazard', '=', 'yes')]"/>
+                <filter name="no_hazard" string="No Hazard" domain="[('has_hazard', '=', 'no')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_location" string="Location" context="{'group_by': 'location'}"/>
+                    <filter name="group_inspector" string="Inspector" context="{'group_by': 'inspector_name'}"/>
+                    <filter name="group_date" string="Inspection Date" context="{'group_by': 'inspection_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_ohs_inspection" model="ir.actions.act_window">
+        <field name="name">OHS Monthly Safety Inspections</field>
+        <field name="res_model">ohs.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first OHS Monthly Safety Inspection
+            </p>
+            <p>
+                Track and manage monthly safety inspections with detailed standards,
+                hazard reporting, and corrective actions.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_ohs_monthly_inspections"
+              name="Monthly Safety Inspection"
+              parent="menu_cabin_inspection"
+              action="action_ohs_inspection"
+              sequence="120"/>
+</odoo>

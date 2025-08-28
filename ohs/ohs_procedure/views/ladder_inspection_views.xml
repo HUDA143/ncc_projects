@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ladder_inspection_form" model="ir.ui.view">
+        <field name="name">ladder.inspection.form</field>
+        <field name="model">ladder.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Ladder Inspection">
+                <header>
+                    <button name="print_report" string="Print Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Ladder Condition">
+                            <group>
+                                <group>
+                                    <field name="l1"/>
+                                    <field name="l2"/>
+                                    <field name="l3"/>
+                                    <field name="l4"/>
+                                    <field name="l5"/>
+                                    <field name="l6"/>
+                                    <field name="l7"/>
+                                    <field name="l8"/>
+                                </group>
+                                <group>
+                                    <field name="l9"/>
+                                    <field name="l10"/>
+                                    <field name="l11"/>
+                                    <field name="l12"/>
+                                    <field name="l13"/>
+                                    <field name="l14"/>
+                                    <field name="l15"/>
+                                    <field name="l16"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Monthly Inspection">
+                            <group>
+                                <field name="jan_status"/>
+                                <field name="feb_status"/>
+                                <field name="mar_status"/>
+                                <field name="apr_status"/>
+                                <field name="may_status"/>
+                                <field name="jun_status"/>
+                                <field name="jul_status"/>
+                                <field name="aug_status"/>
+                                <field name="sep_status"/>
+                                <field name="oct_status"/>
+                                <field name="nov_status"/>
+                                <field name="dec_status"/>
+                            </group>
+                        </page>
+                        <page string="Other Information">
+                            <group>
+                                <field name="id_no"/>
+                                <field name="location"/>
+                                <field name="inspector_name"/>
+                                <field name="inspection_date"/>
+                                <field name="inspector_signature" widget="signature"/>
+                                <field name="manager_name"/>
+                                <field name="manager_signature" widget="signature"/>
+                                <field name="approval_date"/>
+                            </group>
+                            <group>
+                                <field name="comments" placeholder="Enter any additional comments here..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ladder_inspection_tree" model="ir.ui.view">
+        <field name="name">ladder.inspection.tree</field>
+        <field name="model">ladder.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Ladder Inspections">
+                <field name="name"/>
+                <field name="inspection_date"/>
+                <field name="inspector_name"/>
+                <field name="location"/>
+            </tree>
+        </field>
+    </record>
+
+     <record id="action_ladder_inspection" model="ir.actions.act_window">
+        <field name="name">Ladder Inspections</field>
+        <field name="res_model">ladder.inspection</field>
+        <field name="view_mode">tree,form</field>
+          <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first portable ladder inspection!
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ladder_inspection" name="Portable Ladder Inspections" sequence="50"
+              parent="menu_safety_harness_inspection_root" action="action_ladder_inspection"/>
+
+
+</odoo>

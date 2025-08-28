@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_rcmr_report_wizard_form" model="ir.ui.view">
+        <field name="name">rcmr.report.wizard.form</field>
+        <field name="model">rcmr.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="RCMR Report">
+                <group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="report_type"/>
+                    </group>
+                    <group>
+                        <field name="end_date"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="generate_xlsx_report" string="XLSX Report"
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_rcmr_report_wizard" model="ir.actions.act_window">
+        <field name="name">Resources Conservation Monitoring Register Report</field>
+        <field name="res_model">rcmr.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_rcmr_report_wizard_form"/>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_rcmr_reporting"
+              name="Reporting"
+              parent="menu_resource_consumption_monitoring_register_root"
+              action="action_rcmr_report_wizard"
+              sequence="20"/>
+
+</odoo>

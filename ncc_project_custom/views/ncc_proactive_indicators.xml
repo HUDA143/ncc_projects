@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_proactive_indicators_form" model="ir.ui.view">
+         <field name="name">proactive.indicators.form</field>
+         <field name="model">proactive.indicators</field>
+        <field name="arch" type="xml">
+            <form string="Proactive Indicators">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="month_sel" required="1"/>
+                        </group>
+                        <group>
+                            <field name="pjt_year" readonly="1"/>
+                            <field name="ncc_project_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Safety Inductions - Total">
+                        <group>
+                            <field name="best_practice"/>
+                             <field name="satisfactory"/>
+                            <field name="requires_improvement"/>
+                        </group>
+                        <group>
+                            <field name="safety_inductions" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+                    <group string="Task Specific Trainings - Total">
+                        <group>
+                            <field name="task_best_practice"/>
+                            <field name="task_satisfactory"/>
+                            <field name="task_req_improvement"/>
+                        </group>
+                        <group>
+                            <field name="task_specific_training" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Pre-Task Meeting - Total">
+                        <group>
+                            <field name="pre_task_best_practice"/>
+                             <field name="pre_task_satisfactory"/>
+                            <field name="pre_task_req_improvement"/>
+                        </group>
+                        <group>
+                            <field name="pre_task_meeting" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="OHS Meetings Total">
+                        <group>
+                            <field name="ohs_best_practice"/>
+                             <field name="ohs_satisfactory"/>
+                            <field name="ohs_req_improvement"/>
+                        </group>
+                        <group>
+                            <field name="ohs_meeting" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="OHS Inspections - Total">
+                        <group>
+                            <field name="ohs_insp_best_practice"/>
+                             <field name="ohs_insp_satisfactory"/>
+                            <field name="ohs_insp_req_improvement"/>
+                        </group>
+                        <group>
+                            <field name="ohs_inspections" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Leadership Site Visits (PM/CM)">
+                        <group>
+                            <field name="leadership_site_visit"/>
+                            <field name="leadership_site_target"/>
+                        </group>
+                        <group>
+                            <field name="leadership_site_archieved"/>
+                        </group>
+                    </group>
+
+                    <group string="OHS Audits - Total ">
+                        <group>
+                            <group>
+                                <field name="ohs_audits"/>
+                            </group>
+                        </group>
+                         <group string="Internal">
+                             <field name="ohs_audits_best_practice"/>
+                            <field name="ohs_audits_satisfactory"/>
+                            <field name="ohs_audits_req_improvement"/>
+                            <field name="major_non_conformity"/>
+                            <field name="minor_non_conformity"/>
+                            <field name="oppor_improvement"/>
+                            <field name="ohs_internal" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                        <group string="External">
+                            <field name="major_nonconformity"/>
+                            <field name="minor_nonconformity"/>
+                            <field name="ext_oppor_improvement"/>
+                             <field name="ohs_external" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Observations - Total">
+                        <group>
+                            <field name="observ_best_practice"/>
+                            <field name="observ_satisfactory"/>
+                            <field name="observ_req_improvement"/>
+                            <field name="observations_total" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                        <group>
+                            <field name="observ_wps1"/>
+                            <field name="observ_wps2"/>
+                            <field name="observ_wps3"/>
+                            <field name="observ_wps4"/>
+                            <field name="observ_wps5"/>
+                        </group>
+                    </group>
+
+                    <group string="Observations - Status">
+                        <group>
+                            <field name="observ_open"/>
+                             <field name="observ_close"/>
+                        </group>
+                        <group>
+                           <field name="observations_status" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Stop Work - Total">
+                        <group>
+                            <field name="stop_work_wps3"/>
+                             <field name="stop_work_wps4"/>
+                            <field name="stop_work_wps5"/>
+                        </group>
+                        <group>
+                           <field name="stop_work_total" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                     <group string="Change Work - Total">
+                        <group>
+                            <field name="change_work_wps1"/>
+                             <field name="change_work_wps2"/>
+                            <field name="change_work_wps3"/>
+                             <field name="change_work_wps4"/>
+                             <field name="change_work_wps5"/>
+                        </group>
+                        <group>
+                           <field name="change_work_total" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Stop Work Compliance Action Status - Total">
+                        <group>
+                            <field name="stop_work_status_wps3"/>
+                             <field name="stop_work_status_wps4"/>
+                            <field name="stop_work_status_wps5"/>
+                        </group>
+                        <group>
+                           <field name="stop_work_status_total" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Change Work Compliance Action Status - Total">
+                        <group>
+                            <field name="change_work_status_wps1"/>
+                             <field name="change_work_status_wps2"/>
+                            <field name="change_work_status_wps3"/>
+                            <field name="change_work_status_wps4"/>
+                            <field name="change_work_status_wps5"/>
+                        </group>
+                        <group>
+                           <field name="change_work_status_total" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                     <group string="RA/MS Review and Update">
+                        <group>
+                            <field name="review_best_practice"/>
+                             <field name="review_satisfactory"/>
+                            <field name="review_req_improvement"/>
+                        </group>
+                        <group>
+                           <field name="ms_review_update" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Subcon/Vendor Prequalifications">
+                        <group>
+                            <field name="subcon_best_practice"/>
+                             <field name="subcon_satisfactory"/>
+                            <field name="subcon_req_improvement"/>
+                        </group>
+                        <group>
+                           <field name="subcon_vendor_prequalif" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Subcon OHS Performance">
+                        <group>
+                            <field name="subcon_ohs_best_practice"/>
+                             <field name="subcon_ohs_satisfactory"/>
+                            <field name="subcon_ohs_req_improvement"/>
+                        </group>
+                        <group>
+                           <field name="subcon_ohs_performance" readonly="1" style="font-weight:bold;"/>
+                        </group>
+                    </group>
+
+                    <group string="Vehicles and Equipment">
+                        <group>
+                            <field name="vehicle_total"/>
+                             <field name="equipment_total"/>
+                            <field name="vehicle_equipment"  readonly="1" style="font-weight:bold;"/>
+                        </group>
+                        <group>
+                           <field name="vehicle_recognitions"/>
+                            <field name="mock_drills"/>
+                            <field name="safety_initiatives"/>
+                            <field name="campaigns"/>
+                            <field name="client_recognitions"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

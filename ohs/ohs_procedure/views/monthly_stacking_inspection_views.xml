@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_stacking_inspection_tree" model="ir.ui.view">
+            <field name="name">stacking.inspection.tree</field>
+            <field name="model">monthly.stacking.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Stacking Inspections">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="inspector_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_stacking_inspection_form" model="ir.ui.view">
+            <field name="name">stacking.inspection.form</field>
+            <field name="model">monthly.stacking.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Stacking Inspection">
+                    <header>
+                        <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <!-- Basic Information -->
+                        <group string="Basic Information">
+                            <group>
+                                <field name="operating_area"/>
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="department"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <!-- Electromechanical Store -->
+                            <page string="Electromechanical Store">
+                                <field name="inspection_line_ids">
+                                    <tree edit="bottom">
+                                       <field name="electromechanical_store"/>
+                                         <field name="true_false"/>
+                                         <field name="observations"/>
+                                         <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+
+                            <!-- Chemical & Flammable Materials Store -->
+                            <page string="Chemical &amp; Flammable Materials">
+                                 <field name="chemical_and_flammable_materials_ids">
+                                    <tree edit="bottom">
+                                         <field name="chemical_and_flammable_materials"/>
+                                    <field name="true_false"/>
+                                    <field name="observations"/>
+                                    <field name="remarks"/>
+
+                                    </tree>
+                                 </field>>
+                            </page>
+
+                            <!-- Compressed Gas Cylinder Store -->
+                            <page string="Compressed Gas Cylinder">
+                                <field name="compressed_gas_cylinder_ids">
+                                    <tree edit="bottom">
+                                   <field name="compressed_gas_cylinder"/>
+                                    <field name="true_false"/>
+                                    <field name="observations"/>
+                                    <field name="remarks"/>
+                                    </tree>
+                                </field>>
+                            </page>
+
+                            <!-- Outdoor Storage -->
+                            <page string="Outdoor Storage">
+                                 <field name="outdoor_storage_ids">
+                                    <tree edit="bottom">
+                                     <field name="outdoor_storage"/>
+                                    <field name="true_false"/>
+                                    <field name="observations"/>
+                                    <field name="remarks"/>
+                                    </tree>
+                                 </field>>
+                            </page>
+
+                        </notebook>
+
+                        <!-- Inspection Information -->
+                        <group string="Inspection Information">
+                            <group string="Inspector Details">
+                                <field name="inspector_name"/>
+                                <field name="date_of_inspection"/>
+                                <field name="inspector_signature" widget="image" options="{'size': [100, 50]}"/>
+                            </group>
+                            <group string="Site Manager Details">
+                                <field name="site_manager_name"/>
+                                <field name="date_of_approval"/>
+                                <field name="manager_signature" widget="image" options="{'size': [100, 50]}"/>
+                            </group>
+                        </group>
+
+                        <!-- Document Information -->
+                        <group string="Document Information">
+                            <group>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                            </group>
+                            <group>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+                            </group>
+                        </group>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+
+        <!-- Action -->
+        <record id="action_monthly_stacking_inspection" model="ir.actions.act_window">
+            <field name="name">Stacking Inspections</field>
+            <field name="res_model">monthly.stacking.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first stacking inspection
+                </p>
+                <p>
+                    Monthly stacking inspection checklist helps ensure proper storage practices
+                    across electromechanical stores, chemical storage areas, gas cylinder storage,
+                    and outdoor storage facilities.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_stacking_inspection"
+                  name="Stacking Inspections"
+                  parent="menu_cabin_inspection"
+                  action="action_monthly_stacking_inspection"
+                  sequence="90"/>
+    </data>
+</odoo>

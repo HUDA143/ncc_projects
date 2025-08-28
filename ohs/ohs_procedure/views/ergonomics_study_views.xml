@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_ergonomics_study_office_tree" model="ir.ui.view">
+            <field name="name">ergonomics.study.tree</field>
+            <field name="model">ergonomics.study.office</field>
+            <field name="arch" type="xml">
+                <tree string="Ergonomics Study">
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="conducted_by"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_ergonomics_study_office_form" model="ir.ui.view">
+            <field name="name">ergonomics.study.form</field>
+            <field name="model">ergonomics.study.office</field>
+            <field name="arch" type="xml">
+                <form string="Ergonomics Study Offices">
+                    <header>
+                        <button name="action_pdf_report"
+                        string="Print Report"
+                        type="object"
+                        class="oe_highlight"
+                        icon="fa-print"/>
+                    </header>
+
+                    <sheet>
+<!--                        <div class="oe_title">-->
+<!--                            <h1>-->
+<!--                                <field name="name" readonly="1"/>-->
+<!--                            </h1>-->
+<!--                        </div>-->
+
+                        <!-- Header Information -->
+                        <group>
+                            <group string="Project Information">
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                            <group string="Inspection Details">
+                                <field name="area_inspected"/>
+                                <field name="conducted_by"/>
+                                <field name="date"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <!-- 1. LIGHTING ASSESSMENT -->
+                            <page string="1. LIGHTING" name="lighting">
+                                <group string="Lighting Assessment">
+                                    <group>
+                                        <field name="lighting_windows_sufficient" string="Are there sufficient windows in the office to allow daylight in?"/>
+                                        <field name="lighting_daylight_sufficient" string="Is daylight sufficient for office work?"/>
+                                        <field name="lighting_glare_present" string="Is there any glare?"/>
+                                        <field name="lighting_blinds_equipped" string="Are windows equipped with blinds?"/>
+                                    </group>
+                                    <group>
+                                        <field name="lighting_artificial_adequate" string="Are artificial lights adequate?"/>
+                                        <field name="lighting_artificial_bright" string="Are artificial lights too bright?"/>
+                                        <field name="lighting_positioned_correctly" string="Are lights positioned correctly?"/>
+                                    </group>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="lighting_comment" string="Comment/Action"/>
+                                    <field name="lighting_action_by" string="Action By"/>
+                                    <field name="lighting_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 2. VENTILATION ASSESSMENT -->
+                            <page string="2. VENTILATION" name="ventilation">
+                                <group string="Ventilation Assessment">
+                                    <field name="ventilation_well_ventilated" string="Is the office well ventilated?"/>
+                                    <field name="ventilation_windows_clean" string="Are windows clean and can they be opened?"/>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="ventilation_comment" string="Comment/Action"/>
+                                    <field name="ventilation_action_by" string="Action By"/>
+                                    <field name="ventilation_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 3. COLD AND HEAT ASSESSMENT -->
+                            <page string="3. COLD AND HEAT" name="temperature">
+                                <group string="Temperature Assessment">
+                                    <group>
+                                        <field name="temperature_hot_summer" string="Does it become excessively hot in summer?"/>
+                                        <field name="temperature_cold_winter" string="Does it become excessively cold in winter?"/>
+                                        <field name="temperature_air_conditioner" string="Is the office equipped with an air conditioner?"/>
+                                    </group>
+                                    <group>
+                                        <field name="temperature_heater" string="Is the office equipped with a heater?"/>
+                                        <field name="temperature_controllable" string="Can heat and cold be controlled?"/>
+                                        <field name="temperature_fan" string="Is the office equipped with a fan?"/>
+                                    </group>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="temperature_comment" string="Comment/Action"/>
+                                    <field name="temperature_action_by" string="Action By"/>
+                                    <field name="temperature_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 4. OFFICE EQUIPMENT ASSESSMENT -->
+                            <page string="4. OFFICE EQUIPMENT" name="equipment">
+                                <group string="Equipment Assessment">
+                                    <group>
+                                        <field name="equipment_proper_desk" string="Is the office equipped with a proper desk?"/>
+                                        <field name="equipment_comfortable_chairs" string="Are the chairs comfortable for work and in a good state of repair?"/>
+                                        <field name="equipment_chair_height_adjustable" string="Is chair height adjustable?"/>
+                                        <field name="equipment_backrest_adjustable" string="Is backrest adjustable?"/>
+                                        <field name="equipment_footrest_available" string="Is footrest available?"/>
+                                        <field name="equipment_visitor_chairs" string="Are there chairs for visitors in the office?"/>
+                                        <field name="equipment_electrical_plugs_safe" string="Are the electrical plugs so positioned that cable leads do not become tripping hazards?"/>
+                                        <field name="equipment_bending_file" string="Do you have to bend to file information (hrs/day)?"/>
+                                    </group>
+                                    <group>
+                                        <field name="equipment_desk_space_sufficient" string="Is desk space sufficient?"/>
+                                        <field name="equipment_move_equipment" string="Is it necessary to move the equipment?"/>
+                                        <field name="equipment_earth_leakage" string="Is there an earth leakage on electrical equipment to protect the operator?"/>
+                                        <field name="equipment_floor_covered" string="If the floor is cement, is it tiled or carpeted?"/>
+                                        <field name="equipment_in_out_baskets" string="Are there 'in' and 'out' baskets in the office?"/>
+                                        <field name="equipment_wastepaper_positioned" string="Is the wastepaper basket positioned so that paper can be easily discarded?"/>
+                                        <field name="equipment_telephone_cables_safe" string="Can telephone cables cause a tripping hazard?"/>
+                                        <field name="equipment_telephone_reach" string="Is the telephone within easy reach of the operator (without twisting the spine)?"/>
+                                    </group>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="equipment_comment" string="Comment/Action"/>
+                                    <field name="equipment_action_by" string="Action By"/>
+                                    <field name="equipment_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 5. LIFTING ASSESSMENT -->
+                            <page string="5. LIFTING" name="lifting">
+                                <group string="Lifting Assessment">
+                                    <group>
+                                        <field name="lifting_bend_required" string="Do you have to bend to lift and carry goods or equipment in the office?"/>
+                                        <field name="lifting_weight_manageable" string="Can you easily handle the weight?"/>
+                                        <field name="lifting_bend_knees" string="Do you bend your knees when lifting?"/>
+                                    </group>
+                                    <group>
+                                        <field name="lifting_stand_close" string="Do you stand as close as possible to the load before lifting?"/>
+                                        <field name="lifting_shelves_high" string="Are your storage shelves so high that you must stretch to store equipment or stationery?"/>
+                                        <field name="lifting_stepladder_available" string="If so, do you have a stepladder/platform to give easy access to high shelves?"/>
+                                    </group>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="lifting_comment" string="Comment/Action"/>
+                                    <field name="lifting_action_by" string="Action By"/>
+                                    <field name="lifting_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 6. NOISE LEVEL ASSESSMENT -->
+                            <page string="6. NOISE LEVEL" name="noise">
+                                <group string="Noise Assessment">
+                                    <field name="noise_very_noisy" string="Is the office area very noisy (vehicles, fans, machines, etc.)?"/>
+                                    <field name="noise_duration_hours" string="If so for what period of time each day (hours)?"/>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="noise_comment" string="Comment/Action"/>
+                                    <field name="noise_action_by" string="Action By"/>
+                                    <field name="noise_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                            <!-- 7. FIRE EXTINGUISHER ASSESSMENT -->
+                            <page string="7. FIRE EXTINGUISHER" name="fire">
+                                <group string="Fire Safety Assessment">
+                                    <field name="fire_extinguisher_location" string="Where is your nearest extinguisher?"/>
+                                    <field name="fire_extinguisher_liftable" string="Can you lift the fire extinguisher?"/>
+                                    <field name="fire_extinguisher_operation" string="Would you know how to operate the fire extinguisher?"/>
+                                </group>
+                                <group string="Comments &amp; Actions">
+                                    <field name="fire_comment" string="Comment/Action"/>
+                                    <field name="fire_action_by" string="Action By"/>
+                                    <field name="fire_action_date" string="Action Date"/>
+                                </group>
+                            </page>
+
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_ergonomics_study_office_search" model="ir.ui.view">
+            <field name="name">ergonomics.study.search</field>
+            <field name="model">ergonomics.study.office</field>
+            <field name="arch" type="xml">
+                <search string="Ergonomics Study">
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="conducted_by"/>
+                    <field name="area_inspected"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_ergonomics_study_office" model="ir.actions.act_window">
+            <field name="name">Ergonomics Study</field>
+            <field name="res_model">ergonomics.study.office</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Ergonomics Study!
+                </p>
+                <p>
+                    Click the "New" button to create a new ergonomics assessment for office environments.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_ergonomics_studies" name="Ergonomics Study Offices"
+                  parent="menu_cabin_inspection" action="action_ergonomics_study_office" sequence="50"/>
+    </data>
+</odoo>

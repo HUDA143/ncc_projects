@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_ergonomics_checklist">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .checklist-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .checklist-table th, .checklist-table td {
+                                border: 1px solid #000;
+                                padding: 5px;
+                                text-align: left;
+                                vertical-align: top;
+                                font-size: 10px;
+                            }
+                            .checklist-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                            }
+                            .header-row {
+                                background-color: #e0e0e0;
+                                font-weight: bold;
+                            }
+                            .section-header {
+                                background-color: #d0d0d0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .form-header {
+                                text-align: center;
+                                margin-bottom: 20px;
+                            }
+                            .form-info {
+                                margin-bottom: 20px;
+                            }
+                            .signature-section {
+                                margin-top: 30px;
+                            }
+                            .checkbox {
+                                width: 15px;
+                                height: 15px;
+                                border: 1px solid #000;
+                                display: inline-block;
+                                text-align: center;
+                                margin: 2px;
+                            }
+                            .checkbox-checked {
+                                background-color: #000;
+                            }
+                            .page-break {
+                                page-break-before: always;
+                            }
+                        </style>
+  <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F21 (A) GENERAL ERGONOMICS CHECKLIST
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0; background-color:#a4a3a3;">
+                            <p><strong>NOTE: UPON COMPLETION THIS CHECKLIST MUST BE CIRCULATED TO THE DIVISION MANAGER AND DEPARTMENT MANAGER</strong></p>
+                        </div>
+                         <!-- Equipment/Area and Date Section -->
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                                <div class="col-3" style="background-color: #a4a3a3; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Equipment / Area Checked:</strong>
+                                </div>
+                                <div class="col-9" style="padding: 8px;">
+                                    <span t-field="o.equipment_area_checked"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                                <div class="col-3" style="background-color: #a4a3a3; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Section:</strong>
+                                </div>
+                                <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="o.section"/>
+                                </div>
+                                <div class="col-3" style="background-color: #a4a3a3; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Date:</strong>
+                                </div>
+                                <div class="col-3" style="padding: 8px;">
+                                    <span t-field="o.date_conducted"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 20px;">
+                                <div class="col-3" style="background-color: #a4a3a3; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Conducted By:</strong>
+                                </div>
+                                <div class="col-9" style="padding: 8px;">
+                                    <span t-field="o.conducted_by.name"/>
+                                </div>
+                            </div>
+
+                        <!-- Checklist Items Table -->
+                    <div class="row" style="border: 1px solid black; margin-bottom: 0;">
+                            <table class="table table-bordered" style="border: 1px solid black; margin-bottom: 0;">
+                                <thead>
+                                    <tr style="background-color: #eeba0c;">
+                                        <th style="width: 5%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>No.</strong>
+                                        </th>
+                                        <th style="width: 50%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>ITEM</strong>
+                                        </th>
+                                        <th style="width: 45%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>ACTION</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.checklist_line_ids" t-as="line">
+                                        <tr>
+                                            <td style="text-align: center; padding: 8px; border: 1px solid black;">
+                                                <t t-if="line.is_header">
+                                                    <strong t-esc="line.section"/>
+                                                </t>
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">
+                                                <t t-if="line.is_header">
+                                                    <strong t-esc="line.name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="margin-left: 10px;">- <t t-esc="line.name"/></span>
+                                                </t>
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">
+                                                <span t-field="line.action_required"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                    </div>
+                        <!-- Follow-up Actions Section -->
+                            <div class="row" style="border: 1px solid black; margin-bottom: 0;">
+                                    <h4 style="background-color: #eeba0c; padding: 8px;  text-align: center; margin-bottom: 0;">
+                                        <strong>FOLLOW-UP ACTION</strong>
+                                    </h4>
+                                </div>
+                        <div class="row" style="border: 1px solid black; margin-bottom: 0;">
+                            <table class="table table-bordered" style="border: 1px solid black; margin-bottom: 0;">
+                                <thead>
+                                    <tr style="background-color: #a4a3a3;">
+                                        <th style="width: 40%; text-align: center;  border: 1px solid black;">
+                                            <strong>IDENTIFIED PROBLEM</strong>
+                                        </th>
+                                        <th style="width: 40%; text-align: center;  border: 1px solid black;">
+                                            <strong>ACTION REQUIRED</strong>
+                                        </th>
+                                        <th style="width: 20%; text-align: center;  border: 1px solid black;">
+                                            <strong>DATE COMPLETED</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="o.followup_action_ids">
+                                        <t t-foreach="o.followup_action_ids" t-as="action">
+                                            <tr>
+                                                <td style=" border: 1px solid black;">
+                                                    <span t-field="action.identified_problem"/>
+                                                </td>
+                                                <td style="border: 1px solid black;">
+                                                    <span t-field="action.action_required"/>
+                                                </td>
+                                                <td style="text-align: center;  border: 1px solid black;">
+                                                    <span t-field="action.date_completed"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <!-- Empty rows for manual completion -->
+                                        <t t-foreach="range(6)" t-as="i">
+                                            <tr>
+                                                <td style="padding: 20px; border: 1px solid black;">&#160;</td>
+                                                <td style="padding: 20px; border: 1px solid black;">&#160;</td>
+                                                <td style="padding: 20px; border: 1px solid black;">&#160;</td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+
+                        <!-- Footer Information -->
+                            <div class="row" style="margin-top: 138px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                         <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F21 (A) GENERAL ERGONOMICS CHECKLIST
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 0;">
+                            <table class="table table-bordered" style="border: 1px solid black; margin-bottom: 0;">
+                                <thead>
+                                    <tr style="background-color: #eeba0c;">
+                                        <th style="width: 5%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>No.</strong>
+                                        </th>
+                                        <th style="width: 50%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>ITEM</strong>
+                                        </th>
+                                        <th style="width: 45%; text-align: center; padding: 8px; border: 1px solid black;">
+                                            <strong>ACTION</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                            </div>
+                             <!-- Acknowledgment Section -->
+                            <div class="row" style="background-color: #eeba0c; border: 1px solid black; margin-bottom: 0;">
+                                <div class="col-12">
+                                    <h5 style="background-color: #eeba0c; padding: 8px; border: 1px solid black; text-align: center; margin-bottom: 0;">
+                                        <strong>ACKNOWLEDGED</strong>
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <table class="table table-bordered" style="border: 1px solid black; margin-bottom: 20px;">
+                                <tr>
+                                    <td style="width: 25%; background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>PROJECT MANAGER:</strong>
+                                    </td>
+                                    <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                        <span t-field="o.project_manager_id.name"/>
+                                    </td>
+                                    <td style="width: 25%; background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>SITE MANAGER:</strong>
+                                    </td>
+                                    <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                        <span t-field="o.site_manager_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>DATE:</strong>
+                                    </td>
+                                    <td style="padding: 8px; border: 1px solid black;">
+                                        <span t-field="o.project_manager_date"/>
+                                    </td>
+                                    <td style="background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>DATE:</strong>
+                                    </td>
+                                    <td style="padding: 8px; border: 1px solid black;">
+                                        <span t-field="o.site_manager_date"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>SIGNATURE:</strong>
+                                    </td>
+                                    <td style="padding: 30px; border: 1px solid black;">
+                                        <t t-if="o.project_manager_signature">
+                                            <img t-att-src="image_data_uri(o.project_manager_signature)" style="max-height: 50px;"/>
+                                        </t>
+                                    </td>
+                                    <td style="background-color: #a2a2a1; padding: 8px; border: 1px solid black;">
+                                        <strong>SIGNATURE:</strong>
+                                    </td>
+                                    <td style="padding: 30px; border: 1px solid black;">
+                                        <t t-if="o.site_manager_signature">
+                                            <img t-att-src="image_data_uri(o.site_manager_signature)" style="max-height: 50px;"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+                        <!-- Footer Information -->
+                            <div class="row" style="margin-top: 8px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

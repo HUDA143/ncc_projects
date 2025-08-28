@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_ergonomics_study">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                             <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F22 (A) ERGONOMICS STUDY: OFFICES
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 10;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>QUESTION/ASSESSMENT</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>YES</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>NO</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>COMMENT/ACTION</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action By</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action Date</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                            </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Area Inspected:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.area_inspected"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Conducted By:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.conducted_by"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.date"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 10;">
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>QUESTION/ASSESSMENT</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>YES</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>NO</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>COMMENT/ACTION</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action By</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action Date</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>1. LIGHTING</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>1. Are there sufficient windows in the office to allow daylight in?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_windows_sufficient == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_windows_sufficient == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Is daylight sufficient for office work?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_daylight_sufficient == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_daylight_sufficient == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3. Is there any glare?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_glare_present == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_glare_present == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. Are windows equipped with blinds?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_blinds_equipped == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_blinds_equipped == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5. Are artificial lights adequate?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_artificial_adequate == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_artificial_adequate == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>6. Are artificial lights too bright?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_artificial_bright == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_artificial_bright == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>7. Are lights positioned correctly?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.lighting_positioned_correctly == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lighting_positioned_correctly == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2. VENTILATION -->
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>2. VENTILATION</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>1. Is the office well ventilated?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.ventilation_well_ventilated == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.ventilation_well_ventilated == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Are windows clean and can they be opened?</td>
+                                                <td  colspan="2" class="text-center">
+                                                    <t t-if="o.ventilation_windows_clean == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.ventilation_windows_clean == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3. COLD AND HEAT -->
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>3. COLD AND HEAT</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>1. Does it become excessively hot in summer?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_hot_summer == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_hot_summer == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Does it become excessively cold in winter?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_cold_winter == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_cold_winter == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3. Is the office equipped with an air conditioner?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_air_conditioner == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_air_conditioner == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. Is the office equipped with a heater?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_heater == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_heater == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5. Can heat and cold be controlled?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_controllable == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_controllable == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>6. Is the office equipped with a fan?</td>
+                                                <td colspan="2" class="text-center">
+                                                    <t t-if="o.temperature_fan == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.temperature_fan == 'no'">✓</t>
+                                                </td>
+                                                <td colspan="2" style="vertical-align: top;">
+                                                    <span t-field="o.lighting_comment"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="o.lighting_action_by.name"/>
+
+                                                    </td>
+                                                <td  colspan="2">
+                                                      <span t-field="o.lighting_action_date"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+
+                            <!-- Continue with remaining sections -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr class="table-active">
+                                                <th width="50%">QUESTION/ASSESSMENT</th>
+                                                <th width="10%">YES</th>
+                                                <th width="10%">NO</th>
+                                                <th width="30%">COMMENT/ACTION</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 4. OFFICE EQUIPMENT -->
+                                            <tr class="table-secondary">
+                                                <td colspan="4"><strong>4. OFFICE EQUIPMENT</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>1. Is the office equipped with a proper desk?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_proper_desk == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_proper_desk == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Are the chairs comfortable for work and in a good state of repair?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_comfortable_chairs == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_comfortable_chairs == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3. Is chair height adjustable?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_chair_height_adjustable == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_chair_height_adjustable == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. Is backrest adjustable?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_backrest_adjustable == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_backrest_adjustable == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5. Is footrest available?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_footrest_available == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_footrest_available == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>6. Are there chairs for visitors in the office?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_visitor_chairs == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_visitor_chairs == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>7. Are the electrical plugs so positioned that cable leads do not become tripping hazards?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_electrical_plugs_safe == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_electrical_plugs_safe == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>8. Do you have to bend to file information (hrs/day)?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_bending_file == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_bending_file == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>9. Is desk space sufficient?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_desk_space_sufficient == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_desk_space_sufficient == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>10. Is it necessary to move the equipment?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_move_equipment == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_move_equipment == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>11. Is there an earth leakage on electrical equipment to protect the operator?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_earth_leakage == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_earth_leakage == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>12. If the floor is cement, is it tiled or carpeted?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_floor_covered == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_floor_covered == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>13. Are there "in" and "out" baskets in the office?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_in_out_baskets == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_in_out_baskets == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td>14. Is the wastepaper basket positioned so that paper can be easily discarded?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_wastepaper_positioned == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_wastepaper_positioned == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>15. Can telephone cables cause a tripping hazard?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_telephone_cables_safe == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_telephone_cables_safe == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>16. Is the telephone within easy reach of the operator (without twisting the spine)?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_telephone_reach == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.equipment_telephone_reach == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.equipment_comment"/>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5. LIFTING -->
+                                            <tr class="table-secondary">
+                                                <td colspan="4"><strong>5. LIFTING</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>1. Do you have to bend to lift and carry goods or equipment in the office?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_bend_required == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_bend_required == 'no'">✓</t>
+                                                </td>
+
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Can you easily handle the weight?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_weight_manageable == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_weight_manageable == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td>3. Do you bend your knees when lifting?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_bend_knees == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_bend_knees == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. Do you stand as close as possible to the load before lifting?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_stand_close == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_stand_close == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>5. Are your storage shelves so high that you must stretch to store equipment or stationery?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_shelves_high == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_shelves_high == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>6. If so, do you have a stepladder/platform to give easy access to high shelves?</td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_stepladder_available == 'yes'">✓</t>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="o.lifting_stepladder_available == 'no'">✓</t>
+                                                </td>
+                                                <td style="vertical-align: top;">
+                                                    <span t-field="o.lifting_comment"/>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6. NOISE LEVEL -->
+                                            <tr class="table-secondary">
+                                                <td colspan="4"><strong>6. NOISE LEVEL</strong></td>
+                                            </tr>
+                                            <tr>
+                                    <td class="section-header" colspan="6"><strong>6. COMMENTS</strong></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" style="height:50px; vertical-align: top;">
+<!--                                        <span t-field="o.general_comments"/>-->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                        </tbody>
+
+                            </table>
+                            </div>
+                            </div>
+
+                             <!-- Footer Information -->
+                            <div class="row" style="margin-top: 338px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+
+                             <div style="page-break-before: always;"></div>
+                            <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                             <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F22 (A) ERGONOMICS STUDY: OFFICES
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+
+                        <div class="row"  style="border: 1px solid black; margin-bottom: 10;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>Inspector Name</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.inspector_name"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SiteMANAGER NAME:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.site_manager_name"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.inspector_date"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.site_manager_date"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.inspector_signature"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.manager_signature"/>
+                            </div>
+                        </div>
+                                <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+
+                             <!-- Footer Information -->
+                            <div class="row" style="margin-top: 38px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_electrical_guarding_checklist_tree" model="ir.ui.view">
+        <field name="name">electrical.guarding.checklist.tree</field>
+        <field name="model">electrical.guarding.checklist</field>
+        <field name="arch" type="xml">
+            <tree string="Electrical Guarding Checklists">
+                <field name="project_name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="contractor_name"/>
+                <field name="inspection_date"/>
+                <field name="inspector_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_electrical_guarding_checklist_form" model="ir.ui.view">
+        <field name="name">electrical.guarding.checklist.form</field>
+        <field name="model">electrical.guarding.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Electrical Guarding Checklist">
+               <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="project_name"/>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Inspection Details">
+                            <field name="inspection_date"/>
+                            <field name="inspector_name"/>
+                            <field name="inspection_year"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Checklist Items" name="checklist">
+                            <group string="Safety Check Status">
+                                <group>
+                                    <field name="panel_covers_status"/>
+                                    <field name="buss_bars_status"/>
+                                    <field name="contacts_status"/>
+                                    <field name="back_covers_status"/>
+                                </group>
+                                <group>
+                                    <field name="db_face_plates_status"/>
+                                    <field name="transformer_bays_status"/>
+                                    <field name="energized_equipment_status"/>
+                                    <field name="arc_flash_labeling_status"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Monthly Inspections" name="monthly_inspections">
+                            <field name="guard_inspection_lines">
+                                <tree editable="bottom">
+                                    <field name="guard_id_no"/>
+                                    <field name="location"/>
+                                    <field name="jan_status"/>
+                                    <field name="feb_status"/>
+                                    <field name="mar_status"/>
+                                    <field name="apr_status"/>
+                                    <field name="may_status"/>
+                                    <field name="jun_status"/>
+                                    <field name="jul_status"/>
+                                    <field name="aug_status"/>
+                                    <field name="sep_status"/>
+                                    <field name="oct_status"/>
+                                    <field name="nov_status"/>
+                                    <field name="dec_status"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Comments" name="comments">
+                            <field name="comment_lines">
+                                <tree editable="bottom">
+                                    <field name="id_no"/>
+                                    <field name="comment"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Photos" name="photos">
+                            <group string="Equipment Photos">
+                                <group>
+                                    <field name="photo_1" widget="image" class="oe_avatar"/>
+                                    <field name="photo_2" widget="image" class="oe_avatar"/>
+                                    <field name="photo_3" widget="image" class="oe_avatar"/>
+                                </group>
+                                <group>
+                                    <field name="photo_4" widget="image" class="oe_avatar"/>
+                                    <field name="photo_5" widget="image" class="oe_avatar"/>
+                                    <field name="photo_6" widget="image" class="oe_avatar"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Signatures" name="signatures">
+                            <group string="Approval Information">
+                                <group>
+                                    <field name="compiled_by"/>
+                                    <field name="compiled_date"/>
+                                </group>
+                                <group>
+                                    <field name="manager_name"/>
+                                    <field name="approved_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_electrical_guarding_checklist_search" model="ir.ui.view">
+        <field name="name">electrical.guarding.checklist.search</field>
+        <field name="model">electrical.guarding.checklist</field>
+        <field name="arch" type="xml">
+            <search string="Search Electrical Guarding Checklists">
+                <field name="project_name"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+                <field name="contractor_name"/>
+                <field name="inspector_name"/>
+                <separator/>
+                <filter string="This Month" name="this_month"
+                        domain="[('inspection_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%Y-%m-01')),
+                                ('inspection_date', '&lt;', context_today().strftime('%Y-%m-01'))]"/>
+                <filter string="This Year" name="this_year"
+                        domain="[('inspection_date', '&gt;=', context_today().strftime('%Y-01-01'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="group_department" context="{'group_by': 'department'}"/>
+                    <filter string="Operating Area" name="group_operating_area" context="{'group_by': 'operating_area'}"/>
+                    <filter string="Inspector" name="group_inspector" context="{'group_by': 'inspector_name'}"/>
+                    <filter string="Inspection Date" name="group_inspection_date" context="{'group_by': 'inspection_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_electrical_guarding_checklist" model="ir.actions.act_window">
+        <field name="name">Electrical Guarding Checklists</field>
+        <field name="res_model">electrical.guarding.checklist</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Electrical Guarding Checklist
+            </p>
+            <p>
+                This checklist helps you track and document electrical safety guard inspections
+                according to safety standards and regulations.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_electrical_guarding_root"
+              name="General Electrical Safety"
+              parent="job_observation_main_menu"
+              sequence="90"/>
+
+    <menuitem id="menu_electrical_guarding_checklist"
+              name="Electrical Guarding Checklists"
+              parent="menu_electrical_guarding_root"
+              action="action_electrical_guarding_checklist"
+              sequence="10"/>
+
+</odoo>

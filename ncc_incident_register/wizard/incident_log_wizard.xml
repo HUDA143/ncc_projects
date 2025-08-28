@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+        <record id="view_incident_log_wizard_form" model="ir.ui.view">
+            <field name="name">incident.log.wizard.form</field>
+            <field name="model">incident.log.wizard</field>
+            <field name="arch" type="xml">
+                <form string="T&amp;D Incident Log Filter">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <span>T&amp;D Incident Log</span>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Date Range">
+                                <field name="date_from" required="1"/>
+                                <field name="date_to" required="1"/>
+                            </group>
+                        </group>
+
+
+                    </sheet>
+                    <footer>
+                         <button name="generate_xlsx_report"
+                            string="Generate XLSX Report"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-file-excel-o"/>
+                        <button string="Cancel"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+      <!-- Wizard Action -->
+        <record id="action_incident_log_wizard" model="ir.actions.act_window">
+            <field name="name">T&amp;D Incident Log</field>
+            <field name="res_model">incident.log.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_incident_log_wizard_form"/>
+        </record>
+     <menuitem id="menu_td_incident_log"
+                  name="T&amp;D Incident Log"
+                  parent="menu_incident_register_main"
+                  action="action_incident_log_wizard"
+                  sequence="20"/>
+</odoo>

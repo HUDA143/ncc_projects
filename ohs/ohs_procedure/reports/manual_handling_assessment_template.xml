@@ -1,0 +1,1157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="manual_handling_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .table-bordered td, .table-bordered th {
+                            border: 1px solid black !important;
+                            }
+                            .assessment-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 20px;
+                            }
+                            .assessment-table td {
+                            border: 1px solid black;
+                            padding: 8px;
+                            vertical-align: top;
+                            }
+                            .header-cell {
+                            background-color: #f0f0f0;
+                            font-weight: bold;
+                            text-align: center;
+                            }
+                            .checkbox-cell {
+                            text-align: center;
+                            width: 50px;
+                            }
+                            .risk-level-cell {
+                            text-align: center;
+                            width: 80px;
+                            }
+                            .notes-cell {
+                            width: 200px;
+                            }
+                            .section-header {
+                            background-color: #e0e0e0;
+                            font-weight: bold;
+                            padding: 10px;
+                            }
+                            .risk-checkbox {
+                            font-size: 16px;
+                            }
+                        </style>
+
+                        <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F20 (A)
+                                    MANUAL HANDLING ASSESSMENT
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Checklist Header -->
+                        <div class="row"
+                             style="text-align: center; font-weight: bold; font-size: 16px; border: 1px solid black;">
+                            ASSESSMENT CHECKLIST
+                        </div>
+
+
+                        <div class="row"
+                             style="text-align: center; font-weight: bold; font-size: 16px; border: 1px solid black;">
+                            <table class="table table-bordered"
+                                   style="border: 1px solid black; width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; background-color:#eca115; padding: 8px; line-height: 1.2;">
+                                        SUMMARY OF ASSESSMENT
+                                    </td>
+                                    <td style="width: 50%; background-color:#eca115; padding: 8px; line-height: 1.2;">
+                                        Overall priority for remedial action:<br/>Nil/Low/Med/High
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Operations covered by this assessment:</strong>
+                                        <br/>
+                                        <span t-field="o.operations_covered"/>
+                                    </td>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Remedial action to be taken:</strong>
+                                        <br/>
+                                        <span t-field="o.remedial_action"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Locations:</strong>
+                                        <br/>
+                                        <span t-field="o.locations"/>
+                                    </td>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Date by which action is to be taken:</strong>
+                                        <br/>
+                                        <span t-field="o.action_date"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Personnel involved:</strong>
+                                        <br/>
+                                        <span t-field="o.personnel_involved"/>
+                                    </td>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Date for re-assessment:</strong>
+                                        <br/>
+                                        <span t-field="o.reassessment_date"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;"></td>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Assessors Name:</strong>
+                                        <br/>
+                                        <span t-field="o.assessor_name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Date of assessment:</strong>
+                                        <br/>
+                                        <span t-field="o.assessment_date"/>
+                                    </td>
+                                    <td style="padding: 8px; line-height: 1.2; vertical-align: top;">
+                                        <strong>Signature:</strong>
+                                        <br/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Section A - Preliminary -->
+                        <div class="row"
+                             style="text-align: center; font-weight: bold; background-color:#7d7d7c; font-size: 16px; border: 1px solid black;">
+                            SECTION A. Preliminary
+                        </div>
+                        <div class="row" style="font-weight: bold; font-size: 16px; border: 1px solid black;">
+                            <table class="table table-bordered" style="border: 1px solid black; width: 100%;">
+                                <tr>
+                                    <td style="width: 70%;">
+                                        <strong>Q.1</strong>
+                                        Do the operations involve a significant risk of injury?
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.significant_risk == 'yes'">✓</span>
+                                        Yes
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.significant_risk == 'no'">✓</span>
+                                        No
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="font-style: italic; font-size: 12px;font-align:left;">
+                                        If Yes, go to Q.2. If No, the assessment need go no further.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Q.2</strong>
+                                        Can the operations be avoided / mechanized / automated at reasonable cost?
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.can_be_avoided == 'yes'">✓</span>
+                                        Yes
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.can_be_avoided == 'no'">✓</span>
+                                        No
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="font-style: italic; font-size: 12px;">
+                                        If No, go to Q.3. If Yes, proceed and check that the result is satisfactory.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Q.3</strong>
+                                        Are the operations clearly within the guidelines?
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.within_guidelines == 'yes'">✓</span>
+                                        Yes
+                                    </td>
+                                    <td class="checkbox-cell">
+                                        <span t-if="o.within_guidelines == 'no'">✓</span>
+                                        No
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="font-style: italic; font-size: 12px;">
+                                        If No, go to section B. If Yes you may go straight to section C.
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Section B - Detailed Assessment -->
+                        <div class="row"
+                             style="text-align: center; font-weight: background-color:#7d7d7c; bold; font-size: 16px; border: 1px solid black;">
+                            SECTION B Detailed assessment – see next sheet
+                        </div>
+                        <!-- Section C - Detailed Assessment -->
+                        <div class="row"
+                             style="text-align: center; font-weight: bold; background-color:#7d7d7c; font-size: 16px; border: 1px solid black;">
+                            SECTION C Overall assessment of risk
+                        </div>
+                        <div class="row" style="font-size: 14px; border: 1px solid black;">
+                            <table class="table table-bordered"
+                                   style="border: 1px solid black; width: 100%; border-collapse: collapse;">
+                                <!-- Overall Assessment Question -->
+                                <tr>
+                                    <td style="width: 40%; padding: 8px; vertical-align: top; border: 1px solid black;">
+                                        <strong>Q.</strong>
+                                        What is the overall assessment of the risk of injury?
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; text-align: center; border: 1px solid black;">
+
+                                        Insignificant
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; text-align: center; border: 1px solid black;">
+
+                                        Low
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; text-align: center; border: 1px solid black;">
+
+                                        Medium
+                                    </td>
+                                    <td style="width: 15%; padding: 8px; text-align: center; border: 1px solid black;">
+
+                                        High
+                                    </td>
+                                </tr>
+
+                                <!-- Instruction Row -->
+                                <tr>
+                                    <td colspan="5"
+                                        style="padding: 8px; font-style: italic; font-size: 12px; text-align: left; border: 1px solid black;">
+                                        If not insignificant, go to section D. If insignificant, the assessment need go
+                                        no further.
+                                    </td>
+                                </tr>
+
+                                <!-- Section D Header -->
+                                <tr>
+                                    <td colspan="5"
+                                        style="padding: 8px; font-weight: bold; background-color: #7d7d7c; border: 1px solid black;">
+                                        SECTION D. Remedial action
+                                    </td>
+                                </tr>
+
+                                <!-- Remedial Steps Question -->
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; font-weight: bold; border: 1px solid black;">
+                                        <strong>Q.</strong>
+                                        What remedial steps should be taken, in order of priority?
+                                    </td>
+                                </tr>
+
+                                <!-- Remedial Steps Options -->
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        a.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        b.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        c.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        d.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        e.
+                                    </td>
+                                </tr>
+
+                                <!-- AND FINALLY Header -->
+                                <tr>
+                                    <td colspan="5"
+                                        style="padding: 8px; font-weight: bold; background-color: #7d7d7c; border: 1px solid black;">
+                                        AND FINALLY:
+                                    </td>
+                                </tr>
+
+                                <!-- Final Instructions -->
+                                <tr>
+                                    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+                                        * Complete the summary above.
+                                        <br/>
+                                        * Compare it with your other manual handling assessments.
+                                        <br/>
+                                        * Decide your priorities for action.
+                                    </td>
+                                </tr>
+
+                                <!-- Take Action Footer -->
+                                <tr>
+                                    <td colspan="5"
+                                        style="padding: 8px; text-align: center; font-weight: bold; background-color: #d3d3d3; border: 1px solid black;">
+                                        TAKE ACTION – AND CHECK THAT IT HAS THE DESIRED EFFECT.
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="row" style="margin-top: 88px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+                        <!-- Page Break -->
+                        <div style="page-break-before: always;"></div>
+                        <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F20 (A)
+                                    MANUAL HANDLING ASSESSMENT
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <div class="row"
+                             style="text-align: center; font-weight: bold; font-size: 16px; border: 1px solid black;">
+                            SECTION B. More detailed assessment, where necessary.
+                        </div>
+                        <div class="row"
+                             style="text-align: left; font-weight: bold;  font-size: 16px; border: 1px solid black;">
+
+                            <table class="table table-bordered"
+                                   style="border: 1px solid black; width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%; background-color:#ea990c;">
+                                        <strong>Questions To Consider:</strong>
+                                        <br/>
+                                        <small>(If the answer to a question is 'Yes', place a tick against it and then
+                                            consider the level of risk.)
+                                        </small>
+                                    </td>
+                                    <td colspan="4" style="width: 5%;text-align: left;  background-color:#ea990c;">
+                                        <strong>Level of Risk
+                                            (Tick as appropriate)
+                                        </strong>
+                                    </td>
+                                    <td style="width: 40%;  background-color:#ea990c;">
+                                        <strong>Possible Remedial Action</strong>
+                                        <br/>
+                                        <small>(Make rough notes in this column in preparation for completing Section
+                                            D)
+                                        </small>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 40%;background-color:#dbd9d6;"></td>
+                                    <td style="width: 5%;background-color:#dbd9d6;">
+                                        <strong>Yes</strong>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;background-color:#dbd9d6;">
+                                        <strong>Low</strong>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;background-color:#dbd9d6;">
+                                        <strong>Med</strong>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;background-color:#dbd9d6;">
+                                        <strong>High</strong>
+                                    </td>
+                                    <td style="width: 40%; background-color:#dbd9d6;"></td>
+
+                                </tr>
+                            </table>
+
+                            <!-- Tasks Section -->
+                            <div style="font-weight: bold; margin: 10px 0;">The tasks -- do they involve:</div>
+                            <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%;">- Holding loads away from trunk</td>
+                                    <td style="width: 5%; text-align: left;">
+                                        <span t-if="o.holding_loads_away">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.holding_loads_away_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.holding_loads_away_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.holding_loads_away_risk == 'high'">✓</span>
+                                    </td>
+                                    <td style="width: 40%;">
+                                        <span t-field="o.holding_loads_away_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Twisting</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.twisting">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.twisting_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.twisting_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.twisting_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.twisting_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Stooping</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.stooping">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.stooping_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.stooping_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.stooping_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.stooping_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Reaching upward</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.reaching_upward">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.reaching_upward_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.reaching_upward_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.reaching_upward_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.reaching_upward_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Large vertical movement</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.large_vertical_movement">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.large_vertical_movement_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.large_vertical_movement_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.large_vertical_movement_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.large_vertical_movement_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Long carrying distance</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.long_carrying_distance">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.long_carrying_distance_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.long_carrying_distance_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.long_carrying_distance_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.long_carrying_distance_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Strenuous pushing or pulling</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strenuous_pushing_pulling">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strenuous_pushing_pulling_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strenuous_pushing_pulling_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strenuous_pushing_pulling_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.strenuous_pushing_pulling_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Unpredictable movement of loads</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unpredictable_movement">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unpredictable_movement_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unpredictable_movement_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unpredictable_movement_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.unpredictable_movement_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Repetitive handling</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.repetitive_handling">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.repetitive_handling_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.repetitive_handling_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.repetitive_handling_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.repetitive_handling_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Insufficient rest or recovery</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.insufficient_rest">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.insufficient_rest_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.insufficient_rest_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.insufficient_rest_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.insufficient_rest_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- A work rate imposed by a process</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.work_rate_imposed">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.work_rate_imposed_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.work_rate_imposed_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.work_rate_imposed_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.work_rate_imposed_notes"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Loads Section -->
+                            <div style="font-weight: bold; margin: 10px 0;background-color:#dbd9d6;">The loads -- are
+                                they:
+                            </div>
+                            <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%;">- Heavy</td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.heavy_loads">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.heavy_loads_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.heavy_loads_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.heavy_loads_risk == 'high'">✓</span>
+                                    </td>
+                                    <td style="width: 40%;">
+                                        <span t-field="o.heavy_loads_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Bulky / unwieldy</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.bulky_unwieldy">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.bulky_unwieldy_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.bulky_unwieldy_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.bulky_unwieldy_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.bulky_unwieldy_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Difficult to grasp</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.difficult_grasp">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.difficult_grasp_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.difficult_grasp_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.difficult_grasp_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.difficult_grasp_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Unstable / unpredictable</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unstable_unpredictable">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unstable_unpredictable_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unstable_unpredictable_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.unstable_unpredictable_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.unstable_unpredictable_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Intrinsically harmful (e.g. sharp / hot)</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.intrinsically_harmful">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.intrinsically_harmful_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.intrinsically_harmful_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.intrinsically_harmful_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.intrinsically_harmful_notes"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Working Environment Section -->
+                            <div style="font-weight: bold; margin: 10px 0; background-color:#dbd9d6;">The working
+                                environment -- are there:
+                            </div>
+                            <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%;">- Constrains in posture</td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.constrains_posture">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.constrains_posture_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.constrains_posture_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.constrains_posture_risk == 'high'">✓</span>
+                                    </td>
+                                    <td style="width: 40%;">
+                                        <span t-field="o.constrains_posture_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Poor floors</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_floors">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_floors_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_floors_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_floors_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.poor_floors_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Variations in levels</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.variations_levels">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.variations_levels_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.variations_levels_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.variations_levels_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.variations_levels_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Hot / cold / humid conditions</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.hot_cold_humid">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.hot_cold_humid_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.hot_cold_humid_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.hot_cold_humid_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.hot_cold_humid_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Strong air movements</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strong_air_movements">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strong_air_movements_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strong_air_movements_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.strong_air_movements_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.strong_air_movements_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Poor lighting conditions</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_lighting">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_lighting_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_lighting_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.poor_lighting_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.poor_lighting_notes"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Individual Capability Section -->
+                            <div style="font-weight: bold; margin: 10px 0;background-color:#dbd9d6;">Individual
+                                capability -- does the job:
+                            </div>
+                            <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%;">- Require unusual capability</td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'high'">✓</span>
+                                    </td>
+                                    <td style="width: 40%;">
+                                        <span t-field="o.unusual_capability_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Hazard to those with a health problem</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.health_problem_hazard">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.health_problem_hazard_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.health_problem_hazard_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.health_problem_hazard_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.health_problem_hazard_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Hazard to those who are pregnant</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.pregnancy_hazard">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.pregnancy_hazard_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.pregnancy_hazard_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.pregnancy_hazard_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.pregnancy_hazard_notes"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>- Call for special information / training</td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.special_training">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.special_training_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.special_training_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-if="o.special_training_risk == 'high'">✓</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.special_training_notes"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div style="font-weight: bold; margin: 10px 0;background-color:#dbd9d6;">Other factors:
+                            </div>
+                            <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 40%;">Is movement or posture hindered by clothing or personal
+                                        protective equipment
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'low'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'medium'">✓</span>
+                                    </td>
+                                    <td style="width: 5%; text-align: center;">
+                                        <span t-if="o.unusual_capability_risk == 'high'">✓</span>
+                                    </td>
+                                    <td style="width: 40%;"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="row" style="margin-top: 88px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                         <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F20 (A)
+                                    MANUAL HANDLING ASSESSMENT
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <div class="row" style="margin-top: 188px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

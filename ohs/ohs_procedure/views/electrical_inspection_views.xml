@@ -1,0 +1,143 @@
+<!-- views/electrical_inspection_views.xml -->
+
+<odoo>
+    <record id="view_electrical_inspection_tree" model="ir.ui.view">
+        <field name="name">electrical.inspection.tree</field>
+        <field name="model">electrical.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="inspection_date"/>
+                <field name="equipment_type"/>
+                <field name="id_no"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_electrical_inspection_form" model="ir.ui.view">
+        <field name="name">electrical.inspection.form</field>
+        <field name="model">electrical.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                     <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="project_name"/>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Inspection">
+                            <field name="inspection_date"/>
+                            <field name="equipment_type"/>
+                            <field name="id_no"/>
+                            <field name="location"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Details">
+                            <group>
+                                <group>
+                                    <field name="safe_guard"/>
+                                    <field name="condition_of_body"/>
+                                    <field name="double_insulation"/>
+                                    <field name="fittings_cord"/>
+                                </group>
+                                <group>
+                                    <field name="switches_condition"/>
+                                    <field name="ergonomically_comfortable"/>
+                                    <field name="earth_provision"/>
+                                    <field name="other_comments"/>
+                                </group>
+                            </group>
+
+                            <group invisible="equipment_type not in ('drill', 'screw_gun', 'power_panel')">
+                                <field name="equipment_nameplate"/>
+                            </group>
+
+                            <group invisible="equipment_type not in ('grinder', 'wood_cutter', 'jig_saw', 'screw_gun')">
+                                <field name="availability_conditions"/>
+                            </group>
+
+                            <group invisible="equipment_type != 'power_panel'">
+                                <field name="loto_applied"/>
+                                <field name="electrical_signages"/>
+                            </group>
+                        </page>
+
+                        <page string="Safety Personnel">
+                            <group>
+                                <group>
+                                    <field name="safety_officer_id"/>
+                                    <field name="safety_officer_signature"/>
+                                </group>
+                                <group>
+                                    <field name="site_manager_id"/>
+                                    <field name="site_manager_signature"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Correction Reports">
+                            <field name="correction_report_ids" mode="tree,form">
+                                <tree>
+                                    <field name="safety_observation"/>
+                                    <field name="action_taken"/>
+                                    <field name="corrected_by"/>
+                                    <field name="correction_date"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="safety_observation"/>
+                                        <field name="action_taken"/>
+                                        <field name="before_photo"/>
+                                        <field name="after_photo"/>
+                                        <field name="corrected_by"/>
+                                        <field name="correction_date"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Photos">
+                            <group>
+                                <field name="before_photo" widget="image" class="oe_avatar"/>
+                                <field name="after_photo" widget="image" class="oe_avatar"/>
+                            </group>
+                        </page>
+
+                        <page string="Comments">
+                            <field name="comments"/>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action and Menu Items -->
+    <record id="action_electrical_inspection" model="ir.actions.act_window">
+        <field name="name">Portable Electrical Equipment Check</field>
+        <field name="res_model">electrical.inspection</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_electrical_inspection" name="Portable Electrical Equipment Check" parent="menu_electrical_guarding_root"
+              action="action_electrical_inspection" sequence="20"/>
+</odoo>

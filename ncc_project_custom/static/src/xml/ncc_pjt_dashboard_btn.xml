@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+   <t t-name="ncc_pjt_dashboard.ListView.Buttons" t-inherit="web.ListView.Buttons">
+       <xpath expr="//div[hasclass('o_list_buttons')]" position="after">
+           <button type="button" class="btn btn-primary upload_action" t-on-click="OnClickNCCPjtUpload"><i class="fa fa-refresh"/>
+               Refresh
+           </button>
+       </xpath>
+   </t>
+</templates>
+
+

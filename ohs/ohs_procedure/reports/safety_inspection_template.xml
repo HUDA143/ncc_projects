@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="ohs_inspection_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <style>
+                                .inspection-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                                margin-bottom: 10px;
+                                }
+                                .inspection-table th, .inspection-table td {
+                                border: 1px solid black;
+                                padding: 3px;
+                                text-align: center;
+                                vertical-align: middle;
+                                }
+                                .inspection-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                }
+                                .standard-text {
+                                text-align: left !important;
+                                padding-left: 5px !important;
+                                }
+                                .header-info {
+                                margin-bottom: 10px;
+                                }
+                                .signature-section {
+                                margin-top: 20px;
+                                border: 1px solid black;
+                                padding: 10px;
+                                }
+                                .corrective-section {
+                                margin-top: 20px;
+                                }
+                                .correction-report {
+                                margin-top: 20px;
+                                border: 1px solid black;
+                                padding: 10px;
+                                }
+                                .small-text {
+                                font-size: 8px;
+                                }
+                                .checkbox {
+                                font-size: 14px;
+                                }
+                                .inspection-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                                margin-bottom: 10px;
+                                }
+                                .inspection-table th, .inspection-table td {
+                                border: 1px solid black;
+                                padding: 3px;
+                                text-align: center;
+                                vertical-align: middle;
+                                }
+                                .inspection-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                }
+                                .standard-text {
+                                text-align: left !important;
+                                padding-left: 5px !important;
+                                }
+                                .header-info {
+                                margin-bottom: 10px;
+                                }
+                                .signature-section {
+                                margin-top: 20px;
+                                border: 1px solid black;
+                                padding: 10px;
+                                }
+                                .corrective-section {
+                                margin-top: 20px;
+                                }
+                                .corrective-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                                }
+                                .corrective-table th, .corrective-table td {
+                                border: 1px solid black;
+                                padding: 3px;
+                                }
+                                .corrective-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                }
+                                .correction-report {
+                                margin-top: 20px;
+                                border: 1px solid black;
+                                padding: 10px;
+                                font-size: 10px;
+                                }
+                                .correction-report th, .correction-report td {
+                                border: 1px solid black;
+                                padding: 3px;
+                                }
+                                .small-text {
+                                font-size: 8px;
+                                }
+                                .checkbox {
+                                font-size: 14px;
+                                }
+                                .highlight-cell {
+                                background-color: #FFCC99;
+                                }
+                                .header-row {
+                                border: 1px solid black;
+                                }
+                                .header-cell {
+                                padding: 8px;
+                                border-right: 1px solid black;
+                                }
+                                .data-cell {
+                                padding: 8px;
+                                border-right: 1px solid black;
+                                }
+                            </style>
+
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                         alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                                </div>
+                                <div class="col-6 text-center" style="padding: 10px;">
+                                    <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                    <h4 style="margin-top: 5px;">OHS-PR-09-09-F32 (A) OHS REPRESENTATIVES’ MONTHLY
+                                        SAFETY
+                                    </h4>
+                                </div>
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img src="/ohs_procedure/static/img/img2.png"
+                                         alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4" style="border: 1px solid black;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Operating Area:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.operating_area"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Department:</strong>
+                                </div>
+                                <div class="col-4" style="padding: 8px;">
+                                    <span t-field="doc.department"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Name:</strong>
+                                </div>
+                                <div class="col-10" style="padding: 8px;">
+                                    <span t-field="doc.project_name"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contractor Name:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.contractor_name"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Type:</strong>
+                                </div>
+                                <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.project_type"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contract No.:</strong>
+                                </div>
+                                <div class="col-1" style="padding: 8px;">
+                                    <span t-field="doc.contract_no"/>
+                                </div>
+                            </div>
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>LOCATION:</strong>
+                                </div>
+                                <div class="col-10" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.location"/>
+                                </div>
+                            </div>
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+
+
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>NAME:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.inspector_name"/>
+                                </div>
+
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>DATE:</strong>
+                                </div>
+                                <div class="col-4" style="padding: 8px;">
+                                    <span t-field="doc.inspection_date"/>
+                                </div>
+                            </div>
+
+                            <!-- Safety Standards Table -->
+                            <table class="inspection-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" style="width: 50%;">STANDARD</th>
+                                        <th rowspan="2" style="width: 8%;">Y</th>
+                                        <th rowspan="2" style="width: 8%;">N</th>
+                                        <th rowspan="2" style="width: 20%;">Comments</th>
+                                        <th colspan="2" style="width: 14%;">Hazard</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 7%;">Y</th>
+                                        <th style="width: 7%;">N</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- First part of standards (1-20) -->
+                                    <t t-set="standards" t-value="doc.standard_ids if doc.standard_ids else []"/>
+                                    <t t-if="not standards">
+                                        <t t-set="default_standards" t-value="[
+                'Structure, furniture, and equipment in good and safe condition',
+                'Floors - clean and free of dirt or other dangers.',
+                'Good Lighting, natural or artificial.',
+                'Ventilation adequate and checked.',
+                'Rest room facilities - toilets, wash basins, clean and hygienic.',
+                'Kitchen, lunchroom clean. No food in unauthorized areas.',
+                'Pollution of air, water, ground.',
+                'Hazardous waste disposal in responsible manner.',
+                'Areas demarcated to standard.',
+                'Stacking - stable, neat, and safe.',
+                'Areas inside and outside of buildings are neat and tidy. General housekeeping.',
+                'Scrap and refuse bins enough, correctly placed, color coded or labeled.',
+                'Color coding of pipes and plant in order.',
+                'Machine and Electrical guards in place.',
+                'All equipment / hazardous areas can be isolated / locked out and procedure displayed where applicable.',
+                'Switches, isolators and valves labeled, outlets marked.',
+                'Ladders, scaffolds, walkways and handrails in good condition',
+                'Lifting gear in good condition.',
+                'Gas cylinders and pressure vessels in order.',
+                'Hazardous substances handled / stored using correct procedures. MSDS available.',
+                'Portable electric equipment in good condition. No cords over floors.',
+                'General electrical installations / flameproof equipment is safe.',
+                'Hand tools in good condition and properly stored.',
+                'Ergonomics: conditions safe and comfortable.',
+                'Appropriate protective clothing / equipment available, properly utilized and in good condition.',
+                'Safety signs and notices in place.',
+                'Fire Extinguishers in position',
+                'Location of Fire Extinguishers clearly visible, demarcated, and unobstructed.',
+                'Fire Extinguishing Equipment maintained / inspected.',
+                'Flammable materials stored correctly.',
+                'Alarm System working, employees aware of system.',
+                'Emergency plan available and understood by staff.',
+                'Injuries / Accidents which occurred since previous inspection recorded.',
+                'Names of First Aiders displayed and First Aid Boxes in place.',
+                'Safe Work Procedures available and used.',
+                'Safety display board up to date.'
+            ]"/>
+
+                                        <!-- First 20 items -->
+                                        <t t-foreach="default_standards[:20]" t-as="standard">
+                                            <tr>
+                                                <td class="standard-text">
+                                                    <strong><t t-esc="standard_index + 1"/>.
+                                                        <t t-esc="standard"/>
+                                                    </strong>
+                                                </td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <!-- Custom standards from form (first 20 items) -->
+                                    <t t-foreach="doc.standard_ids[:20]" t-as="standard">
+                                        <tr>
+                                            <td class="standard-text">
+                                                <strong><t t-esc="standard.sequence or standard_index + 1"/>.
+                                                    <t t-esc="standard.standard_text"/>
+                                                </strong>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.compliant == 'yes'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.compliant == 'no'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="standard.comments"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.has_hazard == 'yes'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.has_hazard == 'no'">✓</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:50px;">
+                                        <tr>
+                                            <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Revision Number
+                                            </td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Page Break -->
+
+
+                            <div style="page-break-before: always;"></div>
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                         alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                                </div>
+                                <div class="col-6 text-center" style="padding: 10px;">
+                                    <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                    <h4 style="margin-top: 5px;">OHS-PR-09-09-F32 (A) OHS REPRESENTATIVES’ MONTHLY
+                                        SAFETY
+                                    </h4>
+                                </div>
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img src="/ohs_procedure/static/img/img2.png"
+                                         alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4" style="border: 1px solid black;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Operating Area:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.operating_area"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Department:</strong>
+                                </div>
+                                <div class="col-4" style="padding: 8px;">
+                                    <span t-field="doc.department"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Name:</strong>
+                                </div>
+                                <div class="col-10" style="padding: 8px;">
+                                    <span t-field="doc.project_name"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contractor Name:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.contractor_name"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Type:</strong>
+                                </div>
+                                <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.project_type"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contract No.:</strong>
+                                </div>
+                                <div class="col-1" style="padding: 8px;">
+                                    <span t-field="doc.contract_no"/>
+                                </div>
+                            </div>
+
+                            <!-- Second part of standards (21-36) -->
+                            <table class="inspection-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" style="width: 50%;"></th>
+                                        <th rowspan="2" style="width: 8%;"></th>
+                                        <th rowspan="2" style="width: 8%;"></th>
+                                        <th rowspan="2" style="width: 20%;"></th>
+                                        <th colspan="2" style="width: 14%;"></th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 7%;"></th>
+                                        <th style="width: 7%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not standards">
+                                        <!-- Items 21-36 -->
+                                        <t t-foreach="default_standards[20:]" t-as="standard">
+                                            <tr>
+                                                <td class="standard-text">
+                                                    <strong><t t-esc="standard_index + 21"/>.
+                                                        <t t-esc="standard"/>
+                                                    </strong>
+                                                </td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <!-- Custom standards from form (items 21+) -->
+                                    <t t-foreach="doc.standard_ids[20:]" t-as="standard">
+                                        <tr>
+                                            <td class="standard-text">
+                                                <strong><t t-esc="standard.sequence or standard_index + 21"/>.
+                                                    <t t-esc="standard.standard_text"/>
+                                                </strong>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.compliant == 'yes'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.compliant == 'no'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="standard.comments"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.has_hazard == 'yes'">✓</t>
+                                            </td>
+                                            <td>
+                                                <t t-if="standard.has_hazard == 'no'">✓</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                    <!-- Additional empty rows for items 37-40 -->
+                                    <tr>
+                                        <td colspan="6" style="background-color: #f0f0f0; font-weight: bold;">Other
+                                            Items not mentioned above:
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="standard-text">
+                                            <strong>37.</strong>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="standard-text">
+                                            <strong>38.</strong>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="standard-text">
+                                            <strong>39.</strong>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="standard-text">
+                                            <strong>40.</strong>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:170px;">
+                                        <tr>
+                                            <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Revision Number
+                                            </td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div style="page-break-before: always;"></div>
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                         alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                                </div>
+                                <div class="col-6 text-center" style="padding: 10px;">
+                                    <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                    <h4 style="margin-top: 5px;">OHS-PR-09-09-F32 (A) OHS REPRESENTATIVES’ MONTHLY
+                                        SAFETY
+                                    </h4>
+                                </div>
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img src="/ohs_procedure/static/img/img2.png"
+                                         alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4" style="border: 1px solid black;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Operating Area:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.operating_area"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Department:</strong>
+                                </div>
+                                <div class="col-4" style="padding: 8px;">
+                                    <span t-field="doc.department"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Name:</strong>
+                                </div>
+                                <div class="col-10" style="padding: 8px;">
+                                    <span t-field="doc.project_name"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contractor Name:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.contractor_name"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Type:</strong>
+                                </div>
+                                <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.project_type"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contract No.:</strong>
+                                </div>
+                                <div class="col-1" style="padding: 8px;">
+                                    <span t-field="doc.contract_no"/>
+                                </div>
+                            </div>
+                            <div class="signature-section">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="font-weight: bold;">Report by OHS Representative:</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 9x;font-size: 15px;">
+                                            Does the above report contain any hazard to the safety of any Employee?
+                                            <br/>
+                                            (<strong>Hazard:</strong> Something that has the potential to cause harm)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; padding: 10px;">
+                                            <t t-if="doc.has_hazard == 'yes'">☑ YES</t>
+                                            <t t-else="">☐ YES</t>
+                                            &#160;&#160;&#160;&#160;&#160;
+                                            <t t-if="doc.has_hazard == 'no'">☑ NO</t>
+                                            <t t-else="">☐ NO</t>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.has_hazard == 'yes'">
+                                        <td style="padding: 9px;">
+                                            If yes, complete the following: The matter was reported as soon as
+                                            practical.
+                                            <br/>
+                                            <t t-if="doc.report_method == 'writing'">☑ In Writing</t>
+                                            <t t-else="">☐ In Writing</t>
+                                            &#160;&#160;&#160;&#160;&#160;
+                                            <t t-if="doc.report_method == 'verbal'">☑ Verbally</t>
+                                            <t t-else="">☐ Verbally</t>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px; width: 15%;">To:</td>
+                                        <td style="border: 1px solid black; padding: 5px; width: 50%;">
+                                            <t t-esc="doc.reported_to"/>
+                                            <br/>
+                                            <span class="small-text">(Manager of the area)</span>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; width: 15%;">Date reported:
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; width: 20%;">
+                                            <t t-esc="doc.report_date"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px;">Signature of OHS
+                                            Representative:
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 15px;">
+                                            <t t-esc="doc.ohs_representative_signature"/>
+                                        </td>
+                                        <td colspan="2"></td>
+                                    </tr>
+                                </table>
+                                <div style="font-size: 9px;">
+                                    This OHS Safety Inspection Report must be discussed with the Manager/Supervisor as
+                                    soon as possible.
+                                    I have reviewed this inspection report and have taken action on correcting the
+                                    deviations noted below.
+                                </div>
+
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px; width: 30%;">Signature of
+                                            Supervisor/Manager:
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 15px; width: 50%;">
+                                            <t t-esc="doc.manager_signature"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; width: 10%;">Date:</td>
+                                        <td style="border: 1px solid black; padding: 5px; width: 10%;">
+                                            <t t-esc="doc.manager_signature_date"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table class="corrective-table" style="border: 1px solid black;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 10%;">No</th>
+                                            <th style="width: 60%;">Deviation Corrective Action</th>
+                                            <th style="width: 15%;">Action By</th>
+                                            <th style="width: 15%;">Closeout Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.corrective_action_ids" t-as="action">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="action.deviation_no or action_index + 1"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="action.corrective_action"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="action.action_by"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="action.closeout_date"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <!-- Empty rows for additional corrective actions -->
+                                        <tr t-if="not doc.corrective_action_ids or len(doc.corrective_action_ids) &lt; 15">
+                                            <t t-set="empty_rows"
+                                               t-value="15 - (len(doc.corrective_action_ids) if doc.corrective_action_ids else 0)"/>
+                                            <t t-foreach="range(empty_rows)" t-as="i">
+                                                <tr>
+                                                    <td>
+                                                        <t t-esc="(len(doc.corrective_action_ids) if doc.corrective_action_ids else 0) + i + 1"/>
+                                                    </td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </t>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td class="text-center">OHS Forms</td>
+                                            <td class="text-center">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center">Revision Number
+                                            </td>
+                                            <td class="text-center">Revision Date</td>
+                                            <td class="text-center">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div style="page-break-before: always;"></div>
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                         alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                                </div>
+                                <div class="col-6 text-center" style="padding: 10px;">
+                                    <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                    <h4 style="margin-top: 5px;">OHS-PR-09-09-F32 (A) OHS REPRESENTATIVES’ MONTHLY
+                                        SAFETY
+                                    </h4>
+                                </div>
+                                <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                    <img src="/ohs_procedure/static/img/img2.png"
+                                         alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4" style="border: 1px solid black;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Operating Area:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.operating_area"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Department:</strong>
+                                </div>
+                                <div class="col-4" style="padding: 8px;">
+                                    <span t-field="doc.department"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Name:</strong>
+                                </div>
+                                <div class="col-10" style="padding: 8px;">
+                                    <span t-field="doc.project_name"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="border: 1px solid black; border-top: none;">
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contractor Name:</strong>
+                                </div>
+                                <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.contractor_name"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Project Type:</strong>
+                                </div>
+                                <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                    <span t-field="doc.project_type"/>
+                                </div>
+                                <div class="col-2"
+                                     style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                    <strong>Contract No.:</strong>
+                                </div>
+                                <div class="col-1" style="padding: 8px;">
+                                    <span t-field="doc.contract_no"/>
+                                </div>
+                            </div>
+                            <div class="correction-report">
+                                <table style="width: 100%; border: 1px solid black;">
+                                    <tr>
+                                        <th colspan="3" style="background:#FFFF00;font-align:center;">CORRECTION
+                                            REPORT
+                                        </th>
+                                        <th colspan="3"></th>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 25%;background:#FFFF00;">
+                                            <strong>Inspection Report</strong>
+                                        </td>
+                                        <td style="width: 25%;">
+                                            <t t-esc="doc.inspection_date"/>
+                                        </td>
+                                        <td style="width: 25%;background:#FFFF00;">
+                                            <strong>Correction Report</strong>
+                                        </td>
+                                        <td style="width: 25%;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.correction_report_date"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background:#FFFF00;">
+                                            <strong>Inspected by:</strong>
+                                        </td>
+                                        <td>
+                                            <t t-esc="doc.inspector_name"/>
+                                        </td>
+                                        <td style="background:#FFFF00;">
+                                            <strong>Corrected by:</strong>
+                                        </td>
+                                        <td>
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.corrected_by"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background:#FFFF00;">
+                                            <strong>Signature:</strong>
+                                        </td>
+                                        <td>
+                                            <t t-esc="doc.ohs_representative_signature"/>
+                                        </td>
+                                        <td style="background:#FFFF00;">
+                                            <strong>Signature:</strong>
+                                        </td>
+                                        <td>
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.corrector_signature"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="width: 100%; border: 1px solid black; margin-top: 10px;">
+                                    <tr>
+                                        <th style="width: 50%; background:#0000FF;font-color:#FFFFFF;">BEFORE</th>
+                                        <th style="width: 50%; background:#0000FF;font-color:#FFFFFF;">AFTER</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 100px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.before_notes"/>
+                                            </t>
+                                        </td>
+                                        <td style="height: 100px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.after_notes"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="width: 100%; border: 1px solid black; margin-top: 10px;">
+                                    <tr>
+                                        <th colspan="2">Safety Observation 1:</th>
+                                        <th colspan="2">Action Taken:</th>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.safety_observation_1"/>
+                                            </t>
+                                        </td>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.action_taken_1"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th colspan="2">Safety Observation 2:</th>
+                                        <th colspan="2">Action Taken:</th>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.safety_observation_2"/>
+                                            </t>
+                                        </td>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.action_taken_2"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th colspan="2">Safety Observation 3:</th>
+                                        <th colspan="2">Action Taken:</th>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.safety_observation_3"/>
+                                            </t>
+                                        </td>
+                                        <td colspan="2" style="height: 50px; vertical-align: top;">
+                                            <t t-foreach="doc.correction_report_ids" t-as="report">
+                                                <t t-esc="report.action_taken_3"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:150px;">
+                                        <tr>
+                                            <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Procedure
+                                                Reference
+                                            </td>
+                                            <td class="text-center" style="width: 20%; height: 25px;">Revision Number
+                                            </td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                            <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">First Aid Box Treatment Register</td>
+                                            <td class="text-center">
+                                                <span t-field="doc.procedure_reference"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_number"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.revision_date"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-field="doc.approved_by"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+

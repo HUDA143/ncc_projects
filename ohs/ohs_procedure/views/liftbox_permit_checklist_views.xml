@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- Sequence -->
+    <record id="seq_lift_box_permit" model="ir.sequence">
+        <field name="name">Lift Box Permit</field>
+        <field name="code">lift.box.permit</field>
+        <field name="prefix">LBP-</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <!-- Form View -->
+    <record model="ir.ui.view" id="view_lift_box_permit_form">
+        <field name="name">lift.box.permit.form</field>
+        <field name="model">lift.box.permit</field>
+        <field name="arch" type="xml">
+            <form string="Lift Box Permit">
+                <header>
+                    <button name="action_pdf_report" type="object" string="PDF Report"
+                            class="btn-primary"/>
+
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="workbox_no" class="oe_edit_only"/>
+                        <h1><field name="workbox_no" placeholder="Workbox Number"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="crane_type"/>
+                            <field name="location"/>
+                            <field name="workbox_no"/>
+                        </group>
+                        <group>
+                            <field name="task_duration"/>
+                            <field name="approval_date"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                     <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="task_description"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Workbox Rigger Checklist" name="section_a">
+                            <group string="Slings">
+                                <field name="suspension_slings"/>
+                                <field name="safety_sling"/>
+                                <field name="safety_latch"/>
+                                <field name="wll_check"/>
+                                <field name="high_visibility_paint"/>
+                            </group>
+                            <group string="Safety Harnesses">
+                                <field name="harness_anchor_points"/>
+                                <field name="harness_lanyard"/>
+                            </group>
+                            <group string="Identification Plate">
+                                <field name="id_plate_wll"/>
+                                <field name="id_plate_tare_mass"/>
+                                <field name="id_plate_number"/>
+                            </group>
+                            <group string="Rigger Information">
+                                <field name="rigger_name"/>
+                                <field name="rigger_cert_no"/>
+                                <field name="rigger_signature"/>
+                            </group>
+                        </page>
+
+                        <page string="Crane Operator Checklist" name="section_b">
+                            <group string="Pre-Start and Controls">
+                                <field name="prestart_check"/>
+                                <field name="self_centering_controls"/>
+                                <field name="failsafe_lockout"/>
+                            </group>
+                            <group string="Limit Switches">
+                                <field name="up_limit_switch"/>
+                                <field name="down_limit_switch"/>
+                            </group>
+                            <group string="Load Capacity">
+                                <field name="minimum_wll"/>
+                            </group>
+                            <group string="Crane Operator Information">
+                                <field name="crane_operator_name"/>
+                                <field name="crane_operator_cert"/>
+                                <field name="crane_operator_signature"/>
+                            </group>
+                        </page>
+
+                        <page string="Lifting Operations Supervisor" name="section_c">
+                            <group string="Inspection and Procedures">
+                                <field name="crane_maintenance_current"/>
+                                <field name="max_three_occupants"/>
+                                <field name="work_method_statements"/>
+                                <field name="workbox_certification_current"/>
+                                <field name="workbox_inspected_before_use"/>
+                            </group>
+                            <group string="Supervisor Information">
+                                <field name="lifting_supervisor_name"/>
+                                <field name="lifting_supervisor_cert_no"/>
+                                <field name="lifting_supervisor_signature"/>
+                            </group>
+                        </page>
+
+                        <page string="Manager Approval" name="section_d">
+                            <group string="Final Sign Off">
+                                <field name="manager_name"/>
+                                <field name="manager_signature"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record model="ir.ui.view" id="view_lift_box_permit_tree">
+        <field name="name">lift.box.permit.tree</field>
+        <field name="model">lift.box.permit</field>
+        <field name="arch" type="xml">
+            <tree string="Lift Box Permits">
+                <field name="workbox_no"/>
+                <field name="crane_type"/>
+                <field name="location"/>
+                <field name="task_description"/>
+                <field name="approval_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record model="ir.ui.view" id="view_lift_box_permit_search">
+        <field name="name">lift.box.permit.search</field>
+        <field name="model">lift.box.permit</field>
+        <field name="arch" type="xml">
+            <search string="Search Lift Box Permits">
+                <field name="workbox_no"/>
+                <field name="crane_type"/>
+                <field name="location"/>
+                <field name="task_description"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Crane Type" name="group_crane_type" context="{'group_by': 'crane_type'}"/>
+                    <filter string="Location" name="group_location" context="{'group_by': 'location'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record model="ir.actions.act_window" id="action_lift_box_permit">
+        <field name="name">Lift Box Permits</field>
+        <field name="res_model">lift.box.permit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Lift Box Permit!
+            </p>
+            <p>
+                Create and manage lift box permits to ensure safety compliance
+                for crane operations with workboxes.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_lift_box_permit" name="Lift Box Permit Checklist" parent="menu_safety_harness_inspection_root"
+              action="action_lift_box_permit" sequence="40"/>
+
+
+</odoo>

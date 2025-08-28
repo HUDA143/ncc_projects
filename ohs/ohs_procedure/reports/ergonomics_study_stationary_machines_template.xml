@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ergonomics_study_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                vertical-align: top;
+                            }
+                            .assessment-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .assessment-table th, .assessment-table td {
+                                border: 1px solid black;
+                                padding: 8px;
+                                text-align: left;
+                                vertical-align: top;
+                            }
+                            .assessment-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                            }
+                            .checkbox {
+                                width: 20px;
+                                height: 20px;
+                                border: 1px solid black;
+                                display: inline-block;
+                                text-align: center;
+                                margin: 0 5px;
+                            }
+                            .checked {
+                                background-color: #000;
+                                color: white;
+                            }
+                            .section-header {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .signature-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 30px;
+                            }
+                            .signature-table td {
+                                border: 1px solid black;
+                                padding: 20px;
+                                text-align: center;
+                            }
+                        </style>
+                         <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                             <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F22 (A) ERGONOMICS STUDY: OFFICES
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 10;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>QUESTION/ASSESSMENT</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>YES</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>NO</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>COMMENT/ACTION</strong>
+                                        </th>
+                                        <th style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action By</strong>
+                                        </th>
+                                        <th colspan="2" style="border: 1px solid black; padding: 5px; text-align: center; background-color: #eb6a0a;">
+                                            <strong>Action Date</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                            </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border-top: none; margin-bottom: 0;">
+                            <div style="text-align:center;">
+                                <strong>(LATHES, DRILLS, GRINDING WHEELS, WINCHES, ETC.)</strong>
+                            </div>
+                        </div>
+
+                            <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Area Inspected:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.area_inspected"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Conducted By:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.conducted_by"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.inspection_date"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #c2bdb9; border-right: 1px solid black; padding: 8px;">
+                                <strong>Type of Machine Observed:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.machine_type"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                          <table class="assessment-table" >
+                            <thead>
+                                <tr>
+                                    <th style="width: 60%;">QUESTION/ASSESSMENT</th>
+                                    <th style="width: 5%;">YES</th>
+                                    <th style="width: 5%;">NO</th>
+                                    <th style="width: 20%;">COMMENT/ACTION</th>
+                                    <th style="width: 5%;">Action By</th>
+                                    <th style="width: 5%;">Action Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Lighting Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>1. LIGHTING</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>1. Is the lighting adequate for the specific type of work?</td>
+                                    <td>
+                                        <t t-if="doc.lighting_adequate == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.lighting_adequate == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.lighting_adequate_comment"/></td>
+                                    <td><span t-field="doc.lighting_adequate_action_by"/></td>
+                                    <td><span t-field="doc.lighting_adequate_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>2. Is there any glare?</td>
+                                    <td>
+                                        <t t-if="doc.glare_present == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.glare_present == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.glare_present_comment"/></td>
+                                    <td><span t-field="doc.glare_present_action_by"/></td>
+                                    <td><span t-field="doc.glare_present_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>3. Is the lighting too bright?</td>
+                                    <td>
+                                        <t t-if="doc.lighting_too_bright == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.lighting_too_bright == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.lighting_too_bright_comment"/></td>
+                                    <td><span t-field="doc.lighting_too_bright_action_by"/></td>
+                                    <td><span t-field="doc.lighting_too_bright_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>4. Are the lights correctly positioned?</td>
+                                    <td>
+                                        <t t-if="doc.lights_positioned == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.lights_positioned == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.lights_positioned_comment"/></td>
+                                    <td><span t-field="doc.lights_positioned_action_by"/></td>
+                                    <td><span t-field="doc.lights_positioned_action_date"/></td>
+                                </tr>
+
+                                <!-- Environment Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>2. ENVIRONMENTS</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>1. Is the machine situated on a travelling way?</td>
+                                    <td>
+                                        <t t-if="doc.machine_travelling_way == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.machine_travelling_way == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.machine_travelling_way_comment"/></td>
+                                    <td><span t-field="doc.machine_travelling_way_action_by"/></td>
+                                    <td><span t-field="doc.machine_travelling_way_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>2. Can there be distraction?</td>
+                                    <td>
+                                        <t t-if="doc.distraction_possible == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.distraction_possible == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.distraction_possible_comment"/></td>
+                                    <td><span t-field="doc.distraction_possible_action_by"/></td>
+                                    <td><span t-field="doc.distraction_possible_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>3. Is it too cold/hot at the working place?</td>
+                                    <td>
+                                        <t t-if="doc.temperature_issue == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.temperature_issue == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.temperature_issue_comment"/></td>
+                                    <td><span t-field="doc.temperature_issue_action_by"/></td>
+                                    <td><span t-field="doc.temperature_issue_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>4. Is there enough ventilation?</td>
+                                    <td>
+                                        <t t-if="doc.ventilation_adequate == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.ventilation_adequate == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.ventilation_adequate_comment"/></td>
+                                    <td><span t-field="doc.ventilation_adequate_action_by"/></td>
+                                    <td><span t-field="doc.ventilation_adequate_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>5. Are the fumes adequately removed from the working place?</td>
+                                    <td>
+                                        <t t-if="doc.fumes_removed == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.fumes_removed == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.fumes_removed_comment"/></td>
+                                    <td><span t-field="doc.fumes_removed_action_by"/></td>
+                                    <td><span t-field="doc.fumes_removed_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>6. Is the machine excessively noisy?</td>
+                                    <td>
+                                        <t t-if="doc.machine_noisy == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.machine_noisy == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.machine_noisy_comment"/></td>
+                                    <td><span t-field="doc.machine_noisy_action_by"/></td>
+                                    <td><span t-field="doc.machine_noisy_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>7. If so, for what part of the day?</td>
+                                    <td colspan="5"><span t-field="doc.noise_duration"/></td>
+                                </tr>
+                                <tr>
+                                    <td>8. Can the noise be controlled?</td>
+                                    <td>
+                                        <t t-if="doc.noise_controlled == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.noise_controlled == 'no'">✓</t>
+                                    </td>
+                                    <td colspan="3"></td>
+                                </tr>
+                                <tr>
+                                    <td>9. Is this machine zoned into a noise area?</td>
+                                    <td>
+                                        <t t-if="doc.noise_zoned == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.noise_zoned == 'no'">✓</t>
+                                    </td>
+                                    <td colspan="3"></td>
+                                </tr>
+                                <tr>
+                                    <td>10. If so for what period - wear ear protection?</td>
+                                    <td colspan="5"><span t-field="doc.ear_protection_period"/></td>
+                                </tr>
+
+                                <!-- Operational Position Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>3. OPERATIONAL POSITION</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>1. Is the equipment at the right height to permit operation without stooping?</td>
+                                    <td>
+                                        <t t-if="doc.equipment_height == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.equipment_height == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.equipment_height_comment"/></td>
+                                    <td><span t-field="doc.equipment_height_action_by"/></td>
+                                    <td><span t-field="doc.equipment_height_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>2. Is it best for the operator to stand during operating?</td>
+                                    <td>
+                                        <t t-if="doc.operator_stand == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.operator_stand == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.operator_stand_comment"/></td>
+                                    <td><span t-field="doc.operator_stand_action_by"/></td>
+                                    <td><span t-field="doc.operator_stand_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>3. If no is there any suitable and comfortable seating available?</td>
+                                    <td>
+                                        <t t-if="doc.seating_available == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.seating_available == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.seating_available_comment"/></td>
+                                    <td><span t-field="doc.seating_available_action_by"/></td>
+                                    <td><span t-field="doc.seating_available_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>4. Is the floor a common level around the machine (no tripping hazards or steps)?</td>
+                                    <td>
+                                        <t t-if="doc.floor_level == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.floor_level == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.floor_level_comment"/></td>
+                                    <td><span t-field="doc.floor_level_action_by"/></td>
+                                    <td><span t-field="doc.floor_level_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>5. Can the operator slip on the floor?</td>
+                                    <td>
+                                        <t t-if="doc.operator_slip == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.operator_slip == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.operator_slip_comment"/></td>
+                                    <td><span t-field="doc.operator_slip_action_by"/></td>
+                                    <td><span t-field="doc.operator_slip_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>6. Can the man see those working at the rear of the machine e.g., shears?</td>
+                                    <td>
+                                        <t t-if="doc.rear_visibility == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.rear_visibility == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.rear_visibility_comment"/></td>
+                                    <td><span t-field="doc.rear_visibility_action_by"/></td>
+                                    <td><span t-field="doc.rear_visibility_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>7. Is all help out of the way e.g., Packer at band saw?</td>
+                                    <td>
+                                        <t t-if="doc.help_out_of_way == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.help_out_of_way == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.help_out_of_way_comment"/></td>
+                                    <td><span t-field="doc.help_out_of_way_action_by"/></td>
+                                    <td><span t-field="doc.help_out_of_way_action_date"/></td>
+                                </tr>
+
+                                <!-- Controls Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>4. CONTROLS</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>1. Are the switches clearly marked as to their functions?</td>
+                                    <td>
+                                        <t t-if="doc.switches_marked == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.switches_marked == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.switches_marked_comment"/></td>
+                                    <td><span t-field="doc.switches_marked_action_by"/></td>
+                                    <td><span t-field="doc.switches_marked_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>2. Are they all placed within easy reach of the operator?</td>
+                                    <td>
+                                        <t t-if="doc.switches_reach == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.switches_reach == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.switches_reach_comment"/></td>
+                                    <td><span t-field="doc.switches_reach_action_by"/></td>
+                                    <td><span t-field="doc.switches_reach_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>3. Is the machine equipped with emergency stop switch?</td>
+                                    <td>
+                                        <t t-if="doc.emergency_stop == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.emergency_stop == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.emergency_stop_comment"/></td>
+                                    <td><span t-field="doc.emergency_stop_action_by"/></td>
+                                    <td><span t-field="doc.emergency_stop_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>4. Can the emergency stop switch be switched off with the feet or knee when hands are occupied (e.g., sheet metal rollers)?</td>
+                                    <td>
+                                        <t t-if="doc.emergency_stop_feet == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.emergency_stop_feet == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.emergency_stop_feet_comment"/></td>
+                                    <td><span t-field="doc.emergency_stop_feet_action_by"/></td>
+                                    <td><span t-field="doc.emergency_stop_feet_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>5. Are all levers marked as to their function?</td>
+                                    <td>
+                                        <t t-if="doc.levers_marked == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.levers_marked == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.levers_marked_comment"/></td>
+                                    <td><span t-field="doc.levers_marked_action_by"/></td>
+                                    <td><span t-field="doc.levers_marked_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>6. Do they have knobs suitable for firm grip?</td>
+                                    <td>
+                                        <t t-if="doc.knobs_suitable == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.knobs_suitable == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.knobs_suitable_comment"/></td>
+                                    <td><span t-field="doc.knobs_suitable_action_by"/></td>
+                                    <td><span t-field="doc.knobs_suitable_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>7. Can these levers be moved accidentally while operating the machines?</td>
+                                    <td>
+                                        <t t-if="doc.levers_accidental == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.levers_accidental == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.levers_accidental_comment"/></td>
+                                    <td><span t-field="doc.levers_accidental_action_by"/></td>
+                                    <td><span t-field="doc.levers_accidental_action_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>8. Are foot pedals well placed to prevent them being activated accidentally?</td>
+                                    <td>
+                                        <t t-if="doc.foot_pedals == 'yes'">✓</t>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.foot_pedals == 'no'">✓</t>
+                                    </td>
+                                    <td><span t-field="doc.foot_pedals_comment"/></td>
+                                    <td><span t-field="doc.foot_pedals_action_by"/></td>
+                                    <td><span t-field="doc.foot_pedals_action_date"/></td>
+                                </tr>
+
+                                <!-- Other Areas Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>5. OTHER AREAS OF CONSIDERATION</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>1. <span t-field="doc.other_consideration_1"/></td>
+                                    <td></td>
+                                    <td ></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <td>2. <span t-field="doc.other_consideration_2"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <td>3. <span t-field="doc.other_consideration_3"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <td>4. <span t-field="doc.other_consideration_4"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <td>5. <span t-field="doc.other_consideration_5"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                     <td></td>
+                                     <td></td>
+                                </tr>
+
+                                <!-- Comments Section -->
+                                <tr>
+                                    <td class="section-header" colspan="6"><strong>6. COMMENTS</strong></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" style="height:50px; vertical-align: top;">
+                                        <span t-field="doc.general_comments"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="6"></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <!-- Signature Section -->
+                         <div class="row"  style="border: 1px solid black; margin-bottom: 10;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>Inspector Name</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.inspector_name"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SiteMANAGER NAME:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.site_manager_name"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>Date:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.inspector_date"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>DATE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.site_manager_date"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.inspector_signature"/>
+                            </div>
+                            <div class="col-3"
+                                 style="border-right: 1px solid black; padding: 8px;">
+                                <strong>SIGNATURE:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.site_manager_signature"/>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+
+
+                        <!-- Footer Information -->
+                            <div class="row" style="margin-top: 338px;">
+                                <div class="col-12">
+                                    <table class="table table-bordered"
+                                           style="border: 2px solid black; margin-bottom: 0;">
+                                        <tr>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>OHS Forms</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Procedure Reference</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Number</strong>
+                                            </td>
+                                            <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                                <strong>Revision Date</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                                Commitment
+                                            </td>
+                                            <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                            <td style="padding: 8px; border: 1px solid black;">1</td>
+                                            <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="action_rcmr_xlsx_report" model="ir.actions.report">
+        <field name="name">Resources Conservation Monitoring Register</field>
+        <field name="model">rcmr.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.rcmr_xlsx_report</field>
+        <field name="report_file">rcmr.rcmr_xlsx_report</field>
+<!--        <field name="print_report_name">'Resources Conservation Monitoring Register - %s' % (object.start_date)</field>-->
+        <field name="binding_model_id" ref="model_rcmr_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!-- Water Consumption Report -->
+   <record id="water_consumption_xlsx_report" model="ir.actions.report">
+        <field name="name">Water Consumption XLSX Report</field>
+        <field name="model">water.consumption</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.water_consumption_xlsx_report</field>
+        <field name="report_file">rcmr.water_consumption_xlsx_report</field>
+        <field name="binding_model_id" ref="model_water_consumption"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="electricity_bill_xlsx_report" model="ir.actions.report">
+        <field name="name">Electricity Bills XLSX Report</field>
+        <field name="model">electricity.bill</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.electric_bills_xlsx_report</field>
+        <field name="report_file">rcmr.electric_bills_xlsx_report</field>
+        <field name="binding_model_id" ref="model_electricity_bill"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="diesel_consumption_xlsx_report" model="ir.actions.report">
+        <field name="name">Diesel Consumption XLSX Report</field>
+        <field name="model">diesel.consumption</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.diesel_consumption_xlsx_report</field>
+        <field name="report_file">rcmr.diesel_consumption_xlsx_report</field>
+        <field name="binding_model_id" ref="model_diesel_consumption"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="petrol_consumption_xlsx_report" model="ir.actions.report">
+        <field name="name">Petrol P91 Consumption XLSX Report</field>
+        <field name="model">petrol.consumption</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.petrol_consumption_xlsx_report</field>
+        <field name="report_file">rcmr.petrol_consumption_xlsx_report</field>
+        <field name="binding_model_id" ref="model_petrol_consumption"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="petrol_p95_consumption_xlsx_report" model="ir.actions.report">
+        <field name="name">Petrol P95 Consumption XLSX Report</field>
+        <field name="model">petrol.p95.consumption</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.95_petrol_consumption_xlsx_report</field>
+        <field name="report_file">rcmr.95_petrol_consumption_xlsx_report</field>
+        <field name="binding_model_id" ref="model_petrol_p95_consumption"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="oil_consumption_xlsx_report" model="ir.actions.report">
+        <field name="name">Oil Consumption XLSX Report</field>
+        <field name="model">oil.consumption</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.oil_consumption_xlsx_report</field>
+        <field name="report_file">rcmr.oil_consumption_xlsx_report</field>
+        <field name="binding_model_id" ref="model_oil_consumption"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="hazard_waste_disposal_xlsx_report" model="ir.actions.report">
+        <field name="name">Hazardous Waste Disposal</field>
+        <field name="model">hazard.waste.disposal</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.haz_waste_xlsx_report</field>
+        <field name="report_file">rcmr.haz_waste_xlsx_report</field>
+        <field name="binding_model_id" ref="model_hazard_waste_disposal"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="general_waste_disposal_xlsx_report" model="ir.actions.report">
+        <field name="name">General Waste Disposal</field>
+        <field name="model">general.waste.disposal</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.gen_waste_xlsx_report</field>
+        <field name="report_file">rcmr.gen_waste_xlsx_report</field>
+        <field name="binding_model_id" ref="model_general_waste_disposal"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="waste_water_disposal_xlsx_report" model="ir.actions.report">
+        <field name="name">Waste Water Disposal</field>
+        <field name="model">waste.water.disposal</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.waste_water_xlsx_report</field>
+        <field name="report_file">rcmr.waste_water_xlsx_report</field>
+        <field name="binding_model_id" ref="model_waste_water_disposal"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="waste_reuse_xlsx_report" model="ir.actions.report">
+        <field name="name">Waste Reuse</field>
+        <field name="model">waste.reuse</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.waste_reuse_xlsx_report</field>
+        <field name="report_file">rcmr.waste_reuse_xlsx_report</field>
+        <field name="binding_model_id" ref="model_waste_reuse"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="waste_recycle_xlsx_report" model="ir.actions.report">
+        <field name="name">Waste Recycle</field>
+        <field name="model">waste.recycle</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.waste_recycle_xlsx_report</field>
+        <field name="report_file">rcmr.waste_recycle_xlsx_report</field>
+        <field name="binding_model_id" ref="model_waste_recycle"/>
+        <field name="binding_type">report</field>
+   </record>
+    <record id="rcmr_scrap_xlsx_report" model="ir.actions.report">
+        <field name="name">Scrap</field>
+        <field name="model">rcmr.scrap</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">rcmr.scrap_xlsx_report</field>
+        <field name="report_file">rcmr.scrap_xlsx_report</field>
+        <field name="binding_model_id" ref="model_rcmr_scrap"/>
+        <field name="binding_type">report</field>
+   </record>
+</odoo>

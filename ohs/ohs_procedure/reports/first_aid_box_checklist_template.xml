@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Template -->
+    <template id="first_aid_checklist_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                    <!-- Header Section -->
+                    <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                        <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                            <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                 alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                        </div>
+                        <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                            <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PLANT AND FACILITY SAFETY
+                            </h3>
+                            <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-09-F25 (A) FIRST
+                                AID BOX CHECKLIST
+                            </h5>
+                        </div>
+                        <div class="col-3 text-center" style="padding: 15px;">
+                            <img src="/plant_and_facility_safety/static/img/img2.png"
+                                 alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                        </div>
+                    </div>
+                    <!-- Basic Information Section -->
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                        <div class="col-3"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Operating Area:</strong>
+                        </div>
+                        <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                            <span t-field="o.operating_area"/>
+                        </div>
+                        <div class="col-3"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Department:</strong>
+                        </div>
+                        <div class="col-3" style="padding: 8px;">
+                            <span t-field="o.department"/>
+                        </div>
+                    </div>
+
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                        <div class="col-3"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Project Name:</strong>
+                        </div>
+                        <div class="col-9" style="padding: 8px;">
+                            <span t-field="o.project_name"/>
+                        </div>
+                    </div>
+
+                    <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                        <div class="col-2"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Contractor Name:</strong>
+                        </div>
+                        <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                            <span t-field="o.contractor_name"/>
+                        </div>
+                        <div class="col-2"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Project Type:</strong>
+                        </div>
+                        <div class="col-1" style="padding: 8px;">
+                            <span t-field="o.project_type"/>
+                        </div>
+
+                        <div class="col-2"
+                             style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                            <strong>Contract No.:</strong>
+                        </div>
+                        <div class="col-1" style="padding: 8px;">
+                            <span t-field="o.contract_no"/>
+                        </div>
+                    </div>
+                    <!-- Title -->
+                    <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                        <div class="col-12 text-center" style="background-color:#eea90b;">
+                            <h3>
+                                <strong>FIRST AID BOX AND FIRST AID EQUIPMENT INSPECTION REGISTER</strong>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Instructions -->
+                    <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <strong>NOTE:</strong>
+                                Do Not "tick". Write <strong>"OK"</strong> or use the number of the specific deviation
+                                given in the legend. If the equipment is defective, it must be reported to the person
+                                responsible for the repair or replacement of the equipment. If the equipment is unsafe
+                                it must be tagged as <strong>"UNSAFE"</strong> and a <strong>"DO NOT USE"</strong> tag
+                                must be clearly displayed on the equipment. If the equipment is beyond repair, it must
+                                be destroyed and discarded and replaced with new equipment.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row"
+                         style="border: 1px solid black; border-top: none; margin-bottom: 0; font-size: 13px;">
+                        <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-size: 13px;">
+                            <!-- Header Row -->
+                            <tr style="background-color: #FFD700; font-weight: bold; text-align: center;">
+                                <td style="width: 33%; border: 1px solid black; padding: 5px;">DEVIATION CHECKLIST</td>
+                                <td style="width: 33%; border: 1px solid black; padding: 5px;">CORRECTIVE ACTION</td>
+                                <td style="width: 34%; border: 1px solid black; padding: 5px;">MINIMUM CONTENTS OF THE
+                                    FIRST AID BOX
+                                </td>
+                            </tr>
+
+                            <!-- Content Row -->
+                            <tr>
+                                <!-- Deviation Checklist Column -->
+                                <td style="vertical-align: top; border: 1px solid black; padding: 5px;">
+                                    <div style="margin-left: 15px;">
+                                        1. Box not completely stocked as per list.
+                                        <br/>
+                                        2. Name of First Aider and contact number not displayed on box.
+                                        <br/>
+                                        3. Location of box not indicated by symbolic signs.
+                                        <br/>
+                                        4. No book to record treatment from the box is available.
+                                        <br/>
+                                        5. First aid box is in a poor state of repair.
+                                        <br/>
+                                        6. No Qualified First Aider is available in the area.
+                                        <br/>
+                                        7. The box cannot be removed in case of an emergency.
+                                        <br/>
+                                        8. Expiry date of item has been exceeded.
+                                        <br/>
+                                        9.
+                                    </div>
+                                </td>
+
+                                <!-- Corrective Action Column -->
+                                <td style="vertical-align: top; border: 1px solid black; padding: 5px;">
+                                    <div style="margin-left: 15px;">
+                                        1. Replenish the stock of the box.
+                                        <br/>
+                                        2. Display name of First Aider and contact number on box.
+                                        <br/>
+                                        3. Indicate location of box with symbolic signs.
+                                        <br/>
+                                        4. Provide a TREATMENT record book in the box.
+                                        <br/>
+                                        5. Repair or replace the first aid box.
+                                        <br/>
+                                        6. Nominate a person to be trained on First Aid.
+                                        <br/>
+                                        7. Ensure box can be removed from its position with ease.
+                                        <br/>
+                                        8. Remove items which are beyond its expiry date.
+                                        <br/>
+                                        9. Provide MSDS of HCS at the box.
+                                        <br/>
+                                        10. Provide an updated list of emergency numbers at the box.
+                                        <br/>
+                                        11.
+                                    </div>
+                                </td>
+
+                                <!-- Minimum Contents Column -->
+                                <td style="vertical-align: top; border: 1px solid black; padding: 5px;">
+                                    <div style="margin-left: 15px;">
+                                        1. Wound Cleaner (500 ml)
+                                        <br/>
+                                        2. Packet of swabs - for cleaning wounds
+                                        <br/>
+                                        3. Sterilized gauze - (1 packet)
+                                        <br/>
+                                        4. 1 x pair of Forceps (for removing splinters)
+                                        <br/>
+                                        5. 1 x pair of Scissors (minimum size 100 mm)
+                                        <br/>
+                                        6. 1 x card of Safety pins of various sizes
+                                        <br/>
+                                        7. Cotton wool for padding (250 g)
+                                        <br/>
+                                        8. 12 x Triangular bandages
+                                        <br/>
+                                        9. 6 x Roller bandages (75mm x 5m)
+                                        <br/>
+                                        10. 6 x Roller bandages (100mm x 5m)
+                                        <br/>
+                                        11. 1 x Roll of elastic adhesive (25mm x 3m)
+                                        <br/>
+                                        12. 1 x roll Anti allergenic adhesive (25mm x 3m)
+                                        <br/>
+                                        13. 1 x Packet of adhesive dressing strips
+                                        <br/>
+                                        14. 6 x Large wound dressings (75mm x 100mm)
+                                        <br/>
+                                        15. 6 x Extra large wound dressings (150mm x 200mm)
+                                        <br/>
+                                        16. 2 x straight splints
+                                        <br/>
+                                        17. Disposable gloves (2 pair Large &amp; 2 pair Medium)
+                                        <br/>
+                                        18. 2 x CPR mouth pieces or similar devices
+                                        <br/>
+                                        19. 1 x Chlorine solution (200 ml)
+                                        <br/>
+                                        20.
+
+                                    </div>
+                                    <div style="margin-top: 10px; margin-left: 15px;">
+                                        <strong>ADDITIONAL EXTRA (IF REQUIRED)</strong>
+                                        <br/>
+                                        • MSDS of hazardous chemicals used in the area
+                                        <br/>
+                                        • Names and telephone numbers of doctor and/or hospital
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                        <!-- Inspection Table -->
+                        <div class="row" style="border: 1px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-12">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" style="width: 3%;">No.</th>
+                                            <th rowspan="2" style="width: 8%;">First Aid Box No.</th>
+                                            <th rowspan="2" style="width: 15%;">Equipment location</th>
+                                            <th colspan="2">JAN</th>
+                                            <th colspan="2">FEB</th>
+                                            <th colspan="2">MAR</th>
+                                            <th colspan="2">APR</th>
+                                            <th colspan="2">MAY</th>
+                                            <th colspan="2">JUNE</th>
+                                            <th colspan="2">JULY</th>
+                                            <th colspan="2">AUG</th>
+                                            <th colspan="2">SEPT.</th>
+                                            <th colspan="2">OCT</th>
+                                            <th colspan="2">NOV</th>
+                                            <th colspan="2">DEC</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                            <th>Dev.</th>
+                                            <th>CA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="range(25)" t-as="i">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="i + 1"/>
+                                                </td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="3">DATE OF INSPECTION</th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="3">NAME OF INSPECTOR</th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="3">SIGNATURE OF INSPECTOR</th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="3">SPOT CHECK OR AUDITORS INITIAL AND DATE</th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                            <th colspan="2"></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <!-- Footer Information -->
+                        <div class="row" style="margin-top: 38px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <!-- &lt;!&ndash; Paper Format for A4 Landscape &ndash;&gt;-->
+    <!--    <record id="paperformat_first_aid_landscape" model="report.paperformat">-->
+    <!--        <field name="name">First Aid A4 Landscape</field>-->
+    <!--        <field name="default" eval="True"/>-->
+    <!--        <field name="format">A4</field>-->
+    <!--        <field name="page_height">0</field>-->
+    <!--        <field name="page_width">0</field>-->
+    <!--        <field name="orientation">Landscape</field>-->
+    <!--        <field name="margin_top">40</field>-->
+    <!--        <field name="margin_bottom">23</field>-->
+    <!--        <field name="margin_left">5</field>-->
+    <!--        <field name="margin_right">5</field>-->
+    <!--        <field name="header_line" eval="False"/>-->
+    <!--        <field name="header_spacing">30</field>-->
+    <!--        <field name="dpi">90</field>-->
+    <!--    </record>-->
+
+    <!--    &lt;!&ndash; Update report to use landscape format &ndash;&gt;-->
+    <!--    <record id="action_report_first_aid_checklist" model="ir.actions.report">-->
+    <!--        <field name="paperformat_id" ref="paperformat_first_aid_landscape"/>-->
+    <!--    </record>-->
+</odoo>

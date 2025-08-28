@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="pressure_vessel_record_inspection_form" model="ir.ui.view">
+        <field name="name">pressure.vessel.record.inspection.form</field>
+        <field name="model">pressure.vessel.record.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Pressure Vessel Inspection Record">
+                 <header>
+                    <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Manufacturer's Particulars">
+                            <group>
+                                <group>
+                                    <field name="country_of_origin"/>
+                                    <field name="manufacturer_serial_number"/>
+                                    <field name="year_of_manufacture"/>
+                                    <field name="capacity"/>
+                                    <field name="standard_design"/>
+                                </group>
+                                <group>
+                                    <field name="mpop"/>
+                                    <field name="design_gauge_pressure"/>
+                                    <field name="inspection_test_date"/>
+                                    <field name="operating_temperature"/>
+                                    <field name="approved_inspection_authority"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Inspection Items">
+                            <group>
+                                <group string="Physical Inspection">
+                                    <field name="clean_free_carbonized"/>
+                                    <field name="chemically_reactive_matters"/>
+                                    <field name="internal_surfaces_seams"/>
+                                    <field name="plates_cleaned"/>
+                                    <field name="plates_hammer_tested"/>
+                                    <field name="welds_checked"/>
+                                    <field name="corrosion_internal_external"/>
+                                    <field name="internal_pitting"/>
+                                    <field name="oil_deposits"/>
+                                </group>
+                                <group string="Controls and Safety">
+                                    <field name="red_mark_dial"/>
+                                    <field name="safety_valve_set"/>
+                                    <field name="drain_cock"/>
+                                    <field name="stop_valve"/>
+                                    <field name="automatic_controls"/>
+                                    <field name="door_interlocks"/>
+                                    <field name="hydraulic_test"/>
+                                    <field name="leaks_detected"/>
+                                    <field name="other_defects_detected"/>
+                                    <field name="access_exit_safe"/>
+                                </group>
+                            </group>
+                            <group string="Additional Information">
+                                <field name="remarks_repairs_modifications" colspan="2"/>
+                                <field name="others" colspan="2"/>
+                            </group>
+                        </page>
+
+                        <page string="Certification">
+                            <group>
+                                <field name="certification_text" colspan="2"/>
+                            </group>
+                            <group>
+                                <group string="Competent Person">
+                                    <field name="competent_person_signature"/>
+                                    <field name="competent_person_name"/>
+                                    <field name="competent_person_date"/>
+                                </group>
+                                <group string="Approved Inspector">
+                                    <field name="approved_inspector_signature"/>
+                                    <field name="approved_inspector_name"/>
+                                    <field name="approved_inspector_date"/>
+                                </group>
+                            </group>
+                            <group string="Type of Test">
+                                <field name="periodic_test"/>
+                                <field name="commissioning_test"/>
+                                <field name="modification_repair_test"/>
+                            </group>
+                            <group string="System Status">
+                                <field name="system_may_be_used"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="pressure_vessel_record_inspection_tree" model="ir.ui.view">
+        <field name="name">pressure.vessel.record.inspection.tree</field>
+        <field name="model">pressure.vessel.record.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Pressure Vessel Inspections">
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="inspection_test_date"/>
+                <field name="manufacturer_serial_number"/>
+                <field name="mpop"/>
+                <field name="system_may_be_used"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pressure_vessel_record_inspection" model="ir.actions.act_window">
+        <field name="name">Pressure Vessel Record Inspections</field>
+        <field name="res_model">pressure.vessel.record.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first pressure vessel inspection record!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+
+
+    <menuitem id="menu_pressure_vessel_record_inspection"
+              name="Pressure Vessel Record Of Inspections"
+              parent="menu_machinery_tool_equipment_root"
+              action="action_pressure_vessel_record_inspection"
+              sequence="60"/>
+
+</odoo>

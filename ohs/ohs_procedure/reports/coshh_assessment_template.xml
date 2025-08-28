@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_coshh_assessment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            body {
+                            font-family: Arial, sans-serif;
+                            margin: 20px;
+                            font-size: 12px;
+                            }
+                            .form-container {
+                            max-width: 800px;
+                            margin: 0 auto;
+                            }
+                            .section-header {
+                            background-color: #a4a3a3;
+                            border: 1px solid black;
+                            padding: 8px;
+                            margin-bottom: 0;
+                            font-weight: bold;
+                            }
+                            .table-bordered {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 20px;
+                            }
+                            .table-bordered td, .table-bordered th {
+                            border: 1px solid black;
+                            padding: 8px;
+                            vertical-align: top;
+                            }
+                            .checkbox-cell {
+                            text-align: center;
+                            width: 30px;
+                            }
+                            .hazard-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 0;
+                            }
+                            .hazard-table td, .hazard-table th {
+                            border: 1px solid black;
+                            padding: 6px;
+                            text-align: left;
+                            }
+                            .hazard-header {
+                            background-color: #f0f0f0;
+                            font-weight: bold;
+                            }
+                            .exposure-row {
+                            background-color: #ffff99;
+                            }
+                            .footer-note {
+                            padding: 8px;
+                            font-size: 10px;
+                            border: 1px solid black;
+                            border-top: none;
+                            }
+                            .section-title {
+                            background-color: #e0e0e0;
+                            border: 1px solid black;
+                            padding: 8px;
+                            font-weight: bold;
+                            margin: 10px 0 0 0;
+                            }
+                            .two-column-header {
+                            display: flex;
+                            border: 1px solid black;
+                            margin-bottom: 0;
+                            }
+                            .col-left, .col-right {
+                            flex: 1;
+                            padding: 8px;
+                            font-weight: bold;
+                            }
+                            .col-left {
+                            border-right: 1px solid black;
+                            }
+                        </style>
+                        <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">HAZARDOUS SUBSTANCE CONTROL
+                                    (HSC)
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OOHS-PR-09-18-F04 (A)
+                                    COSHH ASSESSMENT
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+                        <div class="section-header">1. DEPARTMENT</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td style="width: 50%;">
+                                    <strong>1.1 Names and designation of HCS user:</strong>
+                                    <br/>
+                                    <span t-field="doc.hcs_user_names"></span>
+                                </td>
+                                <td style="width: 50%;">
+                                    <strong>1.2 Description of Activity:</strong>
+                                    <br/>
+                                    <span t-field="doc.activity_description"></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Section 2: Hazardous Substance Header -->
+                        <div class="two-column-header">
+                            <div class="col-left">2. HAZARDOUS SUBSTANCE (or group of substances)</div>
+                            <div class="col-right">Exposure Limit/Toxicity (OES/WEL or LD₅₀)</div>
+                        </div>
+
+                        <!-- Hazard Classification Table -->
+                        <table class="hazard-table">
+                            <tr class="hazard-header">
+                                <th colspan="2" style="width: 33.33%;">2.1. Class of Hazard</th>
+                                <th colspan="2" style="width: 33.33%;">2.2. Health Effect</th>
+                                <th colspan="2" style="width: 33.34%;">2.3. Hazard Category</th>
+                            </tr>
+                            <tr>
+                                <td>Harmful</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.harmful">✓</span>
+                                </td>
+                                <td>Very Toxic</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.very_toxic">✓</span>
+                                </td>
+                                <td>Low</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.low">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Irritant</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.irritant">✓</span>
+                                </td>
+                                <td>Carcinogen</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.carcinogen">✓</span>
+                                </td>
+                                <td>Medium</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.medium">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Toxic</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.toxic">✓</span>
+                                </td>
+                                <td>Explosive</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.explosive">✓</span>
+                                </td>
+                                <td>High</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.high">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Corrosive</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.corrosive">✓</span>
+                                </td>
+                                <td>Teratogen</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.teratogen">✓</span>
+                                </td>
+                                <td>Exceptional</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.exceptional">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Highly Flammable</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.highly_flammable">✓</span>
+                                </td>
+                                <td>Mutagen</td>
+                                <td class="checkbox-cell">
+                                    <span t-if="doc.mutagen">✓</span>
+                                </td>
+                                <td></td>
+                                <td class="checkbox-cell"></td>
+                            </tr>
+                        </table>
+
+                        <!-- Footer Note -->
+                        <div class="footer-note">
+                            <strong>Note:</strong>
+                            OES – Occupational Exposure Standard / WEL – Workplace Exposure Limit, LD₅₀ – a dose at
+                            which 50% of subjects will die.
+                        </div>
+
+                        <!-- Section 3: Use of Hazardous Substance -->
+                        <div class="section-title">3. USE OF HAZARDOUS SUBSTANCE</div>
+                        <div style="padding: 8px; border: 1px solid black; border-top: none;">
+                            <strong>3.1. Nature of Use:</strong>
+                            <br/>
+                            <span t-field="doc.nature_of_use"></span>
+                        </div>
+
+                        <!-- Section 4: Exposure Potential -->
+                        <div class="section-title">4. EXPOSURE POTENTIAL</div>
+                        <table class="table-bordered">
+                            <tr class="exposure-row">
+                                <td style="width: 30%;">
+                                    <strong>4.1. Quantity used (specify):</strong>
+                                </td>
+                                <td style="width: 15%; text-align: center;">&lt;10mg
+                                    <span t-if="doc.quantity_used == 'lt10mg'">✓</span>
+                                </td>
+                                <td style="width: 15%; text-align: center;">10mg - 1g
+                                    <span t-if="doc.quantity_used == '10mg_1g'">✓</span>
+                                </td>
+                                <td style="width: 15%; text-align: center;">1g - 100g
+                                    <span t-if="doc.quantity_used == '1g_100g'">✓</span>
+                                </td>
+                                <td style="width: 25%; text-align: center;">&gt;100g
+                                    <span t-if="doc.quantity_used == 'gt100g'">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>4.2. Physical characteristics affecting exposure:</strong>
+                                </td>
+                                <td colspan="4">
+                                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                                        <span>Dense Solid
+                                            <span t-if="doc.physical_characteristics == 'dense_solid'">✓</span>
+                                        </span>
+                                        <span>Dusty Solid
+                                            <span t-if="doc.physical_characteristics == 'dusty_solid'">✓</span>
+                                        </span>
+                                        <span>Gas/Aerosol
+                                            <span t-if="doc.physical_characteristics == 'gas_aerosol'">✓</span>
+                                        </span>
+                                        <span>Non-volatile Liquid
+                                            <span t-if="doc.physical_characteristics == 'non_volatile_liquid'">✓</span>
+                                        </span>
+                                        <span>Volatile Liquid
+                                            <span t-if="doc.physical_characteristics == 'volatile_liquid'">✓</span>
+                                        </span>
+                                        <span>Highly Volatile liquid
+                                            <span t-if="doc.physical_characteristics == 'highly_volatile_liquid'">✓
+                                            </span>
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>4.3. Primary containment:</strong>
+                                </td>
+                                <td colspan="4">
+                                    <span>Closed System (CS)
+                                        <span t-if="doc.primary_containment == 'closed_system'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Partially CS
+                                        <span t-if="doc.primary_containment == 'partially_cs'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Open System
+                                        <span t-if="doc.primary_containment == 'open_system'">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>4.4. Frequency of use:</strong>
+                                </td>
+                                <td colspan="4">
+                                    <span>Occasional
+                                        <span t-if="doc.frequency_of_use == 'occasional'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Frequent
+                                        <span t-if="doc.frequency_of_use == 'frequent'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Continuous
+                                        <span t-if="doc.frequency_of_use == 'continuous'">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>4.5. OVERALL EXPOSURE POTENTIAL:</strong>
+                                </td>
+                                <td colspan="4">
+                                    <span>Negligible
+                                        <span t-if="doc.overall_exposure_potential == 'negligible'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Low
+                                        <span t-if="doc.overall_exposure_potential == 'low'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Medium
+                                        <span t-if="doc.overall_exposure_potential == 'medium'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">High
+                                        <span t-if="doc.overall_exposure_potential == 'high'">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Section 5: Risk Assessment -->
+                        <div class="section-title">5. RISK ASSESSMENT</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td style="width: 30%;">
+                                    <strong>5.1. Route(s) of contact:</strong>
+                                </td>
+                                <td>
+                                    <span>Skin
+                                        <span t-if="doc.skin_contact">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Eyes
+                                        <span t-if="doc.eyes_contact">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Inhalation
+                                        <span t-if="doc.inhalation">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Ingestion
+                                        <span t-if="doc.ingestion">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Other:
+                                        <span t-field="doc.other_contact"></span>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>5.2. Assessment of risk health:</strong>
+                                </td>
+                                <td>
+                                    <span>Negligible
+                                        <span t-if="doc.risk_health_assessment == 'negligible'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Low
+                                        <span t-if="doc.risk_health_assessment == 'low'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Medium
+                                        <span t-if="doc.risk_health_assessment == 'medium'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">High
+                                        <span t-if="doc.risk_health_assessment == 'high'">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Section 6: Precautions -->
+                        <div class="section-title">6. PRECAUTIONS NECESSARY IN HANDLING AND USE</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td style="width: 25%;">
+                                    <strong>Hand protection (specify):</strong>
+                                </td>
+                                <td style="width: 25%;">
+                                    <span t-field="doc.hand_protection"></span>
+                                </td>
+                                <td style="width: 25%;">
+                                    <strong>Use written protocol</strong>
+                                </td>
+                                <td style="width: 25%;">
+                                    <span t-if="doc.use_written_protocol">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Eye and Face protection (specify):</strong>
+                                </td>
+                                <td>
+                                    <span t-field="doc.eye_face_protection"></span>
+                                </td>
+                                <td>
+                                    <strong>Copy attached</strong>
+                                </td>
+                                <td>
+                                    <span t-if="doc.copy_attached">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Respiratory protection (specify):</strong>
+                                </td>
+                                <td>
+                                    <span t-field="doc.respiratory_protection"></span>
+                                </td>
+                                <td>
+                                    <strong>Other (specify):</strong>
+                                </td>
+                                <td>
+                                    <span t-field="doc.other_precautions"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Specialize clothing (specify):</strong>
+                                </td>
+                                <td colspan="3">
+                                    <span t-field="doc.specialized_clothing"></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="border: 1px solid black; padding: 8px; margin-bottom: 10px;">
+                            <strong>Special storage precautions:</strong>
+                            <br/>
+                            <span t-field="doc.special_storage"></span>
+                        </div>
+
+                        <div style="border: 1px solid black; padding: 8px; margin-bottom: 10px;">
+                            <strong>Disposal:</strong>
+                            <br/>
+                            <span t-field="doc.disposal_procedure"></span>
+                        </div>
+
+                        <!-- Section 7: Emergency Procedures -->
+                        <div class="section-title">7. EMERGENCY PROCEDURES</div>
+                        <div style="border: 1px solid black; border-top: none; padding: 8px; margin-bottom: 10px;">
+                            <strong>7.1. In case of spillage:</strong>
+                            <br/>
+                            <span t-field="doc.spillage_procedure"></span>
+                        </div>
+
+                        <div style="border: 1px solid black; padding: 8px; margin-bottom: 10px;">
+                            <strong>7.2. Other specified emergency procedures:</strong>
+                            <br/>
+                            <span t-field="doc.other_emergency_procedures"></span>
+                        </div>
+
+                        <div style="border: 1px solid black; padding: 8px; margin-bottom: 10px;">
+                            <span>First Aid Standard
+                                <span t-if="doc.first_aid_standard">✓</span>
+                            </span>
+                            <span style="margin-left: 20px;">Non-standard (specify):
+                                <span t-field="doc.first_aid_non_standard"></span>
+                            </span>
+                        </div>
+
+                        <!-- Additional Sections -->
+                        <div class="section-title">8. INFORMATION, INSTRUCTION AND TRAINING</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td>
+                                    <strong>8.1. Source of Information:</strong>
+                                </td>
+                                <td>
+                                    <span>MSDS
+                                        <span t-if="doc.info_source_msds">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Other (specify):
+                                        <span t-field="doc.info_source_other"></span>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>8.2. Training required (specify):</strong>
+                                </td>
+                                <td>
+                                    <span t-field="doc.training_required"></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Section 9: Final Assessment -->
+                        <div class="section-title">9. FINAL ASSESSMENT Risk to health is:</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td>
+                                    <span>Unlikely
+                                        <span t-if="doc.final_assessment == 'unlikely'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Significant but adequately controlled
+                                        <span t-if="doc.final_assessment == 'controlled'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Significant, and controls needed
+                                        <span t-if="doc.final_assessment == 'controls_needed'">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Unknown. Actions Needed
+                                        <span t-if="doc.final_assessment == 'unknown'">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <!-- Section 10: Action to Implement -->
+                        <div class="section-title">10. ACTION TO IMPLEMENT THIS ASSESSMENT</div>
+                        <table class="table-bordered">
+                            <tr>
+                                <td>
+                                    <strong>Are any of the following required?</strong>
+                                </td>
+                                <td>
+                                    <span>Monitoring of exposure
+                                        <span t-if="doc.monitoring_exposure">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Health Surveillance
+                                        <span t-if="doc.health_surveillance">✓</span>
+                                    </span>
+                                    <span style="margin-left: 20px;">Workplace air monitoring
+                                        <span t-if="doc.workplace_air_monitoring">✓</span>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Other (specify):</strong>
+                                </td>
+                                <td>
+                                    <span t-field="doc.other_actions"></span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Footer Information -->
+                        <div class="row" style="margin-top: 238px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+                        <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">HAZARDOUS SUBSTANCE CONTROL
+                                    (HSC)
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OOHS-PR-09-18-F04 (A)
+                                    COSHH ASSESSMENT
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Name of Assessor:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.assessor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Signature:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.assessor_signature"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Assessment Date:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.assessment_date"/>
+                            </div>
+                        </div>
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Name of Site/Safety Manager:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.site_manager_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Signature:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.site_manager_signature"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Review of Assessment:
+</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.review_date"/>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+                         <!-- Footer Information -->
+                        <div class="row" style="margin-top: 88px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Report Template -->
+    <template id="report_monthly_new_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header with Logos -->
+                         <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h3 style="margin-top: 10px;">PLANT AND FACILITY SAFETY</h3>
+                                <h4 style="margin-top: 5px;">OHS-PR-09-09-F28 (A) MONTHLY STACKING INSPECTION CHECKLIST</h4>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+                         <div class="row mt-4" style="border: 1px solid black;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Stacking Inspection Checklist -->
+
+                            <div class="col-12">
+                                <div class="row"  style="border: 1px solid black; border-top: none;">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td style="background:#0000FF;">
+                                            <h5>MONTHLY STACKING INSPECTION CHECKLIST</h5>
+                                        </td>
+                                        <td style="background:#0000FF;">
+                                            <strong>DATE OF INSPECTION:</strong>
+                                             <span t-field="doc.date"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                </div>
+
+                                <!-- Electromechanical Store -->
+                                <div class="row"  style="border: 1px solid black;">
+                                <table class="table table-bordered" style="margin-top:10px;">
+                                    <thead>
+                                        <tr style="background:#0000FF;">
+                                            <th>No.</th>
+                                            <th>Item Description &amp; Reference</th>
+                                            <th>Yes</th>
+                                            <th>No</th>
+                                            <th>N/A</th>
+                                            <th>Observations &amp; Recommendations</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                     <tr>
+                                     <th colspan="7">ELECTROMECHANICAL STORE</th>
+                                     </tr>
+
+                                    <tbody>
+                                        <t t-set="em_questions" t-value="[
+                                            'Is base uneven and unable to sustain weight exerted by stacks?',
+                                            'Are stacking neat and arranged?',
+                                            'Are stacking free from hazardous materials?',
+                                            'Are articles consistently of the same size, shape, and mass?',
+                                            'Are storage areas demarcated?',
+                                            'Are pallets and containers in good condition?',
+                                            'Is stacking stable?',
+                                            'Are stacks in danger of collapsing?',
+                                            'Are stored items clearly identified and labeled?',
+                                            'Are staking over cabinets and windows sills?',
+                                            'Is staking height as per standard (3 times width)?',
+                                            'Is stack heights displayed?',
+                                            'Is safe access and egress provided?',
+                                            'Is appropriate ladder or lift provided to gain access to stacks?',
+                                            'Is adequate clearance provided from power source, firefighting equipment, lighting, ventilation, sprinkler or detectors (minimum 1m clearance)'
+                                        ]"/>
+                                        <t t-set="em_keys" t-value="[
+                                            'em_base_uneven',
+                                            'em_stacking_neat',
+                                            'em_hazardous_materials',
+                                            'em_articles_consistent',
+                                            'em_storage_demarcated',
+                                            'em_pallets_condition',
+                                            'em_stacks_stable',
+                                            'em_collapse_danger',
+                                            'em_items_labeled',
+                                            'em_cabinets_sills',
+                                            'em_stacking_height',
+                                            'em_height_displayed',
+                                            'em_safe_access',
+                                            'em_appropriate_ladder',
+                                            'em_clearance'
+                                        ]"/>
+                                        <t t-foreach="doc.inspection_line_ids" t-as="line">
+                                            <t t-if="line.electromechanical_store">
+                                                <t t-set="question_index" t-value="em_keys.index(line.electromechanical_store)"/>
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-esc="em_questions[question_index]"/></td>
+                                                    <td class="text-center">
+                                                        <span t-if="line.true_false == 'yes'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="line.true_false == 'no'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="line.true_false == 'na'">✓</span>
+                                                    </td>
+                                                    <td><span t-field="line.observations"/></td>
+                                                    <td><span t-field="line.remarks"/></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <!-- Add empty rows if no data -->
+                                        <t t-if="not doc.inspection_line_ids">
+                                            <t t-foreach="em_questions" t-as="question">
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-esc="question"/></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+
+
+                                <!-- Chemical & Flammable Materials Store -->
+                                <h6 class="mt-4">CHEMICAL &amp; FLAMMABLE MATERIALS STORE</h6>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Item Description &amp; Reference</th>
+                                            <th>Yes</th>
+                                            <th>No</th>
+                                            <th>N/A</th>
+                                            <th>Observations &amp; Recommendations</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="ch_questions" t-value="[
+                                            'Are all chemical stored according to SDS and compatibility table?',
+                                            'Are stores equipped with proper ventilation and lighting?',
+                                            'Is clear indication provided outside entrance door of the chemical store?',
+                                            'Are all chemical &amp; flammable liquids stored in a metal cupboard?',
+                                            'Are the store is equipped with doors and guarded ventilation holes?',
+                                            'Are all chemical items clearly labeled?',
+                                            'Are all flammable liquid stored separately without combustible packing materials like wood, rags, carton boxes, etc.?',
+                                            'Are appropriate signages posted like &quot;No open flames&quot; and &quot;No smoking&quot; at the chemical store?',
+                                            'Are sufficient numbers of the correct fire-fighting equipment (fire extinguisher, smoke detector, etc.) available in the chemical store?',
+                                            'Are all MSDS, emergency and first aid instructions available in store?'
+                                        ]"/>
+                                        <t t-set="ch_keys" t-value="[
+                                            'ch_chemical_compatibility',
+                                            'ch_ventilation_lighting',
+                                            'ch_entrance_indication',
+                                            'ch_metal_cabinet',
+                                            'ch_doors_ventilation',
+                                            'ch_items_labeled',
+                                            'ch_flammable_separate',
+                                            'ch_warning_signs',
+                                            'ch_firefighting_equipment',
+                                            'ch_msds_available'
+                                        ]"/>
+                                        <t t-foreach="doc.chemical_and_flammable_materials_ids" t-as="chem_line">
+                                            <t t-if="chem_line.chemical_and_flammable_materials">
+                                                <t t-set="question_index" t-value="ch_keys.index(chem_line.chemical_and_flammable_materials)"/>
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="ch_questions[question_index]"/></td>
+                                                    <td class="text-center">
+                                                        <span t-if="chem_line.true_false == 'yes'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="chem_line.true_false == 'no'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="chem_line.true_false == 'na'">✓</span>
+                                                    </td>
+                                                    <td><span t-field="chem_line.observations"/></td>
+                                                    <td><span t-field="chem_line.remarks"/></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <!-- Add empty rows if no data -->
+                                        <t t-if="not doc.chemical_and_flammable_materials_ids">
+                                            <t t-foreach="ch_questions" t-as="question">
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="question"/></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <!-- Compressed Gas Cylinder Store -->
+                                <h6 class="mt-4">COMPRESSED GAS CYLINDER STORE</h6>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Item Description &amp; Reference</th>
+                                            <th>Yes</th>
+                                            <th>No</th>
+                                            <th>N/A</th>
+                                            <th>Observations &amp; Recommendations</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="cg_questions" t-value="[
+                                            'Is clear indication provided outside entrance door of the store?',
+                                            'Are the store is equipped with doors and gauzed ventilation holes?',
+                                            'Are stores equipped with proper ventilation equipment\'s and lighting?',
+                                            'Are all cylinders, stored, securely in an upright (vertical) position and fixed with clamps and chains?',
+                                            'Are all gas cylinder clearly labelled?',
+                                            'Are appropriate signages posted like &quot;No open flames&quot; and &quot;No smoking&quot; in the store?',
+                                            'Are Oxygen and acetylene gas cylinders separately stored for minimum 20 feet (6.5 m)?',
+                                            'Are empty compressed gas cylinders stored separately from filled one?',
+                                            'Are all MSDS, emergency and first aid instructions available at store?'
+                                        ]"/>
+                                        <t t-set="cg_keys" t-value="[
+                                            'cg_entrance_indication',
+                                            'cg_doors_and_gauze',
+                                            'cg_proper_ventilation_equipment',
+                                            'cg_clamps_and_chains',
+                                            'cg_gas_cylinder',
+                                            'cg_appropriate_signages',
+                                            'cg_Oxygen_and_acetylene_gas',
+                                            'cg_empty_compressed',
+                                            'cg_msds'
+                                        ]"/>
+                                        <t t-foreach="doc.compressed_gas_cylinder_ids" t-as="gas_line">
+                                            <t t-if="gas_line.compressed_gas_cylinder">
+                                                <t t-set="question_index" t-value="cg_keys.index(gas_line.compressed_gas_cylinder)"/>
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="cg_questions[question_index]"/></td>
+                                                    <td class="text-center">
+                                                        <span t-if="gas_line.true_false == 'yes'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="gas_line.true_false == 'no'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="gas_line.true_false == 'na'">✓</span>
+                                                    </td>
+                                                    <td><span t-field="gas_line.observations"/></td>
+                                                    <td><span t-field="gas_line.remarks"/></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <!-- Add empty rows if no data -->
+                                        <t t-if="not doc.compressed_gas_cylinder_ids">
+                                            <t t-foreach="cg_questions" t-as="question">
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="question"/></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <!-- Outdoor Storage -->
+                                <h6 class="mt-4">OUTDOOR STORAGE</h6>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Item Description &amp; Reference</th>
+                                            <th>Yes</th>
+                                            <th>No</th>
+                                            <th>N/A</th>
+                                            <th>Observations &amp; Recommendations</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="out_questions" t-value="[
+                                            'Are the storage area demarcated as per standard?',
+                                            'Are all items properly stacked, organized, and maintained the 1:3 ratio base dimension?',
+                                            'Is stack yard located in high level area, free from rain-water accumulation?',
+                                            'Is stack yard provided with adequate lighting?',
+                                            'Are stacked materials protected with adequate protection from atmospheric conditions &amp; adverse weather?',
+                                            'Is appropriate access and egress provided for pedestrian and equipment?',
+                                            'Are sufficient numbers of the correct fire-fighting equipment (fire extinguisher, smoke detector, etc.) available in the stack yard?'
+                                        ]"/>
+                                        <t t-set="out_keys" t-value="[
+                                            'out_storage_demarcated',
+                                            'out_items_stacked',
+                                            'out_stack_yard',
+                                            'out_adequate_lighting',
+                                            'out_weather_protection',
+                                            'out_safe_access',
+                                            'out_firefighting'
+                                        ]"/>
+                                        <t t-foreach="doc.outdoor_storage_ids" t-as="outdoor_line">
+                                            <t t-if="outdoor_line.outdoor_storage">
+                                                <t t-set="question_index" t-value="out_keys.index(outdoor_line.outdoor_storage)"/>
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="out_questions[question_index]"/></td>
+                                                    <td class="text-center">
+                                                        <span t-if="outdoor_line.true_false == 'yes'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="outdoor_line.true_false == 'no'">✓</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span t-if="outdoor_line.true_false == 'na'">✓</span>
+                                                    </td>
+                                                    <td><span t-field="outdoor_line.observations"/></td>
+                                                    <td><span t-field="outdoor_line.remarks"/></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <!-- Add empty rows if no data -->
+                                        <t t-if="not doc.outdoor_storage_ids">
+                                            <t t-foreach="out_questions" t-as="question">
+                                                <tr>
+                                                    <td><t t-esc="question_index + 1"/></td>
+                                                    <td><t t-raw="question"/></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-center"></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <!-- Signatures -->
+                                 <div class="row mt-4">
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>INSPECTION NAME</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.inspector_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>SITE MANAGER</strong>
+                                <br/>
+                                <span style="font-size: 8px;">NAME</span>
+                                <br/>
+                                <strong>SIGNATURE</strong>
+                            </div>
+                            <div class="col-4" style="border: 1px solid black; padding: 8px;">
+                                <span t-field="doc.site_manager_name"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>Date</strong>
+                            </div>
+                            <div class="col-4" style="border: 1px solid black; padding: 8px;">
+                                <span t-field="doc.date"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>Date</strong>
+                                <br/>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.date"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>Signature</strong>
+                            </div>
+                            <div class="col-4" style="border: 1px solid black; padding: 8px;">
+                                <span t-field="doc.inspector_signature"/>
+                            </div>
+                            <div class="col-2"
+                                 style="border: 1px solid black; padding: 8px;">
+                                <strong>Signature</strong>
+                                <br/>
+                            </div>
+                            <div class="col-4" style="border: 1px solid black; padding: 8px;">
+                                <span t-field="doc.manager_signature"/>
+                            </div>
+                        </div>
+                        <div class="row mt-4" style="font-color:#FF0000;">
+                            <p>NOTE: ATTACHED A DRAWING OF SURVEY AREAS</p>
+                        </div>
+                                </div>
+                                <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top:410px;">
+                                    <tr>
+                                        <td class="text-center" style="width: 30%; height: 25px;">OHS Forms</td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Procedure Reference
+                                        </td>
+                                        <td class="text-center" style="width: 20%; height: 25px;">Revision Number</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Revision Date</td>
+                                        <td class="text-center" style="width: 15%; height: 25px;">Approved By</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center"> MONTHLY STACKING INSPECTION CHECKLIST</td>
+                                        <td class="text-center">
+                                            <span t-field="doc.procedure_reference"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_number"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.revision_date"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="doc.approved_by"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+         <template id="estimated_costs_benefits_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+ <!-- Header Section with Logos -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">MANAGEMENT OF CHANGE</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-20-F02 MANAGEMENT OF CHANGE FORM - A (2025)</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                            <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department_id"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_id"/>
+                            </div>
+                        </div>
+                            <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+ <!-- Title -->
+                            <div class="row" style="text-align: center; background-color:#ADADAD; border: 1px solid black;">
+                                <h3 style="margin: 0; font-weight: bold;">ESTIMATED COSTS AND BENEFITS FORM - B</h3>
+                            </div>
+
+                            <!-- Note -->
+                            <p style="margin-bottom: 20px;">
+                                <strong><u>Note:</u></strong> This Estimated Cost and Benefit calculation must be completed fully, where applicable, and attached to the OHS Management of Change Form when requesting a Change Project.
+                            </p>
+
+                            <!-- 1. Indicative Project Costs -->
+                            <div class="row" style="text-align: center; border: 1px solid black;">
+                            <table class="table table-bordered">
+                                <thead style="background-color: #ADADAD;">
+                                    <tr>
+                                        <th colspan="4" style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Indicative Project Costs
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 20%; padding: 8px;"></th>
+                                        <th style="width: 40%; padding: 8px; font-weight: bold;">Description</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Estimated Cost</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Likely date of effect</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Personnel</td>
+                                        <td style="padding: 8px;"><span t-field="doc.personnel_description"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.personnel_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.personnel_effect_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Consulting</td>
+                                        <td style="padding: 8px;"><span t-field="doc.consulting_description"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.consulting_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.consulting_effect_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Engineering</td>
+                                        <td style="padding: 8px;"><span t-field="doc.engineering_description"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.engineering_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.engineering_effect_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Contingency</td>
+                                        <td style="padding: 8px;"><span t-field="doc.contingency_description"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.contingency_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.contingency_effect_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Other</td>
+                                        <td style="padding: 8px;"><span t-field="doc.other_description"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.other_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.other_effect_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; font-weight: bold;">Total</td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px; font-weight: bold;">SR<span t-field="doc.total_project_cost"/></td>
+                                        <td style="padding: 8px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+
+
+                            <!-- 2. Changes to Structure/Equipment/Process etc. -->
+                            <div class="row" style="text-align: center; border: 1px solid black;">
+                            <table class="table table-bordered">
+                                <thead style="background-color: #ADADAD;">
+                                    <tr>
+                                        <th colspan="5" style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Changes to Structure / Equipment / Process / System / Facility / Plant / Material etc.
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 20%; padding: 8px;"></th>
+                                        <th style="width: 30%; padding: 8px; font-weight: bold;">Description</th>
+                                        <th style="width: 15%; padding: 8px; font-weight: bold;">Estimated Cost (+)</th>
+                                        <th style="width: 15%; padding: 8px; font-weight: bold;">Estimated Saving (-)</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Likely date of effect</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.change_line_ids" t-as="line">
+                                        <tr>
+                                            <td style="padding: 8px;"></td>
+                                            <td style="padding: 8px;"><span t-field="line.description"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.cost"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.saving"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.effect_date"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px;"></td>
+
+                                    </tr>
+                                    <tr style="background-color: #e9ecef;">
+                                        <td style="padding: 8px; font-weight: bold;">Total</td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.total_change_cost"/></td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.total_change_saving"/></td>
+                                        <td style="padding: 8px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                            <div style="page-break-before: always;"></div>
+                            <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/plant_and_facility_safety/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">MANAGEMENT OF CHANGE</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-20-F02 MANAGEMENT OF CHANGE FORM - A (2025)</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/plant_and_facility_safety/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                            <!-- 3. Potential Redundancies -->
+                             <div class="row" style="text-align: center; border: 1px solid black;">
+                            <table class="table table-bordered" style="margin-bottom: 20px;">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th colspan="4" style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Potential Redundancies (Personnel / Equipment / System / Process / etc.)
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 25%; padding: 8px;"></th>
+                                        <th style="width: 35%; padding: 8px; font-weight: bold;">Description</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Estimated Saving (-) position</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Estimated cost of redundancy (+)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.redundancy_line_ids" t-as="line">
+                                        <tr>
+                                            <td style="padding: 8px;"></td>
+                                            <td style="padding: 8px;"><span t-field="line.description"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.saving"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.cost"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #e9ecef;">
+                                        <td style="padding: 8px; font-weight: bold;">Total</td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.total_redundancy_saving"/></td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.total_redundancy_cost"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                             </div>
+
+
+                            <!-- 4. Potential Recruitment Costs -->
+                             <div class="row" style="text-align: center; border: 1px solid black;">
+                            <table class="table table-bordered" style="margin-bottom: 20px;">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th colspan="4" style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Potential Recruitment Costs
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 25%; padding: 8px;"></th>
+                                        <th style="width: 35%; padding: 8px; font-weight: bold;">Description</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Estimated Cost</th>
+                                        <th style="width: 20%; padding: 8px; font-weight: bold;">Likely date of effect</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px; color:red; font-weight: bold;">Position(s)</td>
+                                        <td style="padding: 8px;"><span t-field="doc.recruitment_description"/></td>
+                                        <td style="padding: 8px; font-weight: bold;">SR <span t-field="doc.recruitment_cost"/></td>
+                                        <td style="padding: 8px;"><span t-field="doc.recruitment_effect_date"/></td>
+                                    </tr>
+                                    <tr style="background-color: #e9ecef;">
+                                        <td style="padding: 8px; font-weight: bold;">Total</td>
+                                        <td style="padding: 8px;"></td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.recruitment_cost"/></td>
+                                        <td style="padding: 8px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                             </div>
+                                  <div class="row" style="text-align: center; border: 1px solid black;">
+
+                            <!-- 5. Other Anticipated Savings - Operating -->
+                            <table class="table table-bordered" style="margin-bottom: 20px;">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th colspan="3" style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Other Anticipated Savings - Operating
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%; padding: 8px; font-weight: bold;">Description</th>
+                                        <th style="width: 25%; padding: 8px; font-weight: bold;">Estimated Saving</th>
+                                        <th style="width: 25%; padding: 8px; font-weight: bold;">Likely date of effect<br/>(Month &amp; Year)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.saving_line_ids" t-as="line">
+                                        <tr>
+                                            <td style="padding: 8px;"><span t-field="line.description"/></td>
+                                            <td style="padding: 8px; font-weight: bold;"><span t-field="line.amount"/></td>
+                                            <td style="padding: 8px;"><span t-field="line.effect_date"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #e9ecef;">
+                                        <td style="padding: 8px; font-weight: bold;">Total</td>
+                                        <td style="padding: 8px; font-weight: bold;"><span t-field="doc.total_saving"/></td>
+                                        <td style="padding: 8px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                                  </div>
+                            <div class="row" style="text-align: center; border: 1px solid black;">
+                            <!-- 6. Funding for Change -->
+                            <table class="table table-bordered">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th style="text-align: center; padding: 10px; font-weight: bold;">
+                                            Funding for Change
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 10px;">
+                                            <strong>OPEX</strong>
+                                            <span t-if="doc.funding_opex">☑</span>
+                                            <span t-if="not doc.funding_opex">☐</span>
+                                           &#160;&#160;&#160;&#160;
+                                            <strong>CAPEX</strong>
+                                            <span t-if="doc.funding_capex">☑</span>
+                                            <span t-if="not doc.funding_capex">☐</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                             <!-- Footer Information -->
+                        <div class="row" style="margin-top: 338px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

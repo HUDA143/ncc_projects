@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="overhead_crane_inspection_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .inspection-table {
+                            width: 100%;
+                            border-collapse: collapse;
+
+                            }
+                            .inspection-table th,
+                            .inspection-table td {
+                            border: 1px solid #000;
+                            padding: 4px;
+                            text-align: left;
+                            font-size: 9px;
+                            vertical-align: top;
+                            }
+                            .header-info {
+                            margin-bottom: 20px;
+                            }
+                            .header-info table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            }
+                            .header-info td {
+                            border: 1px solid #000;
+                            padding: 5px;
+                            font-size: 10px;
+                            vertical-align: top;
+                            }
+                            .crane-info {
+
+                            }
+                            .crane-info table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            }
+                            .crane-info td {
+                            border: 1px solid #000;
+                            padding: 5px;
+                            font-size: 10px;
+                            vertical-align: top;
+                            }
+                            .center-text {
+                            text-align: center;
+                            }
+                            .bold-text {
+                            font-weight: bold;
+                            }
+                            .underline-text {
+                            text-decoration: underline;
+                            }
+                            .note-section {
+                            font-size: 9px;
+                            font-weight: bold;
+                            }
+                            .crane-image {
+                            width: 150px;
+                            height: 120px;
+                            border: 1px solid #ccc;
+                            display: inline-block;
+                            text-align: center;
+                            line-height: 120px;
+                            font-size: 10px;
+                            color: #666;
+                            }
+                            .checkpoint-cell {
+                            width: 60%;
+                            font-weight: bold;
+                            }
+                            .day-cell {
+                            width: 5.7%;
+                            text-align: center;
+                            }
+                            .signature-section {
+
+                            }
+                            .comments-section {
+                            border: 1px solid #000;
+                            padding: 10px;
+                            }
+                        </style>
+                        <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h3 style="margin-top: 10px;">LIFITING MACHINERY AND EQUIPMENT</h3>
+                                <h4 style="margin-top: 5px;">OHS-PR-09-19-F04 (A) OVERHEAD CRANE DAILY INSPECTION</h4>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+                        <div class="row mt-4" style="border: 1px solid black;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="crane-info">
+                                <table>
+                                    <tr>
+                                        <td class="bold-text" style="width: 25%;background-color:#DCDCDA;">LOCATION/
+                                            AREA/ ZONE:
+                                        </td>
+                                        <td style="width: 35%;">
+                                            <t t-esc="doc.location_area_zone or ''"/>
+                                        </td>
+                                        <td rowspan="7" style="width: 40%; text-align: center;">
+                                        <!-- For static image from module -->
+<!--                                        <img src="/ohs_procedure/static/src/img/iverhead.png"-->
+<!--                                             style="max-width: 100%; max-height: 200px;"-->
+<!--                                             alt="Contract and Equipment Legend"/>-->
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">NAME OF OPERATOR:</td>
+                                        <td>
+                                            <t t-esc="doc.operator_name or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">CERTIFICATE EXPIRY
+                                            DATE:
+                                        </td>
+                                        <td>
+                                            <t t-esc="doc.certificate_expiry_date or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">OVERHEAD CRANE NO.:</td>
+                                        <td>
+                                            <t t-esc="doc.overhead_crane_no or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">SERIAL NO.:</td>
+                                        <td>
+                                            <t t-esc="doc.serial_no or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">SLINGS, shackles,
+                                            Beams
+                                        </td>
+                                        <td>
+                                            <t t-esc="doc.slings_shackles_beams or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold-text" style="background-color:#DCDCDA;">SERIAL NOS.:</td>
+                                        <td>
+                                            <t t-esc="doc.serial_nos or ''"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Note Section -->
+                        <div class="row">
+                            <div class="note-section" style="border: 1px solid black;">
+                                <strong>
+                                    <u>NOTE:</u>
+                                </strong>
+                                Do not "tick". Write OK, or use the number of the specific deviation given in the
+                                legend. If the equipment is defective, it must be tagged "Defective" and must be
+                                reported to the person responsible for the repair of the equipment. If the equipment is
+                                beyond repair, it must be destroyed and discarded. New equipment to replace the
+                                discarded equipment must be obtained to discourage the use of makeshift equipment.
+                            </div>
+                        </div>
+
+                        <!-- Main Inspection Table -->
+                        <div class="row" style="border: 1px solid black;">
+                            <table class="inspection-table">
+                                <tr style="background-color:#F0AE2B;">
+                                    <td colspan="2" class="bold-text">WEEK NO.:</td>
+                                    <td colspan="2">
+                                        <t t-esc="doc.week_no or ''"/>
+                                    </td>
+                                    <td colspan="2" class="bold-text">DATE:</td>
+                                    <td colspan="7">
+                                        <t t-esc="doc.inspection_date or ''"/>
+                                    </td>
+                                </tr>
+                                <tr style="background-color:#F0AE2B;">
+                                    <td colspan="6" class="bold-text center-text">CHECKPOINTS</td>
+                                    <td class="bold-text center-text day-cell">Sat</td>
+                                    <td class="bold-text center-text day-cell">Sun</td>
+                                    <td class="bold-text center-text day-cell">Mon</td>
+                                    <td class="bold-text center-text day-cell">Tue</td>
+                                    <td class="bold-text center-text day-cell">Wed</td>
+                                    <td class="bold-text center-text day-cell">Thu</td>
+                                    <td class="bold-text center-text day-cell">Fri</td>
+                                </tr>
+
+                                <!-- Dynamic Checkpoints -->
+                                <t t-if="doc.checkpoint_ids">
+                                    <t t-foreach="doc.checkpoint_ids" t-as="checkpoint">
+                                        <tr>
+                                            <td colspan="6" class="checkpoint-cell bold-text">
+                                                <t t-esc="checkpoint.checkpoint_description"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.saturday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.sunday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.monday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.tuesday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.wednesday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.thursday or ''"/>
+                                            </td>
+                                            <td class="day-cell center-text">
+                                                <t t-esc="checkpoint.friday or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <!-- Default Checkpoints if none are defined -->
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the inspection sticker
+                                            and the correct color code.
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Crane main disconnect switch
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the functions of the
+                                            remote control. (up, down, east, west, north &amp; south)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Visual check of the wire rope
+                                            for damage
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check Hook (Bent, cracked, and
+                                            Safety latch)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check Upper Limit Switch (Hook
+                                            block stop)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the Brake System
+                                            (Trolley, bridge, and hoist)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check Trolley and Bridge
+                                            Travel (stopper in place and limits working, travel path must be clear of
+                                            obstructions)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Inspect Rigging Equipment to
+                                            be Utilized (Slings, shackles, guide ropes, use personnel protection
+                                            equipment)
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the movement signaling
+                                            device and amber rotating light.
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the lubrication of
+                                            moving parts
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check Notice: High tension
+                                            wires displayed. Check Notice: Stating maximum load displayed.
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check Safe accessibility &amp;
+                                            machine guards fitted.
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Check the Fire Extinguisher
+                                            fitted and serviced.
+                                        </td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="checkpoint-cell bold-text">Other:</td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                        <td class="day-cell"></td>
+                                    </tr>
+                                </t>
+
+                                <!-- Signature Section -->
+                                <tr style="height: 30px;background-color:#DCDCDA;">
+                                    <td class="bold-text">Checked By:</td>
+                                    <td colspan="2" class="bold-text">Operators Name</td>
+                                    <td colspan="2">
+                                        <t t-esc="doc.checked_by_operator_name or ''"/>
+                                    </td>
+                                    <td class="bold-text">Sign</td>
+                                    <td colspan="7"></td>
+                                </tr>
+                                <tr style="height: 30px;background-color:#DCDCDA;">
+                                    <td class="bold-text">Review By:</td>
+                                    <td colspan="2" class="bold-text">Supervisor Name</td>
+                                    <td colspan="2">
+                                        <t t-esc="doc.reviewed_by_supervisor_name or ''"/>
+                                    </td>
+                                    <td class="bold-text">Sign</td>
+                                    <td colspan="7"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="row" style="border: 1px solid black;">
+
+                            <!-- Comments Section -->
+                            <div class="comments-section">
+                                <p class="bold-text">FINDINGS &amp; COMMENTS:</p>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <t t-esc="doc.findings_comments or ''"/>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+
+                        <!-- Footer Information -->
+                        <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

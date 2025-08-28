@@ -1,0 +1,741 @@
+<odoo>
+<template id="report_change_management_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+        .table-bordered td, .table-bordered th {
+            border: 1px solid black !important;
+        }
+        @media print {
+            .page-break-before { page-break-before: always; }
+            .page-break-inside { page-break-inside: avoid; }
+        }
+    </style>
+
+                        <!-- Header Section with Logos -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">MANAGEMENT OF CHANGE</h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-20-F02 MANAGEMENT OF CHANGE FORM - A (2025)</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row">
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black;">
+                            <tr>
+                                <td style="width: 16.66%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Operating Area:</td>
+                                <td style="width: 16.67%; padding: 8px;"><span t-field="doc.operating_area"/></td>
+                                <td style="width: 16.67%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Department:</td>
+                                <td style="width: 50%; padding: 8px;"><span t-field="doc.department"/></td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                            <tr>
+                                <td style="width: 16.66%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Project Name:</td>
+                                <td colspan="3" style="padding: 8px;"><span t-field="doc.project_name"/></td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                            <tr>
+                                <td style="width: 16.66%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Contractor Name:</td>
+                                <td style="width: 25%; padding: 8px;"><span t-field="doc.contractor_name"/></td>
+                                <td style="width: 16.67%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Project Type:</td>
+                                <td style="width: 16.67%; padding: 8px;"><span t-field="doc.project_type"/></td>
+                                <td style="width: 12.5%; background-color: #FFE6CC; padding: 8px; font-weight: bold;">Contract No.:</td>
+                                <td style="width: 12.5%; padding: 8px;"><span t-field="doc.contract_no"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- OHS Management of Change Title -->
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td style="background-color: #B5B3B1;width: 100%; text-align: center; margin-bottom: 0;margin: 0; font-weight: bold; border: 2px solid black; border-top: none;">OHS MANAGEMENT OF CHANGE FORM - A</td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #DCDBDA; border: 2px solid black;  font-weight: bold; margin-bottom: 0; text-align: center;">Change Request by (Initiator)</td>
+                                </tr>
+                            </table>
+
+                        <!-- Initiator Information -->
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                            <tr>
+                                <td style="width: 16.66%; background-color: #DCDBDA; padding: 8px; font-weight: bold;">Initiators Name:</td>
+                                <td style="width: 33.34%; padding: 8px;"><span t-field="doc.initiator_name"/></td>
+                                <td style="width: 16.66%; background-color: #DCDBDA; padding: 8px; font-weight: bold;">Signature:</td>
+                                <td style="width: 33.34%; padding: 8px;">
+                                    <span t-if="doc.initiator_signature">
+                                        <img t-att-src="'data:image/png;base64,%s' % doc.initiator_signature" style="max-height: 40px;"/>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Position:</td>
+                                <td style="padding: 8px;"><span t-field="doc.initiator_position"/></td>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Department:</td>
+                                <td style="padding: 8px;"><span t-field="doc.initiator_department"/></td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Contact Number:</td>
+                                <td style="padding: 8px;"><span t-field="doc.initiator_contact"/></td>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Email Address:</td>
+                                <td style="padding: 8px;"><span t-field="doc.initiator_email"/></td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Date Submitted:</td>
+                                <td style="padding: 8px;"><span t-field="doc.date_submitted"/></td>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Date Accepted:</td>
+                                <td style="padding: 8px;"><span t-field="doc.date_accepted"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- Type of Change Section -->
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                            <tr>
+                                <td rowspan="2" style="width: 15%; background-color: #DCDBDA; padding: 8px; font-weight: bold; vertical-align: middle;">Type of Change:</td>
+                                <td style="width: 14.17%; padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_equipment">☑</span>
+                                    <span t-if="not doc.change_type_equipment">☐</span>
+                                    Equipment
+                                </td>
+                                <td style="width: 14.17%; padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_plant">☑</span>
+                                    <span t-if="not doc.change_type_plant">☐</span>
+                                    Plant/Facility
+                                </td>
+                                <td style="width: 14.17%; padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_process">☑</span>
+                                    <span t-if="not doc.change_type_process">☐</span>
+                                    Process Technology
+                                </td>
+                                <td style="width: 14.17%; padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_standards">☑</span>
+                                    <span t-if="not doc.change_type_standards">☐</span>
+                                    Standards or Codes changed
+                                </td>
+                                <td style="width: 14.16%; padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_chemical">☑</span>
+                                    <span t-if="not doc.change_type_chemical">☐</span>
+                                    Chemical
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_legal">☑</span>
+                                    <span t-if="not doc.change_type_legal">☐</span>
+                                    Legal Requirement
+                                </td>
+                                <td style="padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_training">☑</span>
+                                    <span t-if="not doc.change_type_training">☐</span>
+                                    Training
+                                </td>
+                                <td style="padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_health">☑</span>
+                                    <span t-if="not doc.change_type_health">☐</span>
+                                    Health &amp; Safety
+                                </td>
+                                <td style="padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_org">☑</span>
+                                    <span t-if="not doc.change_type_org">☐</span>
+                                    Organizational
+                                </td>
+                                <td style="padding: 4px; text-align: center; font-weight: bold;">
+                                    <span t-if="doc.change_type_other">☑</span>
+                                    <span t-if="not doc.change_type_other">☐</span>
+                                    Other: <span t-field="doc.change_type_other_desc"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #DCDBDA; padding: 8px; font-weight: bold;">Change Status:</td>
+                                <td colspan="5" style="padding: 8px;">
+                                    <span t-if="doc.is_temporary">☑</span>
+                                    <span t-if="not doc.is_temporary">☐</span>
+                                    <strong>Temporary - List expiration date:</strong> <span t-field="doc.temp_expiry_date"/>
+                                    <span style="float: right;">
+                                        <span t-if="doc.is_permanent">☑</span>
+                                        <span t-if="not doc.is_permanent">☐</span>
+                                        <strong>Permanent</strong>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                            </div>
+
+                        <!-- Part 1 - Case for Change -->
+                            <div class="row" style="background-color: #f0f0f0; border: 1px solid black; margin-bottom: 0; text-align: left;">
+                                <h5 style="margin: 0; font-weight: bold;">PART 1 - CASE FOR CHANGE (Develop with Department Manager)</h5>
+                            </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 0; text-align: left;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">1. Proposed Change Title:</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 30px;"><span t-field="doc.proposed_change_title"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">Document Name &amp; Number:</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 30px;"><span t-field="doc.document_name_number"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">2. What is the Proposed Change? (Provide high level outline of the proposed)</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.proposed_change"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">3. Background/Justification of Change: (Provide a high-level outline of the reason for change)</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.justification"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">4. What Potential Hazards or risk of not implementing proposed changes and what are the current impacts (hazards/aspects) identified with the current situation that requires change?</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.potential_hazards"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">5. What is the change expected to achieve? (Provide a high-level outline of the intended outcomes and potential benefits of the proposed change)</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.expected_achievements"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">6. How will the proposed change impact on people, operations, environment, systems and stakeholders etc.? Identify through a Risk Assessment. (Identify benefits and adverse effects in bullet form).</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.impact_analysis"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">7. What are the estimated time frames for the change? (Provide anticipated timeframes in terms of preparation, planning, consulting, implementation, and evaluation).</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.estimated_timeframes"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">8. What are the Expected Benefits/Savings?</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; min-height: 60px;"><span t-field="doc.expected_benefits"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">9. What are the estimated costs of this change? SR "0"</td>
+                                </tr>
+                                <tr>
+                                     <td colspan="4" style="padding: 8px; min-height: 30px;">
+                                        SR <span t-field="doc.estimated_costs"/>
+                                        <br/><strong>(Complete attached Form B and submit it as an attachment to this proposal).</strong>
+                                    </td>
+<!--                                    <td colspan="4" style="padding: 8px; min-height: 30px;">-->
+<!--                                        <span t-field="doc.estimated_costs" t-options="{'widget': 'monetary'}"/>-->
+<!--                                        <br/><strong>(Complete attached Form B and submit it as an attachment to this proposal).</strong>-->
+<!--                                    </td>-->
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">10. Budgeted:
+                                        <span t-if="doc.is_budgeted">Yes ☑</span>
+                                        <span t-if="not doc.is_budgeted">Yes ☐</span>
+                                        <span t-if="not doc.is_budgeted">No ☑</span>
+                                        <span t-if="doc.is_budgeted">No ☐</span>
+                                    </td>
+                                </tr>
+                            </table>
+                            </div>
+
+                        <!-- Approvals Section -->
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; border-top: none; margin-bottom: 0; text-align: left; padding: 8px;">
+                                <h5 style="margin: 0; font-weight: bold;">APPROVALS:</h5>
+                            </div>
+                            <div class="row" style="border: 1px solid black; margin-bottom: 0; text-align: left;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td style="width: 25%; background-color: #f0f0f0; padding: 8px; font-weight: bold;">Requested By:</td>
+                                    <td style="width: 25%; background-color: #f0f0f0; padding: 8px; font-weight: bold;">Name</td>
+                                    <td style="width: 25%; background-color: #f0f0f0; padding: 8px; font-weight: bold;">Position</td>
+                                    <td style="width: 25%; background-color: #f0f0f0; padding: 8px; font-weight: bold;">Signature</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"></td>
+                                    <td style="padding: 8px;"><span t-field="doc.requested_by_name"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.requested_by_position"/></td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.requested_by_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.requested_by_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Endorsed By: Department Manager</td>
+                                    <td style="padding: 8px;"><span t-field="doc.endorsed_by_name"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.endorsed_by_position"/></td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.endorsed_by_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.endorsed_by_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Project/Team Leader</td>
+                                    <td style="padding: 8px;"><span t-field="doc.project_leader_name"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.project_leader_position"/></td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.project_leader_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.project_leader_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;"><u style="color:red;">NOTE:</u> Costs and Benefits Form B is to be submitted with Phase 1 of the Management of Change Form A</td>
+                                </tr>
+                                <tr style="background-color: #f0f0f0;">
+                                    <td style="padding: 8px; font-weight: bold;">Draft Plan ☐</td>
+                                    <td style="padding: 8px; font-weight: bold;">Final Plan ☐</td>
+                                    <td style="padding: 8px; font-weight: bold;">Rejected ☐</td>
+                                    <td style="padding: 8px; font-weight: bold;">Date:</td>
+                                </tr>
+                            </table>
+                            </div>
+                        <!-- Part 2 - Overview -->
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                                <h5 style="margin: 0; font-weight: bold;">PART 2 - OVERVIEW: APPROACH, DELIVERABLES AND OUTCOMES (PLAN)</h5>
+                            </div>
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold;">Describe new changes to the structure, operations, process, environment, systems, equipment, documents, training, and stakeholders, etc.? <u>Note:</u> Add more stages if required.</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">STAGE 1: (Short description)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 15%; padding: 8px; font-weight: bold;">Approach:</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_approach"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Deliverable:<br/>(Measurable)</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_deliverable"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Awareness</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_awareness"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Outcome:<br/>(Measurable)</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_outcome"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Timeframe:</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_timeframe"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Adverse Effects &amp; Mitigation (RA):</td>
+                                    <td colspan="3" style="padding: 8px; min-height: 40px;"><span t-field="doc.stage1_adverse_effects"/></td>
+                                </tr>
+                            </table>
+
+                            <!-- Consultation Process -->
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td colspan="3" style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">CONSULTATION PROCESS (The Consultation process and timelines have been established as follows)</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 40%; padding: 8px; font-weight: bold; background-color: #f0f0f0;">Approach (e.g., meeting, presentation, focus group etc.)</td>
+                                    <td style="width: 30%; padding: 8px; font-weight: bold; background-color: #f0f0f0;">Audience</td>
+                                    <td style="width: 30%; padding: 8px; font-weight: bold; background-color: #f0f0f0;">Timelines</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; min-height: 30px;"><span t-field="doc.consultation_approach1"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_audience1"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_timeline1"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; min-height: 30px;"><span t-field="doc.consultation_approach2"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_audience2"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_timeline2"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; min-height: 30px;"><span t-field="doc.consultation_approach3"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_audience3"/></td>
+                                    <td style="padding: 8px;"><span t-field="doc.consultation_timeline3"/></td>
+                                </tr>
+                            </table>
+
+                            <!-- Training Section -->
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td colspan="2" style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">TRAINING AND / OR ORGANIZATIONAL STRUCTURE (Consult Human Resources)</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 8px; font-weight: bold;">Describe Training Requirements:</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 8px; min-height: 60px;"><span t-field="doc.training_requirements"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 8px; font-weight: bold;">Describe the proposed Organizational Structure:</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 8px; min-height: 60px;"><span t-field="doc.proposed_org_structure"/></td>
+                                </tr>
+                            </table>
+                            </div>
+
+
+                        <!-- Page Break for Part 3 -->
+
+
+                        <!-- Part 3 - Acceptance/Evaluation -->
+
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                                <h5 style="margin: 0; font-weight: bold;">PART 3 – ACCEPTANCE/EVALUATION CHECK AND IMPLEMENTATION REVIEW</h5>
+                            </div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td colspan="3" style="padding: 8px; font-weight: bold;">Briefly explain the change implemented:</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="padding: 8px; min-height: 80px;"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">EVALUATION REVIEW</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 40%; padding: 8px; font-weight: bold;">Change Implemented By: SEPDC - WOA</td>
+                                    <td style="width: 30%; padding: 8px; font-weight: bold;">Date: <span t-field="doc.change_implemented_date"/></td>
+                                    <td style="width: 30%; padding: 8px; font-weight: bold;">Change Register No: <span t-field="doc.change_register_no"/></td>
+                                </tr>
+                            </table>
+
+                            <!-- Evaluation Questions -->
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td style="width: 70%; padding: 8px; font-weight: bold;">Has the change been implemented as per the approved proposal?</td>
+                                    <td style="width: 30%; padding: 8px; text-align: center;">
+                                        <span t-if="doc.implemented_as_proposed">Yes ☑</span>
+                                        <span t-if="not doc.implemented_as_proposed">Yes ☐</span>
+                                        <span t-if="not doc.implemented_as_proposed">No ☑</span>
+                                        <span t-if="doc.implemented_as_proposed">No ☐</span>
+                                    </td>
+                                </tr>
+                                <tr t-if="not doc.implemented_as_proposed">
+                                    <td colspan="2" style="padding: 8px;">
+                                        <strong>If no, describe differences: Pre-start implementation for the newly introduced OHSMS.</strong>
+                                        <br/><span t-field="doc.implementation_differences"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Does the modification present any unforeseen hazards/impacts? (RA)<br/><br/>Describe:</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.unforeseen_hazards">Yes ☑</span>
+                                        <span t-if="not doc.unforeseen_hazards">Yes ☐</span>
+                                        <span t-if="not doc.unforeseen_hazards">No ☑</span>
+                                        <span t-if="doc.unforeseen_hazards">No ☐</span>
+                                        <br/><br/><span t-field="doc.hazards_description"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Has a new or previous Risk Assessment been done or updated?</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.risk_assessment_done">Yes ☑</span>
+                                        <span t-if="not doc.risk_assessment_done">Yes ☐</span>
+                                        <span t-if="not doc.risk_assessment_done">No ☑</span>
+                                        <span t-if="doc.risk_assessment_done">No ☐</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Risk Assessment No:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.risk_assessment_no"/></td>
+                                </tr>
+                            </table>
+                        </div>
+
+
+                        <!-- Part 4 - Change Records -->
+
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; border-top: none; margin-bottom: 0; text-align: left; padding: 8px;">
+                                <h5 style="margin: 0; font-weight: bold;">PART 4 - CHANGE RECORDS</h5>
+                            </div>
+                            <div class="row" style="border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td style="width: 70%; padding: 8px; font-weight: bold;">Has the change been recorded in the change register?</td>
+                                    <td style="width: 30%; padding: 8px; text-align: center;">
+                                        <span t-if="doc.recorded_in_register">Yes ☑</span>
+                                        <span t-if="not doc.recorded_in_register">Yes ☐</span>
+                                        <span t-if="not doc.recorded_in_register">No ☑</span>
+                                        <span t-if="doc.recorded_in_register">No ☐</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Have the documents, maintenance manuals, procedures, work instructions, risk assessments, training programs, etc., been updated?</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.documents_updated == 'yes'">Yes ☑</span>
+                                        <span t-if="doc.documents_updated != 'yes'">Yes ☐</span>
+                                        <span t-if="doc.documents_updated == 'no'">No ☑</span>
+                                        <span t-if="doc.documents_updated != 'no'">No ☐</span>
+                                        <span t-if="doc.documents_updated == 'na'">N/A ☑</span>
+                                        <span t-if="doc.documents_updated != 'na'">N/A ☐</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Have the required drawings been updated?</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.drawings_updated == 'yes'">Yes ☑</span>
+                                        <span t-if="doc.drawings_updated != 'yes'">Yes ☐</span>
+                                        <span t-if="doc.drawings_updated == 'no'">No ☑</span>
+                                        <span t-if="doc.drawings_updated != 'no'">No ☐</span>
+                                        <span t-if="doc.drawings_updated == 'na'">N/A ☑</span>
+                                        <span t-if="doc.drawings_updated != 'na'">N/A ☐</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">If so, which drawings?</td>
+                                    <td style="padding: 8px;"><span t-field="doc.which_drawings"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Have all parties affected by the change been informed in accordance with updated or new procedures?</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.parties_informed">Yes ☑</span>
+                                        <span t-if="not doc.parties_informed">Yes ☐</span>
+                                        <span t-if="not doc.parties_informed">No ☑</span>
+                                        <span t-if="doc.parties_informed">No ☐</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Pre-Startup Safety Review Completed with Change?<br/><br/>Pre-Startup Safety Review Number:</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.pre_startup_completed">Yes ☑</span>
+                                        <span t-if="not doc.pre_startup_completed">Yes ☐</span>
+                                        <span t-if="not doc.pre_startup_completed">No ☑</span>
+                                        <span t-if="doc.pre_startup_completed">No ☐</span>
+                                        <br/><br/><span t-field="doc.pre_startup_no"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Authorization for Startup?<br/><br/>If yes, who authorized: SEPDC-WOA</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.startup_authorized">Yes ☑</span>
+                                        <span t-if="not doc.startup_authorized">Yes ☐</span>
+                                        <span t-if="not doc.startup_authorized">No ☑</span>
+                                        <span t-if="doc.startup_authorized">No ☐</span>
+                                        <br/><br/><span t-field="doc.startup_authorized_by"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Does the Reviewer accept or reject the change?</td>
+                                    <td style="padding: 8px; text-align: center;">
+                                        <span t-if="doc.change_accepted">Accept ☑</span>
+                                        <span t-if="not doc.change_accepted">Accept ☐</span>
+                                        <span t-if="not doc.change_accepted">Reject ☑</span>
+                                        <span t-if="doc.change_accepted">Reject ☐</span>
+                                    </td>
+                                </tr>
+                                <tr t-if="not doc.change_accepted">
+                                    <td colspan="2" style="padding: 8px;">
+                                        <strong>If the change is rejected, comments must be provided.</strong><br/>
+                                        <strong>Describe:</strong> <span t-field="doc.rejection_comments"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Part 5 - Closure/Sign-off -->
+
+                            <div class="row" style="background-color: #f0f0f0; border: 2px solid black; border-top: none; margin-bottom: 0; text-align: left; padding: 8px;">
+                                <h5 style="margin: 0; font-weight: bold;">PART 5 - CLOSURE / SIGN-OFF</h5>
+                            </div>
+                    <div class="row" style="border: 2px solid black; margin-bottom: 0; text-align: left; padding: 8px;">
+                            <table class="table table-bordered" style="width: 100%; margin-bottom: 0; border: 2px solid black; border-top: none;">
+                                <tr>
+                                    <td style="width: 25%; padding: 8px; font-weight: bold;">Reviewer Name:</td>
+                                    <td style="width: 25%; padding: 8px;"><span t-field="doc.reviewer1_name"/></td>
+                                    <td style="width: 25%; padding: 8px; font-weight: bold;">Position:</td>
+                                    <td style="width: 25%; padding: 8px;"><span t-field="doc.reviewer1_position"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Signature of Acceptance:</td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.reviewer1_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.reviewer1_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 8px; font-weight: bold;">Date:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.reviewer1_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Reviewer Name:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.reviewer2_name"/></td>
+                                    <td style="padding: 8px; font-weight: bold;">Position:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.reviewer2_position"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Signature of Acceptance:</td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.reviewer2_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.reviewer2_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 8px; font-weight: bold;">Date:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.reviewer2_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Project Leaders Name:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.project_leader_close_name"/></td>
+                                    <td style="padding: 8px; font-weight: bold;">Position:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.project_leader_close_position"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Signature of Acceptance:</td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.project_leader_close_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.project_leader_close_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 8px; font-weight: bold;">Date:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.project_leader_close_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Manager Name:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.manager_name"/></td>
+                                    <td style="padding: 8px; font-weight: bold;">Position:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.manager_position"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; font-weight: bold;">Signature of Acceptance:</td>
+                                    <td style="padding: 8px;">
+                                        <span t-if="doc.manager_signature">
+                                            <img t-att-src="'data:image/png;base64,%s' % doc.manager_signature" style="max-height: 40px;"/>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 8px; font-weight: bold;">Date:</td>
+                                    <td style="padding: 8px;"><span t-field="doc.manager_date"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+
+                        <!-- Footer Information -->
+                        <div class="row" style="margin-top: 338px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+                                    </odoo>

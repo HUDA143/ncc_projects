@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_weekly_ppe_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .ppe-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 20px;
+                            }
+                            .ppe-table th, .ppe-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                text-align: center;
+                                vertical-align: middle;
+                                font-size: 10px;
+                            }
+                            .ppe-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                            }
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                font-size: 11px;
+                            }
+                            .legend-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 15px;
+                            }
+                            .legend-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                font-size: 9px;
+                                vertical-align: top;
+                            }
+                            .comments-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 20px;
+                            }
+                            .comments-table th, .comments-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                                text-align: left;
+                                font-size: 10px;
+                            }
+                            .title {
+                                text-align: center;
+                                font-weight: bold;
+                                font-size: 14px;
+                                margin-bottom: 20px;
+                            }
+                        </style>
+                         <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PERSONAL PROTECTIVE EQUIPMENT (PPE)
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-14-F09 (A) WEEKLY PERSONAL PROTECTIVE EQUIPMENT INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+                         <div class="row"
+                             style="border: 2px solid black; border-top: 1px solid black; margin-bottom: 0; padding: 8px;">
+                            <div class="col-12">
+                                <p style="margin: 0;">
+                                    <strong style="color:#f2341e;">Notes:</strong>
+                                    Do not "tick". Write Ok or use the code of the specific deviation in the legend. If
+                                    the Equipment is defective it must be tagged "Defective" and must be reported to the
+                                    person responsible for the repair of the equipment. If the equipment is beyond
+                                    repair it must be destroyed and discarded. New equipment to replace the discarded
+                                    equipment must be obtained to discourage the use of make shift equipment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Legend Section -->
+                        <div class="row"
+                             style="border: 2px solid black; border-top: 1px solid black; margin-bottom: 0; padding: 8px;">
+                            <div class="col-12">
+                                <p>
+                            LEGEND: OK – ALL IN GOOD CONDITION, ELM– EQUIPMENT LOST OR MISSING, REP – EQUIPMENT BEING
+                            REPAIRED, C – COMMENTS</p>
+                        </div>
+                        </div>
+
+                        <!-- Defect Codes Table -->
+                        <table class="legend-table">
+                            <tr>
+                                <td style="width: 15%; text-align: center;"><strong>D1</strong></td>
+                                <td style="width: 20%;">Soiling</td>
+                                <td style="width: 15%; text-align: center;"><strong>D6</strong></td>
+                                <td style="width: 25%;">Physical damage or missing components</td>
+                                <td style="width: 25%; background-color: #BAB8B8;"><strong>NAME OF INSPECTOR:</strong><br/><span t-field="doc.inspector_name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><strong>D2</strong></td>
+                                <td>Contamination from hazardous materials</td>
+                                <td style="text-align: center;"><strong>D7</strong></td>
+                                <td>Thermal damage such as charring, burn holes, or melting in the layer</td>
+                                <td rowspan="4" style="background-color: #BAB8B8; vertical-align: top;">
+                                    <br/><strong>SIGNATURE:</strong><br/><br/><br/>
+                                    <strong>WEEK:</strong><br/><span t-field="doc.week"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><strong>D3</strong></td>
+                                <td>Rips, tears, cuts in any layers</td>
+                                <td style="text-align: center;"><strong>D8</strong></td>
+                                <td>Zippers/ Velcro/ Closure Functional</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><strong>D4</strong></td>
+                                <td>Moisture barrier integrity</td>
+                                <td style="text-align: center;"><strong>D9</strong></td>
+                                <td><strong>Lost or Missing</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><strong>D5</strong></td>
+                                <td>Shrinkage</td>
+                                <td style="text-align: center;"><strong>D10</strong></td>
+                                <td><strong>Other:</strong></td>
+                            </tr>
+                        </table>
+
+                        <!-- Main Inspection Table -->
+                        <table class="ppe-table">
+                            <thead>
+                                <tr style="background-color:#E8E8E8;">
+                                    <th style="width: 8%;">Date</th>
+                                    <th style="width: 6%;">ID No.</th>
+                                    <th style="width: 12%;">Name</th>
+                                    <th style="width: 7%;">Hardhat</th>
+                                    <th style="width: 7%;">Safety Shoes</th>
+                                    <th style="width: 8%;">Eye Protection</th>
+                                    <th style="width: 7%;">Gloves</th>
+                                    <th style="width: 7%;">Ear Plugs</th>
+                                    <th style="width: 7%;">Ear Muffs</th>
+                                    <th style="width: 7%;">Dust Mask</th>
+                                    <th style="width: 8%;">Respirator</th>
+                                    <th style="width: 8%;">Safety Vest</th>
+                                    <th style="width: 8%;">Arc Flash Clothing</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="doc.weekly_ppe_inspection_line_ids">
+                                    <t t-foreach="doc.weekly_ppe_inspection_line_ids" t-as="line">
+                                        <tr>
+                                            <td><span t-field="line.date"/></td>
+                                            <td><span t-field="line.id_no"/></td>
+                                            <td><span t-field="line.employee_name"/></td>
+                                            <td><span t-field="line.hardhat"/></td>
+                                            <td><span t-field="line.safety_shoes"/></td>
+                                            <td><span t-field="line.eye_protection"/></td>
+                                            <td><span t-field="line.gloves"/></td>
+                                            <td><span t-field="line.ear_plugs"/></td>
+                                            <td><span t-field="line.ear_muffs"/></td>
+                                            <td><span t-field="line.dust_mask"/></td>
+                                            <td><span t-field="line.respirator"/></td>
+                                            <td><span t-field="line.safety_vest"/></td>
+                                            <td><span t-field="line.arc_flash_clothing"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <!-- Empty rows for manual filling -->
+                                    <t t-foreach="range(6)" t-as="i">
+                                        <tr style="height: 25px;">
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row" style="margin-top: 38px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                          <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PERSONAL PROTECTIVE EQUIPMENT (PPE)
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-14-F09 (A) WEEKLY PERSONAL PROTECTIVE EQUIPMENT INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Comments Section -->
+                        <div style="margin-top: 30px;">
+                            <strong style="font-size: 12px;">COMMENTS:</strong>
+                            <table class="comments-table">
+                                <thead>
+                                    <tr style="background-color:#E8E8E8;">
+                                        <th style="width: 15%;">ID NO</th>
+                                        <th style="width: 85%;">COMMENTS LOG</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="doc.weekly_ppe_comments_ids">
+                                        <t t-foreach="doc.weekly_ppe_comments_ids" t-as="comment">
+                                            <tr>
+                                                <td><span t-field="comment.id_no"/></td>
+                                                <td><span t-field="comment.comment"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <!-- Empty rows for manual comments -->
+                                        <t t-foreach="range(5)" t-as="i">
+                                            <tr style="height: 40px;">
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div style="page-break-before: always;"></div>
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">PERSONAL PROTECTIVE EQUIPMENT (PPE)
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-14-F09 (A) WEEKLY PERSONAL PROTECTIVE EQUIPMENT INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                        <div class="row" style="margin-top: 338px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

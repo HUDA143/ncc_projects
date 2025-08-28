@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_forklift_daily_inspection_tree" model="ir.ui.view">
+        <field name="name">forklift.daily.inspection.tree</field>
+        <field name="model">forklift.daily.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="vehicle_number"/>
+                <field name="driver_name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="operating_area"/>
+                <field name="department"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_forklift_inspection_form" model="ir.ui.view">
+        <field name="name">forklift.daily.inspection.form</field>
+        <field name="model">forklift.daily.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pdf_report" type="object"
+                            string="Print Report" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Project Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                        <group string="Vehicle Information">
+                            <field name="driver_name"/>
+                            <field name="vehicle_number"/>
+                            <field name="vehicle_type"/>
+                            <field name="meter_reading"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Daily Inspection Items">
+                            <field name="inspection_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="item_name"/>
+                                    <field name="sunday_status"/>
+                                    <field name="monday_status"/>
+                                    <field name="tuesday_status"/>
+                                    <field name="wednesday_status"/>
+                                    <field name="thursday_status"/>
+                                    <field name="friday_status"/>
+                                    <field name="saturday_status"/>
+                                    <field name="comment"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Daily Sign-offs">
+                            <group>
+                                <group string="Sunday">
+                                    <field name="sunday_driver"/>
+                                    <field name="sunday_supervisor"/>
+                                    <field name="sunday_fit"/>
+                                </group>
+                                <group string="Monday">
+                                    <field name="monday_driver"/>
+                                    <field name="monday_supervisor"/>
+                                    <field name="monday_fit"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Tuesday">
+                                    <field name="tuesday_driver"/>
+                                    <field name="tuesday_supervisor"/>
+                                    <field name="tuesday_fit"/>
+                                </group>
+                                <group string="Wednesday">
+                                    <field name="wednesday_driver"/>
+                                    <field name="wednesday_supervisor"/>
+                                    <field name="wednesday_fit"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Thursday">
+                                    <field name="thursday_driver"/>
+                                    <field name="thursday_supervisor"/>
+                                    <field name="thursday_fit"/>
+                                </group>
+                                <group string="Friday">
+                                    <field name="friday_driver"/>
+                                    <field name="friday_supervisor"/>
+                                    <field name="friday_fit"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Saturday">
+                                    <field name="saturday_driver"/>
+                                    <field name="saturday_supervisor"/>
+                                    <field name="saturday_fit"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Spot Check">
+                            <group>
+                                <field name="spot_check_by"/>
+                                <field name="spot_check_designation"/>
+                                <field name="spot_check_date"/>
+                                <field name="spot_check_signature"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_forklift_daily_inspection" model="ir.actions.act_window">
+        <field name="name">Forklift Daily Inspection</field>
+        <field name="res_model">forklift.daily.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first forklift daily inspection!
+            </p>
+        </field>
+    </record>
+
+          <menuitem id="menu_machinery_tool_equipment_root" name="Machinery Tool Equipment Safety" parent="job_observation_main_menu" sequence="120"/>
+        <menuitem id="menu_forklift_inspection" name="Forklift Daily Inspections" sequence="120"
+                  parent="menu_machinery_tool_equipment_root" action="action_forklift_daily_inspection"/>
+
+</odoo>

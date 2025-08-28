@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem name="Project HSE Performance"
+              id="ncc_project_menu_root"
+              web_icon="ncc_project_custom.static/description/icon.png"/>
+
+     <menuitem name="Dashboard"
+              id="ncc_project_dashboard_menu"
+              parent="ncc_project_menu_root"
+              action="action_ncc_project_dashboard"
+              sequence="1"/>
+
+     <menuitem name="Project HSE Performance"
+              id="ncc_project_menu"
+              parent="ncc_project_menu_root"
+              sequence="2"/>
+
+    <menuitem name="Project HSE Performance"
+              id="ncc_project_sub_menu"
+              parent="ncc_project_menu"
+              action="action_ncc_project_data"
+              sequence="1"/>
+
+
+</odoo>

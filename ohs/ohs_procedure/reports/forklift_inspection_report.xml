@@ -1,0 +1,474 @@
+<odoo>
+    <template id="report_forklift_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header with logos and title -->
+                        <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border-right: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h4 style="margin-top: 10px;">LIFTING MACHINERY AND EQUIPMENT</h4>
+                                <h5 style="margin-top: 5px;">OHS-PR-09-19-F05(A) FORKLIFT DAILY INSPECTION</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border-left: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                        <!-- Project Information Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.operating_area"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="doc.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="doc.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="doc.project_type"/>
+                            </div>
+                            <div class="col-1" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="doc.contract_no"/>
+                            </div>
+                        </div>
+
+                       <!-- Equipment and Operator Information -->
+<table style="width: 100%; border: 1px solid black;  margin-top: 15px; margin-bottom: 15px;">
+    <tr>
+        <td style="width: 60%; vertical-align: top;">
+            <table style="width: 100%;">
+                <tr>
+            <td style="padding: 5px;border: 1px solid black; "><strong>NAME OF OPERATOR:</strong>
+                     <span t-field="doc.operator_name"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black; "><strong>CERTIFICATE EXPIRY DATE:</strong> <span t-field="doc.certificate_expiry_date"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black; "><strong>Forklift Make &amp; Type:</strong> <span t-field="doc.forklift_make_type"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black; "><strong>EQUIPMENT NO.:</strong> <span t-field="doc.equipment_no"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black; "><strong>Year of Manufacture:</strong> <span t-field="doc.year_of_manufacture"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black;"><strong>Registration No:</strong> <span t-field="doc.registration_no"/></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px;border: 1px solid black;">
+                        <p style="margin-bottom: 8px;"><strong>1. All the items under each step in the "ITEMS TO BE CHECKED" column must be checked by the driver on a daily basis.</strong></p>
+                            <p style="margin: 0;"><strong>2. Indicate in the column under each day "OK" or "DEF". If any of the items are defective, the vehicle MAY NOT leave the premises until the defect is corrected, and the checklist is signed by the Transport Manager or Supervisor.</strong></p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+        <td style="width: 40%; text-align: right;">
+            <div style="width: 150px; height: 250px; display: inline-block; margin-right: 20px;">
+                <p style="text-align: center; margin-top: 60px;">Operator Photo</p>
+            </div>
+        </td>
+    </tr>
+</table>
+
+                        <!-- Week and Date Information -->
+                        <div class="row">
+                        <table style="width: 100%;border: 1px solid black;">
+                            <tr style="background-color:#EBA315;">
+                                <td style="width: 15%; padding: 5px;"><strong>WEEK NO.:</strong></td>
+                                <td style="width: 25%; padding: 5px;"><span t-field="doc.week_no"/></td>
+                                <td style="width: 15%; padding: 5px;"><strong>DATE:</strong></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+                                <td style="width: 6.4%; padding: 5px;"></td>
+
+
+                            </tr>
+                        </table>
+
+                        <!-- Inspection Checklist Table -->
+                        <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-bottom: 15px;">
+                            <thead>
+                                <tr style="background-color: #EBA315;">
+                                    <th style="width: 5%; text-align: center; padding: 8px; border: 1px solid black;"><strong>S.No</strong></th>
+                                    <th colspan="2" style="width: 65%; text-align: left; padding: 8px; border: 1px solid black;"><strong>CHECKPOINTS</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Sat</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Sun</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Mon</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Tue</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Wed</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Thu</strong></th>
+                                    <th style="width: 4%; text-align: center; padding: 8px; border: 1px solid black;"><strong>Fri</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">14</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Caps (i.e. oil, petrol, etc.) secure?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.caps_secure_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">15</td>
+                                    <td  colspan="2" style="padding: 5px; border: 1px solid black;">Is Battery mounting secure?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.battery_mounting_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">16</td>
+                                    <td  colspan="2" style="padding: 5px; border: 1px solid black;">Control levers in good working order?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.control_levers_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">17</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Compartment/seat in good condition?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.compartment_seat_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">18</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Safety belt in good condition?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.safety_belt_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">19</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Hydraulic oil level correct?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.hydraulic_oil_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">20</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Gas shut-off valve operational/hose not damaged?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_shutoff_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">21</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Gas tank mountings secure?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.gas_tank_mountings_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">22</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Reverse siren</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.reverse_siren_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">23</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Beacon or strobe warning light</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.beacon_light_fri"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;">24</td>
+                                    <td colspan="2" style="padding: 5px; border: 1px solid black;">Fire Extinguisher fully charged and in good condition?</td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_sat"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_sun"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_mon"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_tue"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_wed"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_thu"/></td>
+                                    <td style="text-align: center; padding: 5px; border: 1px solid black;"><span t-field="doc.fire_extinguisher_fri"/></td>
+                                </tr>
+                                <tr style="background-color: #f0f0f0; font-weight: bold;">
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"></td>
+                                    <td colspan="2" style="padding: 8px; border: 2px solid black;"><strong>FIT FOR USE</strong></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_sat"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_sun"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_mon"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_tue"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_wed"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_thu"/></td>
+                                    <td style="text-align: center; padding: 8px; border: 2px solid black;"><span t-field="doc.fit_for_use_fri"/></td>
+                                </tr>
+                            </tbody>
+<!--                        </table>-->
+
+<!--                        &lt;!&ndash; Signatures Section &ndash;&gt;-->
+<!--                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px; border: 1px solid black;">-->
+                            <tr style="background-color: #f0f0f0;">
+                                <td style="width: 15%; padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Checked By:</strong>
+                                </td>
+                                <td style="width: 20%; padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Operators Name</strong><br/>
+
+                                    <td style="width: 10%; padding: 8px; border: 1px solid black; text-align: center; vertical-align: top;">
+                                    <strong>Sign</strong><br/>
+                                </td>
+                                </td>
+
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Sat</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Sun</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Mon</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Tue</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Wed</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Thu</strong></td>
+                                <td style="width: 8%; padding: 8px; border: 1px solid black; text-align: center;"><strong>Fri</strong></td>
+                            </tr>
+                            <tr style="background-color: #f0f0f0;">
+                                <td style="padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Review By:</strong>
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Supervisor Name</strong><br/>
+                                    <span t-field="doc.review_by"/>
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black; text-align: center; vertical-align: top;">
+                                    <strong>Sign</strong><br/>
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                            </tr>
+                            <tr style="background-color: #f0f0f0;">
+                                <td style="padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Audit/Spot Check:</strong>
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black; vertical-align: top;">
+                                    <strong>Name</strong><br/>
+                                    <span t-field="doc.audit_by"/>
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black; text-align: center; vertical-align: top;">
+                                    <strong>Sign</strong><br/>
+
+                                </td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                                <td style="padding: 8px; border: 1px solid black;"></td>
+                            </tr>
+                        </table>
+                            </div>
+
+                        <!-- Comments Section -->
+                        <div style="margin-top: 20px;">
+                            <h4><strong>COMMENTS:</strong></h4>
+                            <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+                                <tr>
+                                    <th style="width: 10%; padding: 8px; border: 1px solid black; background-color: #f0f0f0;"><strong>S.No</strong></th>
+                                    <th style="width: 90%; padding: 8px; border: 1px solid black; background-color: #f0f0f0;"><strong>COMMENTS LOG</strong></th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 20px; border: 1px solid black; text-align: center;">1</td>
+                                    <td style="padding: 20px; border: 1px solid black;"><span t-field="doc.comments_1"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 20px; border: 1px solid black; text-align: center;">2</td>
+                                    <td style="padding: 20px; border: 1px solid black;"><span t-field="doc.comments_2"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 20px; border: 1px solid black; text-align: center;">3</td>
+                                    <td style="padding: 20px; border: 1px solid black;"><span t-field="doc.comments_3"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 20px; border: 1px solid black; text-align: center;">4</td>
+                                    <td style="padding: 20px; border: 1px solid black;"><span t-field="doc.comments_4"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_1" t-att-src="image_data_uri(doc.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_2" t-att-src="image_data_uri(doc.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_3" t-att-src="image_data_uri(doc.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="doc.image_4" t-att-src="image_data_uri(doc.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not doc.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="doc.general_comments_1"/>
+                                </p>
+                            </div>
+                          <div class="row" style="margin-top: 238px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

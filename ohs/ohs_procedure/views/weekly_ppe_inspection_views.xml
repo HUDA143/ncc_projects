@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_weekly_ppe_inspection_tree" model="ir.ui.view">
+            <field name="name">weekly.ppe.inspection.tree</field>
+            <field name="model">weekly.ppe.inspection</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="week"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="inspector_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_weekly_ppe_inspection_form" model="ir.ui.view">
+            <field name="name">weekly.ppe.inspection.form</field>
+            <field name="model">weekly.ppe.inspection</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_pdf_report"
+                                string="PDF Report"
+                                type="object"
+                                class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Basic Information">
+                                <field name="date"/>
+                                <field name="week"/>
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                            </group>
+                            <group string="Project Information">
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <group string="Inspector Information">
+                            <field name="inspector_name"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Inspection Lines">
+                                <field name="weekly_ppe_inspection_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="date"/>
+                                        <field name="id_no"/>
+                                        <field name="employee_name"/>
+                                        <field name="hardhat"/>
+                                        <field name="safety_shoes"/>
+                                        <field name="eye_protection"/>
+                                        <field name="gloves"/>
+                                        <field name="ear_plugs"/>
+                                        <field name="ear_muffs"/>
+                                        <field name="dust_mask"/>
+                                        <field name="respirator"/>
+                                        <field name="safety_vest"/>
+                                        <field name="arc_flash_clothing"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Comments">
+                                <field name="weekly_ppe_comments_ids">
+                                    <tree editable="bottom">
+                                        <field name="id_no"/>
+                                        <field name="comment"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_weekly_ppe_inspection_search" model="ir.ui.view">
+            <field name="name">weekly.ppe.inspection.search</field>
+            <field name="model">weekly.ppe.inspection</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="operating_area"/>
+                    <field name="department"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="inspector_name"/>
+                    <field name="date"/>
+                    <field name="week"/>
+
+                    <filter string="This Week" name="this_week"
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="This Month" name="this_month"
+                            domain="[('date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter string="Operating Area" name="group_operating_area" context="{'group_by': 'operating_area'}"/>
+                        <filter string="Department" name="group_department" context="{'group_by': 'department'}"/>
+                        <filter string="Inspector" name="group_inspector" context="{'group_by': 'inspector_name'}"/>
+                        <filter string="Date" name="group_date" context="{'group_by': 'date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+        <record id="action_weekly_ppe_inspection" model="ir.actions.act_window">
+            <field name="name">Weekly PPE Inspections</field>
+            <field name="res_model">weekly.ppe.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_weekly_ppe_inspection_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first PPE Inspection!
+                </p>
+                <p>
+                    Track weekly Personal Protective Equipment inspections to ensure workplace safety compliance.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Items -->
+
+        <menuitem id="menu_weekly_ppe_inspection"
+                  name="Weekly PPE Inspections"
+                  parent="menu_ppe_inspection_root"
+                  action="action_weekly_ppe_inspection"
+                  sequence="20"/>
+
+
+    </data>
+</odoo>

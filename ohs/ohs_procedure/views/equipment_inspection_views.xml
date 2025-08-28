@@ -1,0 +1,94 @@
+<odoo>
+    <record id="view_equipment_inspection_form" model="ir.ui.view">
+        <field name="name">equipment.inspection.form</field>
+        <field name="model">equipment.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Inspection">
+                <header>
+                        <button name="action_print_report" string="Print Report" type="object" class="btn-primary"/>
+                    </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Equipment Inspection">
+                            <field name="inspection_line_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="equipment_id"/>
+                                    <field name="equipment_description"/>
+                                    <field name="location"/>
+                                    <field name="voltage"/>
+                                    <field name="jan_status"/>
+                                    <field name="feb_status"/>
+                                    <field name="mar_status"/>
+                                    <field name="apr_status"/>
+                                    <field name="may_status"/>
+                                    <field name="jun_status"/>
+                                    <field name="jly_status"/>
+                                    <field name="aug_status"/>
+                                    <field name="sep_status"/>
+                                    <field name="ocr_status"/>
+                                    <field name="nov_status"/>
+                                    <field name="dec_status"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="view_equipment_inspection_tree" model="ir.ui.view">
+        <field name="name">equipment.inspection.tree</field>
+        <field name="model">equipment.inspection</field>
+        <field name="arch" type="xml">
+            <tree string="Equipment Inspections">
+                <field name="inspection_date"/>
+                <field name="inspector"/>
+                <field name="project_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action and menu -->
+    <record id="action_equipment_inspection" model="ir.actions.act_window">
+        <field name="name">Equipment Inspections</field>
+        <field name="res_model">equipment.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Equipment Inspection!
+                </p>
+            </field>
+    </record>
+
+    <menuitem id="menu_equipment_inspection" name="Electrically Driven Equipment Inspections"
+              parent="menu_electrical_guarding_root" action="action_equipment_inspection"
+              sequence="50"/>
+</odoo>

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Investigation Report Form View -->
+        <record id="view_investigation_report_form" model="ir.ui.view">
+            <field name="name">investigation.report.form</field>
+            <field name="model">investigation.report</field>
+            <field name="arch" type="xml">
+                <form string="Investigation Report">
+                    <sheet>
+                        <!-- Document Information -->
+                        <group>
+                            <group string="Document Information">
+                                <field name="doc_ref"/>
+                                <field name="revision"/>
+                                <field name="ver_date"/>
+                                <field name="effective_date"/>
+                            </group>
+                            <group string="Project Information">
+                                <field name="project_name"/>
+                                <field name="contract_no"/>
+                                <field name="event_location"/>
+                                <field name="region"/>
+
+                            </group>
+                        </group>
+
+                        <!-- Main Content in Notebook -->
+                        <notebook>
+                            <page string="Event Details">
+                                <group string="Event Details">
+                                    <group>
+                                        <field name="occurrence_date"/>
+                                        <field name="event_time"/>
+                                        <field name="incident_classification"/>
+                                    </group>
+                                    <group>
+                                        <field name="actual_severity"/>
+                                        <field name="worst_potential_severity"/>
+                                        <field name="treatment_registration"/>
+                                    </group>
+                                </group>
+
+                                <!-- Event Description Group -->
+                                <group string="Event Description">
+                                    <group>
+                                        <label for="event_description" string="Event Description (5W1H)"/>
+                                        <field name="event_description" widget="textarea" nolabel="1" class="mb-3"/>
+                                    </group>
+                                    <group>
+                                        <label for="task_activity" string="Task/Activity at the Time of Incident"/>
+                                        <field name="task_activity" widget="textarea" nolabel="1" class="mb-3"/>
+                                    </group>
+                                    <group>
+                                        <label for="incident_location_desc" string="Incident Location Description"/>
+                                        <field name="incident_location_desc" widget="textarea" nolabel="1"/>
+                                    </group>
+                                </group>
+
+
+                                <group string="Vehicle/ Plant/Equipment Involved">
+                                    <group>
+                                        <field name="manufacturer"/>
+                                        <field name="type_function"/>
+                                        <field name="model"/>
+                                        <field name="registration_no"/>
+                                        <field name="plate_no"/>
+                                    </group>
+                                    <group>
+                                        <field name="ncc_fleet_no"/>
+                                        <field name="damage"/>
+                                        <field name="body_parts_affected"/>
+                                        <field name="cost_sar"/>
+                                    </group>
+                                </group>
+                                <group string="Hospitalization">
+                                    <group>
+                                        <field name="hospital_name"/>
+                                    </group>
+                                    <group>
+                                        <field name="lost_days"/>
+                                    </group>
+                                </group>
+                                <group string="Required Report Attachment">
+                                    <group>
+                                        <field name="photos"/>
+                                        <field name="sketches"/>
+                                        <field name="iqama"/>
+                                        <field name="id_license"/>
+                                        <field name="medical_reports"/>
+                                        <field name="police_reports"/>
+                                    </group>
+                                    <group>
+                                        <field name="insurance"/>
+                                        <field name="event_location_attach"/>
+                                        <field name="witness_statement"/>
+                                        <field name="hse_lessons_learned"/>
+                                        <field name="action_implementation"/>
+                                        <field name="others_attach"/>
+                                    </group>
+                                </group>
+                                <notebook>
+
+                                    <page string="Machineries">
+                                        <field name="machinery_ids">
+                                            <tree editable="bottom">
+                                                <field name="description"/>
+                                                <field name="function"/>
+                                                <field name="damage_percentage"/>
+                                                <field name="cost"/>
+                                                <field name="currency_id" invisible="1"/>
+                                                <field name="remarks"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Witnesses" name="investigation_witnesses">
+                                        <field name="witness_ids">
+                                            <tree editable="bottom">
+                                                <field name="name"/>
+                                                <field name="designation"/>
+                                                <field name="badge_no"/>
+                                                <field name="contact_no"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+
+                                </notebook>
+
+                            </page>
+
+                            <page string="Employee Details">
+
+                                         <group>
+                                    <group>
+                                       <field name="name"/>
+                                        <field name="designation"/>
+                                        <field name="badge_no"/>
+                                        <field name="company_joining_date"/>
+                                        <field name="safety_induction_date"/>
+                                        <field name="nationality"/>
+                                        <field name="project_joining_date"/>
+                                        <field name="last_pre_task_briefing"/>
+                                        <field name="shift_pattern"/>
+                                    </group>
+                                    <group>
+                                         <field name="other_trainings"/>
+                                        <field name="hours_worked_day"/>
+                                        <field name="last_medical_check"/>
+                                        <field name="ill_health"/>
+                                        <field name="line_manager_name"/>
+                                        <field name="line_manager_badge"/>
+                                        <field name="consequence_matrix"/>
+                                        <field name="ncn_date"/>
+                                        <field name="deviations"/>
+                                    </group>
+                                </group>
+
+                            </page>
+
+                            <page string="Environmental Condition">
+                                <group>
+                                    <group>
+                                        <field name="project_management"/>
+                                        <field name="project_hse_lead"/>
+                                    </group>
+                                    <group>
+                                        <field name="weather_condition"/>
+                                        <field name="ground_condition"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Incident Analysis">
+                                <group>
+                                    <group>
+                                        <field name="lesson_learnt"/>
+                                        <field name="injured_body_parts"/>
+                                        <field name="injured_body_parts"/>
+                                        <field name="immediate_causes"/>
+                                    </group>
+                                    <group>
+
+                                        <field name="contributory_causes"/>
+                                        <field name="parts"/>
+                                        <field name="other"/>
+                                    </group>
+                                </group>
+
+                             <notebook>
+                                                        <page string="People Factor">
+                                                                    <field name="people_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                        </page>
+                                                        <page string="Process Factor" name="factor_analysis">
+                                                                    <field name="process_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                        </page>
+                                                                <page string="Equipment Factors">
+                                                                    <field name="equipment_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                                </page>
+
+                                                                <page string="Material Factors">
+                                                                    <field name="material_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                                </page>
+
+                                                                <page string="Workplace/Infrastructure Factors">
+                                                                    <field name="workplace_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                                </page>
+                                                                <page string="Economic Factors">
+                                                                    <field name="economic_factor_ids" nolabel="1">
+                                                                        <tree editable="bottom">
+                                                                            <field name="factor"/>
+                                                                            <field name="wps"/>
+                                                                            <field name="why"/>
+                                                                        </tree>
+                                                                    </field>
+                                                                </page>
+                                </notebook>
+                            </page>
+
+                            <!-- Recommendations Tab -->
+                            <page string="Corrective Action Plan " name="recommendations">
+                                <field name="recommendation_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="proposed_action"/>
+                                        <field name="action_influence"/>
+                                        <field name="control_type"/>
+                                        <field name="responsible_person"/>
+                                        <field name="target_date"/>
+                                        <field name="closure_date"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+
+                            <!-- Investigation Team Tab -->
+                            <page string="Incident Investigation  Team" name="investigation_team">
+                                <field name="investigation_team_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="designation"/>
+                                        <field name="badge_no"/>
+                                        <field name="contact_no"/>
+                                        <field name="date"/>
+                                        <field name="signature"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Comments & Approval Tab -->
+                            <page string="Comments" name="comments">
+                                <group>
+                                    <group string="Management Comments">
+                                        <field name="project_management"/>
+                                        <field name="project_hse_lead"/>
+                                    </group>
+                                    <group string="Regional Comments">
+                                        <field name="regional_manager_operation"/>
+                                        <field name="regional_hse"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Completion" name="completion">
+                                <group>
+                                    <group string="HSE Review">
+                                        <field name="hse_ho_review"/>
+                                        <field name="review_name"/>
+                                        <field name="review_signature" widget="signature"/>
+                                        <field name="review_date"/>
+                                    </group>
+                                    <group string="Senior Management Approval">
+                                        <field name="completion_comments"/>
+                                        <field name="senior_management_name"/>
+                                        <field name="senior_management_signature" widget="signature"/>
+                                        <field name="senior_management_date"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_investigation_report_tree" model="ir.ui.view">
+            <field name="name">investigation.report.tree</field>
+            <field name="model">investigation.report</field>
+            <field name="arch" type="xml">
+                <tree string="Investigation Reports">
+                    <field name="project_name"/>
+                    <field name="contract_no"/>
+                    <field name="event_location"/>
+                    <field name="region"/>
+                    <field name="ver_date"/>
+                    <field name="effective_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_investigation_report_search" model="ir.ui.view">
+            <field name="name">investigation.report.search</field>
+            <field name="model">investigation.report</field>
+            <field name="arch" type="xml">
+                <search string="Investigation Reports">
+                    <field name="project_name"/>
+                    <field name="contract_no"/>
+                    <field name="event_location"/>
+                    <field name="region"/>
+                    <filter string="This Month" name="current_month"
+                            domain="[('ver_date', '>=', (context_today() - relativedelta(months=1)).strftime('%Y-%m-01')),
+                                     ('ver_date', '&lt;', (context_today().replace(day=1) + relativedelta(months=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="This Year" name="current_year"
+                            domain="[('ver_date', '>=', context_today().strftime('%Y-01-01')),
+                                     ('ver_date', '&lt;=', context_today().strftime('%Y-12-31'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Region" name="group_region" context="{'group_by': 'region'}"/>
+                        <filter string="Version Date" name="group_date" context="{'group_by': 'ver_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_investigation_report" model="ir.actions.act_window">
+            <field name="name">Investigation Reports</field>
+            <field name="res_model">investigation.report</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Investigation Report
+                </p>
+                <p>
+                    Create and manage investigation reports for incidents and events.
+                </p>
+            </field>
+        </record>
+        <!-- Menu Structure -->
+        <menuitem id="menu_incident_register_main"
+                  name="Incident Register"
+                  web_icon="ncc_incident_register.static/description/icon.png"/>
+                  sequence="10"/>
+
+        <menuitem id="menu_investigation_reports"
+                  name="Investigation Reports"
+                  parent="menu_incident_register_main"
+                  action="action_investigation_report"
+                  sequence="10"/>
+    </data>
+</odoo>

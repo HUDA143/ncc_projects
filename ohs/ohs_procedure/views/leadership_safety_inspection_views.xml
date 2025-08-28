@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_leadership_safety_inspection_form" model="ir.ui.view">
+        <field name="name">leadership.safety.inspection.form</field>
+        <field name="model">leadership.safety.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight" />
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="location"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="inspection_leader"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Inspection Details">
+                            <!-- Section 1: General Housekeeping -->
+                            <h2>1. General Housekeeping</h2>
+                            <group>
+                                <field name="gi_1_1_clean_floors" widget="radio"/>
+                                <field name="gi_1_1_floor_openings" widget="radio"/>
+                                <!-- Add all other fields for this section -->
+                            </group>
+
+                            <!-- Repeat for other sections -->
+
+                        </page>
+
+                        <page string="Observations">
+                            <field name="observation_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="description"/>
+                                    <field name="risk_level"/>
+                                    <field name="photo_before" widget="image" options="{'preview_image': 'image_128'}"/>
+                                    <field name="photo_after" widget="image" options="{'preview_image': 'image_128'}"/>
+                                    <field name="action_taken"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="description"/>
+                                        <field name="risk_level"/>
+                                        <field name="photo_before" widget="image" options="{'preview_image': 'image_128'}"/>
+                                        <field name="photo_after" widget="image" options="{'preview_image': 'image_128'}"/>
+                                        <field name="action_taken"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Actions">
+                            <field name="action_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="description"/>
+                                    <field name="responsible"/>
+                                    <field name="deadline"/>
+                                    <field name="status"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="description"/>
+                                        <field name="responsible"/>
+                                        <field name="deadline"/>
+                                        <field name="status"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_leadership_safety_inspection_tree" model="ir.ui.view">
+        <field name="name">leadership.safety.inspection.tree</field>
+        <field name="model">leadership.safety.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="project_name"/>
+                <field name="contractor_name"/>
+                <field name="date"/>
+                <field name="inspection_leader"/>
+            </tree>
+        </field>
+    </record>
+
+     <record id="action_leadership_safety_inspection" model="ir.actions.act_window">
+        <field name="name"> Leadership Safety Inspections</field>
+        <field name="res_model">leadership.safety.inspection</field>
+        <field name="view_mode">tree,form</field>
+          <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first excavation inspection!
+            </p>
+            <p>
+                Track weekly excavation integrity inspections with detailed safety checklists.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_leadership_safety_inspection" name="Leadership Safety Inspections Walkthrough" parent="menu_cabin_inspection" action="action_leadership_safety_inspection"
+                            sequence="110"/>
+
+
+</odoo>

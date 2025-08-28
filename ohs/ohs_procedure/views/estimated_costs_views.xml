@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_estimated_costs_form" model="ir.ui.view">
+            <field name="name">estimated.costs.form</field>
+            <field name="model">estimated.costs.benefits</field>
+            <field name="arch" type="xml">
+                <form string="Estimated Costs and Benefits">
+                    <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="project_id"/>
+                                <field name="operating_area"/>
+                                <field name="department_id"/>
+                            </group>
+                            <group>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                        </group>
+
+                        <!-- Section 1: Indicative Project Costs -->
+                        <notebook>
+                            <page string="1. Indicative Project Costs">
+                                <group>
+                                    <group>
+                                        <field name="personnel_cost"/>
+                                        <field name="personnel_description"/>
+                                        <field name="personnel_effect_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="consulting_cost"/>
+                                        <field name="consulting_description"/>
+                                        <field name="consulting_effect_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="engineering_cost"/>
+                                        <field name="engineering_description"/>
+                                        <field name="engineering_effect_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="contingency_cost"/>
+                                        <field name="contingency_description"/>
+                                        <field name="contingency_effect_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="other_cost"/>
+                                        <field name="other_description"/>
+                                        <field name="other_effect_date"/>
+                                    </group>
+                                    <group>
+                                        <h2>Total Project Cost: <field name="total_project_cost"/></h2>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Section 2: Changes to Structure/Equipment/Process -->
+                            <page string="2. Changes to Structure/Equipment/Process">
+                                <field name="change_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="description"/>
+                                        <field name="cost"/>
+                                        <field name="saving"/>
+                                        <field name="effect_date"/>
+                                    </tree>
+                                </field>
+                                <group>
+                                    <group>
+                                        <h2>Total Change Cost: <field name="total_change_cost"/></h2>
+                                    </group>
+                                    <group>
+                                        <h2>Total Change Saving: <field name="total_change_saving"/></h2>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Section 3: Potential Redundancies -->
+                            <page string="3. Potential Redundancies">
+                                <field name="redundancy_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="description"/>
+                                        <field name="saving"/>
+                                        <field name="cost"/>
+                                    </tree>
+                                </field>
+                                <group>
+                                    <group>
+                                        <h2>Total Redundancy Saving: <field name="total_redundancy_saving"/></h2>
+                                    </group>
+                                    <group>
+                                        <h2>Total Redundancy Cost: <field name="total_redundancy_cost"/></h2>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Section 4: Potential Recruitment Costs -->
+                            <page string="4. Potential Recruitment Costs">
+                                <group>
+                                    <field name="recruitment_position"/>
+                                    <field name="recruitment_description"/>
+                                    <field name="recruitment_cost"/>
+                                    <field name="recruitment_effect_date"/>
+                                </group>
+                            </page>
+
+                            <!-- Section 5: Other Anticipated Savings -->
+                            <page string="5. Other Anticipated Savings">
+                                <field name="saving_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="description"/>
+                                        <field name="amount"/>
+                                        <field name="effect_date"/>
+                                    </tree>
+                                </field>
+                                <group>
+                                    <h2>Total Other Savings: <field name="total_saving"/></h2>
+                                </group>
+                            </page>
+
+                            <!-- Section 6: Funding for Change -->
+                            <page string="6. Funding for Change">
+                                <group>
+                                    <field name="funding_opex"/>
+                                    <field name="funding_capex"/>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_estimated_costs_tree" model="ir.ui.view">
+            <field name="name">estimated.costs.tree</field>
+            <field name="model">estimated.costs.benefits</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="project_id"/>
+                    <field name="operating_area"/>
+                    <field name="total_project_cost"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_estimated_costs_benefits" model="ir.actions.act_window">
+            <field name="name">Estimated Costs and Benefits</field>
+            <field name="res_model">estimated.costs.benefits</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No change managements registered yet
+            </p>
+            <p>
+                Register identified change management ....
+            </p>
+        </field>
+        </record>
+
+        <!-- Menu Item -->
+
+        <menuitem id="menu_estimated_costs" name="Estimated Costs and Benefits" parent="menu_change_management_root" action="action_estimated_costs_benefits" sequence="20"/>
+
+    </data>
+</odoo>

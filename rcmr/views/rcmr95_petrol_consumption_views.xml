@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_petrol_p95_consumption_form" model="ir.ui.view">
+        <field name="name">petrol.p95.consumption.form</field>
+        <field name="model">petrol.p95.consumption</field>
+        <field name="arch" type="xml">
+            <form string="Petrol Consumption">
+                <sheet>
+
+                    <group string="Document Information">
+                        <group>
+                            <field name="document_no"/>
+                            <field name="rev_no"/>
+                        </group>
+                        <group>
+                            <field name="issue_no"/>
+                             <field name="effective_date"/>
+                        </group>
+                    </group>
+                    <group string="Period Selection">
+                        <group>
+                            <field name="select_month"/>
+                        </group>
+                        <group>
+                            <field name="select_year"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Petrol P95 Consumption">
+                            <field name="petrol_p95_consumption_ids">
+                                <tree string="Petrol P95 Consumption  Lines" editable="bottom">
+                                    <field name="project_location_id"/>
+                                    <field name="liter" sum="Total Liters"/>
+                                    <field name="amount" sum="Total Amount"/>
+                                </tree>
+                            </field>
+                             <group class="oe_subtotal_footer oe_right">
+                                <div class="oe_subtotal_footer_separator oe_inline o_td">
+                                    <label for="total_liters"/>
+                                    <field name="total_liters" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                </div>
+                                <div class="oe_subtotal_footer_separator oe_inline o_td">
+                                    <label for="total_amount" string="Total Amount"/>
+                                    <field name="total_amount" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_petrol_p95_consumption_tree" model="ir.ui.view">
+        <field name="name">petrol.p95.consumption.tree</field>
+        <field name="model">petrol.p95.consumption</field>
+        <field name="arch" type="xml">
+            <tree string="Petrol P95 Consumption">
+                <field name="document_no"/>
+                <field name="issue_no"/>
+                <field name="rev_no"/>
+                <field name="effective_date"/>
+                <field name="select_month"/>
+                <field name="select_year"/>
+                <field name="total_liters" sum="Total Liters"/>
+                <field name="total_amount" sum="Total Amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_petrol_p95_consumption_search" model="ir.ui.view">
+        <field name="name">petrol.p95.consumption.search</field>
+        <field name="model">petrol.p95.consumption</field>
+        <field name="arch" type="xml">
+            <search string="Search Petrol P95 Consumption">
+                <field name="document_no"/>
+                <field name="select_month"/>
+                <field name="select_year"/>
+                <field name="effective_date"/>
+                <filter string="Current Month" name="current_month"
+                        domain="[('select_month', '=', context.get('current_month'))]"/>
+                <filter string="Current Year" name="current_year"
+                        domain="[('select_year', '=', context.get('current_year'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Month" name="group_month" context="{'group_by': 'select_month'}"/>
+                    <filter string="Year" name="group_year" context="{'group_by': 'select_year'}"/>
+                    <filter string="Effective Date" name="group_date" context="{'group_by': 'effective_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+
+    <!-- Action for Water Consumption -->
+    <record id="action_petrol_p95_consumption" model="ir.actions.act_window">
+        <field name="name">Petrol P95 Consumption</field>
+        <field name="res_model">petrol.p95.consumption</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'current_month': context.get('current_month'),
+            'current_year': context.get('current_year')
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first petrol p95 consumption!
+            </p>
+            <p>
+                Track petrol p95 consumption across different projects and locations
+                with monthly breakdown and detailed monitoring.
+            </p>
+        </field>
+    </record>
+
+
+
+
+
+    <menuitem id="menu_petrol_p95_consumption"
+              name="Petrol P95 Consumption"
+              parent="menu_rcmr"
+              action="action_petrol_p95_consumption"
+              sequence="50"/>
+
+</odoo>

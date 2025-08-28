@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_checklist_form" model="ir.ui.view">
+        <field name="name">vehicle.checklist.form</field>
+        <field name="model">vehicle.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Checklist">
+                <header>
+                    <button name="action_print_report" string="Print" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Driver And Vehicle">
+                            <group>
+                                <group>
+                                    <field name="driver_name"/>
+                                    <field name="driver_signature" widget="image" options="{'preview_image': 'image_128'}"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </group>
+                                <group>
+                                    <field name="vehicle_type"/>
+                                    <field name="vehicle_number"/>
+                                    <field name="month"/>
+                                    <field name="year"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Checklist Items">
+                            <field name="checklist_line_ids" mode="tree">
+                                <tree editable="bottom">
+                                    <field name="item_category"/>
+                                    <field name="item_code"/>
+                                    <field name="item_description"/>
+
+                                    <!-- Week 1 -->
+                                    <field name="week1_sun1"/>
+                                    <field name="week1_sun2"/>
+                                    <field name="week1_mon"/>
+                                    <field name="week1_tue"/>
+                                    <field name="week1_wed"/>
+                                    <field name="week1_thu"/>
+
+                                    <!-- Week 2 -->
+                                    <field name="week2_sun1"/>
+                                    <field name="week2_sun2"/>
+                                    <field name="week2_mon"/>
+                                    <field name="week2_tue"/>
+                                    <field name="week2_wed"/>
+                                    <field name="week2_thu"/>
+
+                                    <!-- Week 3 -->
+                                    <field name="week3_sun1"/>
+                                    <field name="week3_sun2"/>
+                                    <field name="week3_mon"/>
+                                    <field name="week3_tue"/>
+                                    <field name="week3_wed"/>
+                                    <field name="week3_thu"/>
+
+                                    <!-- Week 4 -->
+                                    <field name="week4_sun1"/>
+                                    <field name="week4_sun2"/>
+                                    <field name="week4_mon"/>
+                                    <field name="week4_tue"/>
+                                    <field name="week4_wed"/>
+                                    <field name="week4_thu"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Spot Check">
+                            <group>
+                                <group>
+                                    <field name="checked_by"/>
+                                    <field name="designation"/>
+                                </group>
+                                <group>
+                                    <field name="check_date"/>
+                                    <field name="check_signature" widget="image" options="{'preview_image': 'image_128'}"/>
+                                </group>
+                            </group>
+                            <field name="comments"/>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_vehicle_checklist_tree" model="ir.ui.view">
+        <field name="name">vehicle.checklist.tree</field>
+        <field name="model">vehicle.checklist</field>
+        <field name="arch" type="xml">
+            <tree string="Vehicle Checklists">
+                <field name="driver_name"/>
+                <field name="vehicle_number"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_vehicle_checklist" model="ir.actions.act_window">
+        <field name="name">Light Motor Vehicle Checklists</field>
+        <field name="res_model">vehicle.checklist</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_vehicle_checklist" name=" Light Motor Vehicle Checklists"  sequence="110"
+              parent="menu_machinery_tool_equipment_root" action="action_vehicle_checklist"/>
+</odoo>

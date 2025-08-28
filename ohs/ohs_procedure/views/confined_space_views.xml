@@ -1,0 +1,109 @@
+<!-- views/confined_space_views.xml -->
+
+<odoo>
+    <record id="view_confined_space_assessment_tree" model="ir.ui.view">
+        <field name="name">confined.space.assessment.tree</field>
+        <field name="model">confined.space.assessment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="assessment_date"/>
+                <field name="assessor_name"/>
+                <field name="location"/>
+                <field name="operating_area"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_confined_space_assessment_form" model="ir.ui.view">
+        <field name="name">confined.space.assessment.form</field>
+        <field name="model">confined.space.assessment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pdf_report"
+                            string="Pdf Report"
+                            type="object"
+                            class="btn-primary"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="project_name"/>
+                        </group>
+                        <group>
+                            <field name="contractor_name"/>
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="location"/>
+                            <field name="assessment_date"/>
+                        </group>
+                        <group>
+                            <field name="assessor_name"/>
+                            <field name="assessor_signature" widget="image"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Assessment Details">
+                            <field name="assessment_line_ids" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="description"/>
+                                    <field name="criteria_a"/>
+                                    <field name="criteria_b"/>
+                                    <field name="criteria_c"/>
+                                    <field name="criteria_d1"/>
+                                    <field name="criteria_d2"/>
+                                    <field name="criteria_d3"/>
+                                    <field name="is_confined_space" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+     <record id="action_confined_space_assessment" model="ir.actions.act_window">
+        <field name="name">Confined Space Assessments</field>
+        <field name="res_model">confined.space.assessment</field>
+        <field name="view_mode">tree,form</field>
+          <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No confined spaces registered yet
+            </p>
+            <p>
+                Register identified confined spaces to maintain proper
+                safety controls and inspection schedules.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_confined_space_assessment" name="Confined Space Assessments" parent="menu_ohs_main"
+              action="action_confined_space_assessment" sequence="20"/>
+
+
+</odoo>

@@ -1,0 +1,396 @@
+<!-- views/mobile_compressor_inspection_views.xml -->
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_mobile_compressor_inspection_form" model="ir.ui.view">
+            <field name="name">mobile.compressor.inspection.form</field>
+            <field name="model">mobile.compressor.inspection</field>
+            <field name="arch" type="xml">
+                <form string="Mobile Compressor Daily Inspection">
+                    <header>
+                        <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="compressor_number" placeholder="Compressor Number"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Project Information">
+                                <field name="operating_area"/>
+                                <field name="department"/>
+                                <field name="project_name"/>
+                                <field name="contractor_name"/>
+                                <field name="project_type"/>
+                                <field name="contract_no"/>
+                            </group>
+                            <group string="Operator Information">
+                                <field name="operator_name"/>
+                                <field name="inspection_date"/>
+                                <field name="week_ending"/>
+                                <field name="hour_meter_reading"/>
+                                <field name="compressor_type"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="External Inspection">
+                                <group string="1. Tyre Pressure (Check valves and outer wall damage)">
+                                    <group>
+                                        <field name="tyre_pressure_sun"/>
+                                        <field name="tyre_pressure_mon"/>
+                                        <field name="tyre_pressure_tue"/>
+                                        <field name="tyre_pressure_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="tyre_pressure_thu"/>
+                                        <field name="tyre_pressure_fri"/>
+                                        <field name="tyre_pressure_sat"/>
+                                    </group>
+                                    <field name="tyre_pressure_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="2. Wheel nuts/wheel hubs">
+                                    <group>
+                                        <field name="wheel_nuts_sun"/>
+                                        <field name="wheel_nuts_mon"/>
+                                        <field name="wheel_nuts_tue"/>
+                                        <field name="wheel_nuts_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="wheel_nuts_thu"/>
+                                        <field name="wheel_nuts_fri"/>
+                                        <field name="wheel_nuts_sat"/>
+                                    </group>
+                                    <field name="wheel_nuts_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="3. Grease nipples (Check for grease on all joints as well)">
+                                    <group>
+                                        <field name="grease_nipples_sun"/>
+                                        <field name="grease_nipples_mon"/>
+                                        <field name="grease_nipples_tue"/>
+                                        <field name="grease_nipples_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="grease_nipples_thu"/>
+                                        <field name="grease_nipples_fri"/>
+                                        <field name="grease_nipples_sat"/>
+                                    </group>
+                                    <field name="grease_nipples_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="4. Oil leaks">
+                                    <group>
+                                        <field name="oil_leaks_sun"/>
+                                        <field name="oil_leaks_mon"/>
+                                        <field name="oil_leaks_tue"/>
+                                        <field name="oil_leaks_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="oil_leaks_thu"/>
+                                        <field name="oil_leaks_fri"/>
+                                        <field name="oil_leaks_sat"/>
+                                    </group>
+                                    <field name="oil_leaks_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="5. Doors/covers working, guards no damage">
+                                    <group>
+                                        <field name="doors_covers_sun"/>
+                                        <field name="doors_covers_mon"/>
+                                        <field name="doors_covers_tue"/>
+                                        <field name="doors_covers_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="doors_covers_thu"/>
+                                        <field name="doors_covers_fri"/>
+                                        <field name="doors_covers_sat"/>
+                                    </group>
+                                    <field name="doors_covers_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="6. Gauges working / Red line mark in place?">
+                                    <group>
+                                        <field name="gauges_sun"/>
+                                        <field name="gauges_mon"/>
+                                        <field name="gauges_tue"/>
+                                        <field name="gauges_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="gauges_thu"/>
+                                        <field name="gauges_fri"/>
+                                        <field name="gauges_sat"/>
+                                    </group>
+                                    <field name="gauges_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="7. Ignition working/starter">
+                                    <group>
+                                        <field name="ignition_sun"/>
+                                        <field name="ignition_mon"/>
+                                        <field name="ignition_tue"/>
+                                        <field name="ignition_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="ignition_thu"/>
+                                        <field name="ignition_fri"/>
+                                        <field name="ignition_sat"/>
+                                    </group>
+                                    <field name="ignition_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="8. Air couplings working, hose couplings working">
+                                    <group>
+                                        <field name="air_couplings_sun"/>
+                                        <field name="air_couplings_mon"/>
+                                        <field name="air_couplings_tue"/>
+                                        <field name="air_couplings_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="air_couplings_thu"/>
+                                        <field name="air_couplings_fri"/>
+                                        <field name="air_couplings_sat"/>
+                                    </group>
+                                    <field name="air_couplings_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="9. Damage to hoses, breakers, etc.">
+                                    <group>
+                                        <field name="hose_damage_sun"/>
+                                        <field name="hose_damage_mon"/>
+                                        <field name="hose_damage_tue"/>
+                                        <field name="hose_damage_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="hose_damage_thu"/>
+                                        <field name="hose_damage_fri"/>
+                                        <field name="hose_damage_sat"/>
+                                    </group>
+                                    <field name="hose_damage_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="10. Battery terminal clean">
+                                    <group>
+                                        <field name="battery_terminal_sun"/>
+                                        <field name="battery_terminal_mon"/>
+                                        <field name="battery_terminal_tue"/>
+                                        <field name="battery_terminal_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="battery_terminal_thu"/>
+                                        <field name="battery_terminal_fri"/>
+                                        <field name="battery_terminal_sat"/>
+                                    </group>
+                                    <field name="battery_terminal_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="11. Other">
+                                    <group>
+                                        <field name="other_sun"/>
+                                        <field name="other_mon"/>
+                                        <field name="other_tue"/>
+                                        <field name="other_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="other_thu"/>
+                                        <field name="other_fri"/>
+                                        <field name="other_sat"/>
+                                    </group>
+                                    <field name="other_comment" placeholder="Comments"/>
+                                </group>
+                            </page>
+
+                            <page string="Fluid Levels">
+                                <group string="12. Diesel level">
+                                    <group>
+                                        <field name="diesel_level_sun"/>
+                                        <field name="diesel_level_mon"/>
+                                        <field name="diesel_level_tue"/>
+                                        <field name="diesel_level_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="diesel_level_thu"/>
+                                        <field name="diesel_level_fri"/>
+                                        <field name="diesel_level_sat"/>
+                                    </group>
+                                    <field name="diesel_level_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="13. Transmission fluid level">
+                                    <group>
+                                        <field name="transmission_fluid_sun"/>
+                                        <field name="transmission_fluid_mon"/>
+                                        <field name="transmission_fluid_tue"/>
+                                        <field name="transmission_fluid_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="transmission_fluid_thu"/>
+                                        <field name="transmission_fluid_fri"/>
+                                        <field name="transmission_fluid_sat"/>
+                                    </group>
+                                    <field name="transmission_fluid_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="14. Engine oil level">
+                                    <group>
+                                        <field name="engine_oil_sun"/>
+                                        <field name="engine_oil_mon"/>
+                                        <field name="engine_oil_tue"/>
+                                        <field name="engine_oil_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="engine_oil_thu"/>
+                                        <field name="engine_oil_fri"/>
+                                        <field name="engine_oil_sat"/>
+                                    </group>
+                                    <field name="engine_oil_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="15. Breaker oil bottle level">
+                                    <group>
+                                        <field name="breaker_oil_sun"/>
+                                        <field name="breaker_oil_mon"/>
+                                        <field name="breaker_oil_tue"/>
+                                        <field name="breaker_oil_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="breaker_oil_thu"/>
+                                        <field name="breaker_oil_fri"/>
+                                        <field name="breaker_oil_sat"/>
+                                    </group>
+                                    <field name="breaker_oil_comment" placeholder="Comments"/>
+                                </group>
+
+                                <group string="16. Battery water level">
+                                    <group>
+                                        <field name="battery_water_sun"/>
+                                        <field name="battery_water_mon"/>
+                                        <field name="battery_water_tue"/>
+                                        <field name="battery_water_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="battery_water_thu"/>
+                                        <field name="battery_water_fri"/>
+                                        <field name="battery_water_sat"/>
+                                    </group>
+                                    <field name="battery_water_comment" placeholder="Comments"/>
+                                </group>
+                            </page>
+
+                            <page string="Fit for Use &amp; Signatures">
+                                <group string="Fit for Use - YES / NO">
+                                    <group>
+                                        <field name="fit_for_use_sun"/>
+                                        <field name="fit_for_use_mon"/>
+                                        <field name="fit_for_use_tue"/>
+                                        <field name="fit_for_use_wed"/>
+                                    </group>
+                                    <group>
+                                        <field name="fit_for_use_thu"/>
+                                        <field name="fit_for_use_fri"/>
+                                        <field name="fit_for_use_sat"/>
+                                    </group>
+                                </group>
+
+                                <group string="Signatures">
+                                    <group>
+                                        <field name="operator_signature" widget="image" class="oe_avatar"/>
+                                        <label for="operator_signature" string="Operator Signature"/>
+                                    </group>
+                                    <group>
+                                        <field name="supervisor_signature" widget="image" class="oe_avatar"/>
+                                        <label for="supervisor_signature" string="Supervisor Signature"/>
+                                    </group>
+                                </group>
+
+                                <group string="Spot Check">
+                                    <group>
+                                        <field name="spot_check_name"/>
+                                        <field name="spot_check_designation"/>
+                                    </group>
+                                    <group>
+                                        <field name="spot_check_date"/>
+                                        <field name="spot_check_signature" widget="image" class="oe_avatar"/>
+                                        <label for="spot_check_signature" string="Spot Check Signature"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_mobile_compressor_inspection_tree" model="ir.ui.view">
+            <field name="name">mobile.compressor.inspection.tree</field>
+            <field name="model">mobile.compressor.inspection</field>
+            <field name="arch" type="xml">
+                <tree string="Mobile Compressor Inspections">
+                    <field name="inspection_date"/>
+                    <field name="compressor_number"/>
+                    <field name="operator_name"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="week_ending"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_mobile_compressor_inspection_search" model="ir.ui.view">
+            <field name="name">mobile.compressor.inspection.search</field>
+            <field name="model">mobile.compressor.inspection</field>
+            <field name="arch" type="xml">
+                <search string="Mobile Compressor Inspections">
+                    <field name="compressor_number"/>
+                    <field name="operator_name"/>
+                    <field name="project_name"/>
+                    <field name="contractor_name"/>
+                    <field name="inspection_date"/>
+                    <filter string="This Week" name="this_week" domain="[('inspection_date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="This Month" name="this_month" domain="[('inspection_date', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Compressor" name="group_compressor" context="{'group_by':'compressor_number'}"/>
+                        <filter string="Operator" name="group_operator" context="{'group_by':'operator_name'}"/>
+                        <filter string="Project" name="group_project" context="{'group_by':'project_name'}"/>
+                        <filter string="Date" name="group_date" context="{'group_by':'inspection_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_mobile_compressor_inspection" model="ir.actions.act_window">
+            <field name="name">Mobile Compressor Inspections</field>
+            <field name="res_model">mobile.compressor.inspection</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Mobile Compressor Daily Inspection!
+                </p>
+                <p>
+                    Track daily inspections of mobile compressors to ensure safety and compliance.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_mobile_compressor_inspection" name="Mobile Compressor Daily Inspections"
+                  parent="menu_machinery_tool_equipment_root" action="action_mobile_compressor_inspection" sequence="80"/>
+    </data>
+</odoo>

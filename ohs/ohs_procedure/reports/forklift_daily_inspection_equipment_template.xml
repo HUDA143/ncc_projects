@@ -1,0 +1,351 @@
+<odoo>
+    <template id="report_forklift_daily_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .inspection-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                            }
+                            .inspection-table th, .inspection-table td {
+                                border: 1px solid black;
+                                padding: 3px;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+                            .item-column {
+                                text-align: left;
+                                width: 35%;
+                            }
+                            .day-column {
+                                width: 8%;
+                            }
+                            .comment-column {
+                                width: 15%;
+                            }
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 10px;
+                                font-size: 11px;
+                            }
+                            .header-table td {
+                                border: 1px solid black;
+                                padding: 5px;
+                            }
+                            .bold {
+                                font-weight: bold;
+                            }
+                            .instructions {
+                                font-size: 9px;
+                                margin-bottom: 10px;
+                                padding: 5px;
+                                border: 1px solid black;
+                            }
+                        </style>
+
+                        <!-- Header with logos and title -->
+                        <div class="row" style="border: 1px solid black;">
+                            <div class="col-3 text-center" style="padding: 10px; border-right: 1px solid black;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 70px;"/>
+                            </div>
+                            <div class="col-6 text-center" style="padding: 10px;">
+                                <h4 style="margin-top: 10px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY</h4>
+                                <h5 style="margin-top: 5px;">OHS-PR-09-10-F19 (A) FORKLIFT DAILY INSPECTION</h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 10px; border-left: 1px solid black;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 70px;"/>
+                            </div>
+                        </div>
+
+                        <!-- Project Information Section -->
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-4" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-10" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 1px solid black; border-top: none;">
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-2" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+                            <div class="col-1" style="background-color: #FFCC99; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row">
+ <table class="header-table">
+                            <tr>
+                                <td class="bold" style="background-color:#C2BFB8;">Driver Name:</td>
+                                <td><t t-esc="o.driver_name"/></td>
+                                <td class="bold" style="background-color:#C2BFB8;">Date From:</td>
+                                <td><t t-esc="o.date_from"/></td>
+                                <td class="bold" style="background-color:#C2BFB8;">To:</td>
+                                <td><t t-esc="o.date_to"/></td>
+                                <td class="bold" style="background-color:#C2BFB8;">Signature:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td class="bold" style="background-color:#C2BFB8;">Vehicle Number:</td>
+                                <td><t t-esc="o.vehicle_number"/></td>
+                                <td class="bold" style="background-color:#C2BFB8;">Vehicle Type:</td>
+                                <td><t t-esc="o.vehicle_type"/></td>
+                                <td class="bold" style="background-color:#C2BFB8;">Meter Reading:</td>
+                                <td><t t-esc="o.meter_reading"/></td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                        <!-- Instructions -->
+                        <div class="row">
+                        <div class="instructions">
+                            <strong>NB:</strong> 1. All the items under each step in the "ITEMS TO BE CHECKED" column must be checked daily.<br/>
+                            2. Indicate in the column under each day "OK" or "DEF" or N/A. If any of the items are defective,
+                            the vehicle MAY NOT BE USED until the defect is corrected, and the checklist is signed by the Manager or Supervisor.
+                        </div>
+
+</div>
+                        <!-- Inspection Table -->
+                        <div class="row">
+                        <table class="inspection-table">
+                            <thead>
+                                <tr style="background-color:#EDA90C;">
+                                    <th class="item-column bold">ITEMS TO BE CHECKED</th>
+                                    <th class="day-column bold">SUN</th>
+                                    <th class="day-column bold">MON</th>
+                                    <th class="day-column bold">TUE</th>
+                                    <th class="day-column bold">WED</th>
+                                    <th class="day-column bold">THU</th>
+                                    <th class="day-column bold">FRI</th>
+                                    <th class="day-column bold">SAT</th>
+                                    <th class="comment-column bold">COMMENT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.inspection_line_ids" t-as="line">
+                                    <tr>
+                                        <td class="item-column"><t t-esc="line.sequence"/>. <t t-esc="line.item_name"/></td>
+                                        <td><t t-esc="dict(line._fields['sunday_status'].selection).get(line.sunday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['monday_status'].selection).get(line.monday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['tuesday_status'].selection).get(line.tuesday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['wednesday_status'].selection).get(line.wednesday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['thursday_status'].selection).get(line.thursday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['friday_status'].selection).get(line.friday_status, '')"/></td>
+                                        <td><t t-esc="dict(line._fields['saturday_status'].selection).get(line.saturday_status, '')"/></td>
+                                        <td class="comment-column"><t t-esc="line.comment"/></td>
+                                    </tr>
+                                </t>
+
+                                <!-- Fit for Use Row -->
+                                <tr>
+                                    <td class="item-column bold">FIT FOR USE - YES / NO</td>
+                                    <td><t t-esc="dict(o._fields['sunday_fit'].selection).get(o.sunday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['monday_fit'].selection).get(o.monday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['tuesday_fit'].selection).get(o.tuesday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['wednesday_fit'].selection).get(o.wednesday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['thursday_fit'].selection).get(o.thursday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['friday_fit'].selection).get(o.friday_fit, '')"/></td>
+                                    <td><t t-esc="dict(o._fields['saturday_fit'].selection).get(o.saturday_fit, '')"/></td>
+                                    <td></td>
+                                </tr>
+
+                                <!-- Date of Inspection Row -->
+                                <tr>
+                                    <td class="item-column bold">DATE OF INSPECTION</td>
+                                    <td><t t-esc="o.date_from.strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=1)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=2)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=3)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=4)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=5)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td><t t-esc="(o.date_from + datetime.timedelta(days=6)).strftime('%d/%m') if o.date_from else ''"/></td>
+                                    <td></td>
+                                </tr>
+
+                                <!-- Driver Initials Row -->
+                                <tr>
+                                    <td class="item-column bold">DRIVER Initials</td>
+                                    <td><t t-esc="o.sunday_driver"/></td>
+                                    <td><t t-esc="o.monday_driver"/></td>
+                                    <td><t t-esc="o.tuesday_driver"/></td>
+                                    <td><t t-esc="o.wednesday_driver"/></td>
+                                    <td><t t-esc="o.thursday_driver"/></td>
+                                    <td><t t-esc="o.friday_driver"/></td>
+                                    <td><t t-esc="o.saturday_driver"/></td>
+                                    <td></td>
+                                </tr>
+
+                                <!-- Supervisor Initials Row -->
+                                <tr>
+                                    <td class="item-column bold">Supervisor Initials</td>
+                                    <td><t t-esc="o.sunday_supervisor"/></td>
+                                    <td><t t-esc="o.monday_supervisor"/></td>
+                                    <td><t t-esc="o.tuesday_supervisor"/></td>
+                                    <td><t t-esc="o.wednesday_supervisor"/></td>
+                                    <td><t t-esc="o.thursday_supervisor"/></td>
+                                    <td><t t-esc="o.friday_supervisor"/></td>
+                                    <td><t t-esc="o.saturday_supervisor"/></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                            </div>
+
+                        <!-- Spot Check Section -->
+                        <div class="row">
+                            <h3>SPOT CHECK</h3>
+                            <table class="header-table">
+                                <tr>
+                                    <td class="bold">Checked by:</td>
+                                    <td><t t-esc="o.spot_check_by"/></td>
+                                    <td class="bold">Designation:</td>
+                                    <td><t t-esc="o.spot_check_designation"/></td>
+                                    <td class="bold">Date:</td>
+                                    <td><t t-esc="o.spot_check_date"/></td>
+                                    <td class="bold">Signature:</td>
+                                    <td><t t-esc="o.spot_check_signature"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+                          <div class="row" style="margin-top: 238px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

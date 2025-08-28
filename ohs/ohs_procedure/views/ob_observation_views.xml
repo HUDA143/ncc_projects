@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_job_observation" model="ir.sequence">
+        <field name="name">Job Observation Report</field>
+        <field name="code">job.observation</field>
+        <field name="prefix">JOB</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!-- Job Observation Tree View -->
+    <record id="job_observation_tree_view" model="ir.ui.view">
+        <field name="name">job.observation.tree</field>
+        <field name="model">job.observation</field>
+        <field name="arch" type="xml">
+            <tree string="Job Observations">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="observer_name"/>
+                <field name="observed_person"/>
+                <field name="department"/>
+                <field name="reason_observation"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Job Observation Form View -->
+    <record id="job_observation_form_view" model="ir.ui.view">
+        <field name="name">job.observation.form</field>
+        <field name="model">job.observation</field>
+        <field name="arch" type="xml">
+            <form string="Job Observation Report">
+                <header>
+                    <button name="action_pdf_report" string="PDF Report" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Basic Information">
+                            <field name="operating_area"/>
+                            <field name="department"/>
+                            <field name="project_name"/>
+                            <field name="contractor_name"/>
+                        </group>
+                        <group string="Project Details">
+                            <field name="project_type"/>
+                            <field name="contract_no"/>
+                            <field name="date"/>
+                            <field name="inspector_name"/>
+                            <field name="time" widget="float_time"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Job Details">
+                            <field name="job_task"/>
+                            <field name="reason_observation"/>
+                        </group>
+                        <group string="Personnel">
+                            <field name="observer_name"/>
+                            <field name="observed_person"/>
+                        </group>
+                    </group>
+                    <group>
+
+                            <group string="Other Info">
+                                <field name="ohs_forms"/>
+                                <field name="procedure_reference"/>
+                                <field name="revision_number"/>
+                                <field name="revision_date"/>
+                                <field name="approved_by"/>
+                            </group>
+
+                    </group>
+
+                    <notebook>
+                        <page string="Evaluation">
+                            <group>
+                                <group string="Safety Criteria">
+                                    <label for="safe_steps"/>
+                                    <div>
+                                        <field name="safe_steps"/>
+                                        <field name="safe_steps_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="risk_assessment"/>
+                                    <div>
+                                        <field name="risk_assessment"/>
+                                        <field name="risk_assessment_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="work_permit"/>
+                                    <div>
+                                        <field name="work_permit"/>
+                                        <field name="work_permit_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="correct_tools"/>
+                                    <div>
+                                        <field name="correct_tools"/>
+                                        <field name="correct_tools_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="correct_ppe"/>
+                                    <div>
+                                        <field name="correct_ppe"/>
+                                        <field name="correct_ppe_comment" placeholder="Comments..."/>
+                                    </div>
+                                </group>
+
+                                <group string="Workplace Safety">
+                                    <label for="workplace_safe"/>
+                                    <div>
+                                        <field name="workplace_safe"/>
+                                        <field name="workplace_safe_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="considered_workers"/>
+                                    <div>
+                                        <field name="considered_workers"/>
+                                        <field name="considered_workers_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="work_orderly"/>
+                                    <div>
+                                        <field name="work_orderly"/>
+                                        <field name="work_orderly_comment" placeholder="Comments..."/>
+                                    </div>
+
+                                    <label for="hazards_recognized"/>
+                                    <div>
+                                        <field name="hazards_recognized"/>
+                                        <field name="hazards_recognized_comment" placeholder="Comments..."/>
+                                    </div>
+                                </group>
+                            </group>
+
+                            <group string="Comments and Findings">
+                                <field name="comments_findings" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Recommendations">
+                            <field name="recommendation_ids">
+                                <tree editable="bottom">
+                                    <field name="recommendation_type"/>
+                                    <field name="other_description"
+                                           attrs="{'invisible': [('recommendation_type', '!=', '9')]}"/>
+                                    <field name="required"/>
+                                    <field name="person_responsible"/>
+                                    <field name="signature" widget="signature"/>
+                                    <field name="date"/>
+                                </tree>
+                            </field>
+
+                            <group string="Review with Employee">
+                                <field name="reviewed_with_employee" nolabel="1"/>
+                            </group>
+
+                            <group>
+                                <group string="Observer">
+                                    <field name="signature_observer" widget="signature"/>
+                                </group>
+                                <group string="Employee">
+                                    <field name="signature_employee" widget="signature"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Root Cause Analysis">
+                            <field name="root_cause_ids">
+                                <tree editable="bottom">
+                                    <field name="selected"/>
+                                    <field name="cause_type"/>
+                                    <field name="description"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Compilation">
+                            <group>
+                                <group string="Compiled By">
+                                    <field name="compiled_by"/>
+                                    <field name="compilation_date"/>
+                                    <field name="compilation_signature" widget="signature"/>
+                                </group>
+                                <group string="Manager Approval">
+                                    <field name="manager_name"/>
+                                    <field name="date_approved"/>
+                                    <field name="manager_signature" widget="signature"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Observation Images">
+                        <group>
+                            <field name="image_1" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_2" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="general_comments_1" placeholder="General Comments"/>
+                        </group>
+                        <group>
+                            <field name="image_3" widget="image" options="{'size': [50, 50]}" width="80"/>
+                            <field name="image_4" widget="image" options="{'size': [50, 50]}" width="80"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Job Observation Action -->
+    <record id="job_observation_action" model="ir.actions.act_window">
+        <field name="name">Job Observation Reports</field>
+        <field name="res_model">job.observation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Job Observation Report
+            </p>
+            <p>
+                Track workplace safety through systematic job observations.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="job_observation_main_menu" name="OHS Procedure Formats" sequence="10"/>
+    <menuitem id="job_observation_menu" name="HIRA Hazard ID &amp; Risk Assessment Rev"
+              parent="job_observation_main_menu" sequence="10"/>
+    <menuitem id="job_observation_submenu_menu" name="Planned Job Observation Report"
+              parent="job_observation_menu"
+              action="job_observation_action" sequence="10"/>
+
+</odoo>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="scba_inspection_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .scba-form {
+                                font-family: Arial, sans-serif;
+                                font-size: 11px;
+                                line-height: 1.2;
+                            }
+                            .header-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 15px;
+                            }
+                            .header-table td {
+                                border: 2px solid black;
+                                padding: 8px;
+                                vertical-align: top;
+                                font-weight: bold;
+                            }
+                            .notes-section {
+                                width: 100%;
+                                border: 2px solid black;
+                                padding: 8px;
+                                margin-bottom: 5px;
+                                font-weight: bold;
+                                font-size: 10px;
+                            }
+                            .legend-section {
+                                width: 100%;
+                                border: 2px solid black;
+                                padding: 8px;
+                                margin-bottom: 15px;
+                                font-weight: bold;
+                                font-size: 10px;
+                            }
+                            .deviation-table {
+                                width: 100%;
+                                border-collapse: collapse;
+
+                            }
+                            .deviation-table td {
+                                border: 1px solid black;
+                                padding: 4px;
+                                vertical-align: top;
+                                font-size: 10px;
+                            }
+                            .main-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10px;
+                            }
+                            .main-table th, .main-table td {
+                                border: 1px solid black;
+                                padding: 4px;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+                            .main-table th {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                            }
+                            .inspection-info td {
+                                text-align: left !important;
+                                font-weight: bold;
+                            }
+                            .comments-section {
+                                margin-top: 15px;
+                            }
+                            .empty-row {
+                                height: 25px;
+                            }
+                        </style>
+                        <!-- Header Section -->
+                        <div class="row" style="border: 2px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h3 style="margin: 0; font-weight: bold; font-size: 18px;">FIRE SAFETY MANAGEMENT
+                                </h3>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-13-F08 (A)
+                                    SELF CONTAINED BREATHING APPARATUS INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information Section -->
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="border: 2px solid black; border-top: 1px solid black; margin-bottom: 0; padding: 8px;">
+                            <div class="col-12">
+                                <p style="margin: 0;">
+                                    <strong style="color:#f2341e;">Notes:</strong>
+                                    Do not "tick". Write Ok or use the code of the specific deviation in the legend. If
+                                    the Equipment is defective it must be tagged "Defective" and must be reported to the
+                                    person responsible for the repair of the equipment. If the equipment is beyond
+                                    repair it must be destroyed and discarded. New equipment to replace the discarded
+                                    equipment must be obtained to discourage the use of make shift equipment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Legend Section -->
+                        <div class="legend-section">
+                            LEGEND: OK – ALL IN GOOD CONDITION, ELM– EQUIPMENT LOST OR MISSING, REP – EQUIPMENT BEING
+                            REPAIRED, C – COMMENTS
+                        </div>
+
+                        <!-- Code Deviations Table -->
+                        <table class="deviation-table">
+                            <tr>
+                                 <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">CODE</td>
+                                <td colspan="3" style="background-color: #C4C1C0;font-weight: bold; text-align: center;">DEVIATIONS</td>
+                                 <td colspan="7" style="background-color: #C4C1C0;font-weight: bold; text-align: center;">CODE</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">DEVIATIONS</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S1</td>
+                                <td colspan="3" style="width: 31%; font-weight: bold;">Hose connector not properly
+                                    connected / tight on cylinder fitting
+                                </td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S11</td>
+                                <td colspan="7" style="width: 58%; font-weight: bold;">Leakage on high pressure hose and
+                                    connector
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S2</td>
+                                <td colspan="3" style="font-weight: bold;">Covered or obstructed regulator outlet</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S12</td>
+                                <td colspan="7" style="font-weight: bold;">Defective or damaged face piece</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S3</td>
+                                <td colspan="3" style="font-weight: bold;">Back and Safety harness assembly incomplete
+                                </td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S13</td>
+                                <td colspan="7" style="font-weight: bold;">Face piece defective rubber seal</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S4</td>
+                                <td colspan="3" style="font-weight: bold;">Damaged or frayed strap</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S14</td>
+                                <td colspan="7" style="font-weight: bold;">Apparatus not properly stored</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S5</td>
+                                <td colspan="3" style="font-weight: bold;">Defective buckles locking function</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;color:red;">Test</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S6</td>
+                                <td colspan="3" style="font-weight: bold;">Cracks or damaged backplate or missing rivets
+                                    or screw
+                                </td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;">Test connections.</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S7</td>
+                                <td colspan="3" style="font-weight: bold;">Cylinder not properly fastened to backplate
+                                </td>
+                               <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;">Test pressure and leaks.</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S8</td>
+                                <td colspan="3" style="font-weight: bold;">Damaged or cracked cylinder</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;">Test whistle and demand valve.</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S9</td>
+                                <td colspan="3" style="font-weight: bold;">Expired hydrostatic test date</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;">Test tightness of harness and face piece.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;">S10</td>
+                                <td colspan="3" style="font-weight: bold;">Defective cylinder valve</td>
+                                <td style="background-color: #C4C1C0;font-weight: bold; text-align: center;"></td>
+                                <td colspan="7" style="font-weight: bold;">Do a 30 second normal operation test.</td>
+                            </tr>
+                        </table>
+
+                <table class="table table-bordered" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #C4C1C0;font-weight: bold; text-align: center;">>ID NO</th>
+                            <th style="background-color: #C4C1C0;font-weight: bold; text-align: center;">DEPARTMENT</th>
+                            <th style="background-color: #C4C1C0;font-weight: bold; text-align: center;">LOCATION</th>
+                            <th style="background-color: #A2ED58;font-weight: bold; text-align: center;">1st QUARTER</th>
+                            <th style="background-color: #DCEB10;font-weight: bold; text-align: center;">2nd QUARTER</th>
+                            <th style="background-color: #1010EB;font-weight: bold; text-align: center;">3rd QUARTER</th>
+                            <th style="background-color: #EBB810;font-weight: bold; text-align: center;">4th QUARTER</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.inspection_line_ids" t-as="line">
+                            <td><span t-field="line.id_no"/></td>
+                            <td><span t-field="line.department"/></td>
+                            <td><span t-field="line.location"/></td>
+                            <td><span t-field="line.q1_status"/></td>
+                            <td><span t-field="line.q2_status"/></td>
+                            <td><span t-field="line.q3_status"/></td>
+                            <td><span t-field="line.q4_status"/></td>
+                        </tr>
+                        <t t-foreach="range(10)" t-as="empty_row">
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        </t>
+                        <tr>
+                            <td colspan="4" style="background-color: #C4C1C0;"><strong>Date of Inspection:</strong> <span t-field="o.date_inspection"/></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="background-color: #C4C1C0;"><strong>Name of Inspector:</strong> <span t-field="o.inspector_name"/></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-bottom: 10px; font-weight: bold;">COMMENTS:</div>
+                <div style="margin-bottom: 20px;"><span t-field="o.comments"/></div>
+
+                <table class="table table-bordered" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #C4C1C0;">ID NO</th>
+                            <th style="background-color: #C4C1C0;">COMMENTS LOG</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.inspection_line_ids" t-as="line">
+                            <td><span t-field="line.id_no"/></td>
+                            <td><span t-field="line.comments_log"/></td>
+                        </tr>
+                         <t t-foreach="range(10)" t-as="empty_row">
+                        <tr>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        </t>
+                    </tbody>
+                </table>
+                        <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+                        <div class="row" style="margin-top: 38px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

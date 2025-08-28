@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_weekly_scaffold_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        .header-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 15px;
+                        }
+                        .header-table td {
+                            border: 1px solid black;
+                            padding: 5px;
+                        }
+                        .header-label {
+                            background-color: #FFE6CC;
+                            font-weight: bold;
+                        }
+                        .inspection-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 15px;
+                            font-size: 11px;
+                        }
+                        .inspection-table th,
+                        .inspection-table td {
+                            border: 1px solid black;
+                            padding: 5px;
+                            vertical-align: top;
+                        }
+                        .inspection-table th {
+                            background-color: #F2CD29;
+                            font-weight: bold;
+                            text-align: center;
+                        }
+                        .category-row {
+                            background-color: #e6e6e6;
+                            font-weight: bold;
+                        }
+                        .description-col {
+                            text-align: left;
+                            width: 30%;
+                        }
+                        .result-col {
+                            width: 5%;
+                            text-align: center;
+                        }
+                        .observation-col {
+                            text-align: left;
+                            width: 20%;
+                        }
+                        .signature-table {
+                            width: 100%;
+                            margin-top: 20px;
+                             border: 1px solid black;
+                        }
+                        .signature-table td {
+                            border: none;
+                            padding: 5px;
+                            vertical-align: top;
+                         border: 1px solid black;
+                        }
+                        .signature-line {
+                            border: 1px solid black;
+                            margin-top: 30px;
+                            width: 80%;
+                        }
+                        .notes {
+                            font-size: 11px;
+                            margin-top: 15px;
+                        }
+                        .notes ol {
+                            margin-top: 5px;
+                            margin-bottom: 5px;
+                            padding-left: 20px;
+                        }
+                        .checkmark {
+                            font-weight: bold;
+                            color: black;
+                        }
+                    </style>
+<!---->
+<!--                     Header Section -->
+
+                     <div class="row" style="border: 1px solid black; margin-bottom: 0;">
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img class="logo-cell" src="/ohs_procedure/static/img/img1.png"
+                                     alt="SEC 5-Star Safety" style="max-height: 80px; width: auto;"/>
+                            </div>
+                            <div class="col-6 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <h5 style="margin: 0; font-weight: bold; font-size: 18px;">MACHINERY, TOOLS AND EQUIPMENT SAFETY
+                                </h5>
+                                <h5 style="margin: 5px 0; font-weight: bold; font-size: 14px;">OHS-PR-09-15-F12(A) WEEKLY SCAFFOLD INSPECTION
+                                </h5>
+                            </div>
+                            <div class="col-3 text-center" style="border-right: 1px solid black; padding: 15px;">
+                                <img src="/ohs_procedure/static/img/img2.png"
+                                     alt="Saudi Electricity Company" style="max-height: 80px; width: auto;"/>
+                            </div>
+                        </div>
+                    <!-- Basic Information Section -->
+                   <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Operating Area:</strong>
+                            </div>
+                            <div class="col-3" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.operating_area"/>
+                            </div>
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Department:</strong>
+                            </div>
+                            <div class="col-3" style="padding: 8px;">
+                                <span t-field="o.department"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-3"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Name:</strong>
+                            </div>
+                            <div class="col-9" style="padding: 8px;">
+                                <span t-field="o.project_name"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="border: 2px solid black; border-top: none; margin-bottom: 0;">
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contractor Name:</strong>
+                            </div>
+                            <div class="col-4" style="border-right: 1px solid black; padding: 8px;">
+                                <span t-field="o.contractor_name"/>
+                            </div>
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Project Type:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.project_type"/>
+                            </div>
+
+                            <div class="col-2"
+                                 style="background-color: #FFE6CC; border-right: 1px solid black; padding: 8px;">
+                                <strong>Contract No.:</strong>
+                            </div>
+                            <div class="col-1" style="padding: 8px;">
+                                <span t-field="o.contract_no"/>
+                            </div>
+                        </div>
+
+                    <!-- Inspection Table -->
+                    <div class="row">
+                    <table class="inspection-table">
+                        <thead>
+                            <tr style="background-color:#F2CD29;">
+                                <th width="5%">No</th>
+                                <th class="description-col">Item Description &amp; Reference</th>
+                                <th class="result-col">Yes</th>
+                                <th class="result-col">No</th>
+                                <th class="result-col">N/A</th>
+                                <th class="observation-col">Observation &amp; Recommendation</th>
+                                <th width="8%">Due Date</th>
+                                <th width="10%">Responsible Person</th>
+                                <th width="8%">Closed Out (Y/N) (Inspector)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="current_category" t-value="''"/>
+                            <t t-set="item_no" t-value="0"/>
+
+                            <t t-foreach="o.inspection_line_ids.sorted('sequence')" t-as="line">
+                                <!-- Category Header Row -->
+                                <t t-if="line.category != current_category">
+                                    <t t-set="current_category" t-value="line.category"/>
+                                    <t t-set="category_lines" t-value="o.inspection_line_ids.filtered(lambda l: l.category == current_category)"/>
+                                    <tr class="category-row">
+                                        <td colspan="9">
+                                            <t t-if="line.category == 'foundations'">FOUNDATIONS</t>
+                                            <t t-elif="line.category == 'ties_bracing'">TIES AND BRACING</t>
+                                            <t t-elif="line.category == 'platforms'">PLATFORMS</t>
+                                            <t t-elif="line.category == 'scaff_tags'">SCAFF TAGS</t>
+                                            <t t-elif="line.category == 'access'">ACCESS</t>
+                                            <t t-elif="line.category == 'design'">DESIGN</t>
+                                            <t t-elif="line.category == 'other'">OTHER</t>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <!-- Item Row -->
+                                <tr>
+                                    <t t-set="item_no" t-value="item_no + 1"/>
+                                    <td><t t-esc="item_no"/>.</td>
+                                    <td class="description-col"><span t-field="line.description"/></td>
+                                    <td class="result-col">
+                                        <t t-if="line.result_yes" class="checkmark">✓</t>
+                                    </td>
+                                    <td class="result-col">
+                                        <t t-if="line.result_no" class="checkmark">✓</t>
+                                    </td>
+                                    <td class="result-col">
+                                        <t t-if="line.result_na" class="checkmark">✓</t>
+                                    </td>
+                                    <td class="observation-col"><span t-field="line.observation"/></td>
+                                    <td><span t-field="line.due_date"/></td>
+                                    <td><span t-field="line.responsible_person"/></td>
+                                    <td>
+                                        <t t-if="line.closed_out">Y</t>
+                                        <t t-else="">N</t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                        </div>
+
+                    <!-- Notes Section -->
+                    <div class="notes">
+                        <p><strong><u>NOTE:</u></strong></p>
+                        <ol>
+                            <li>All scaffolds must be inspected on a daily basis prior to use by any authorized worker.</li>
+                            <li>If the scaffold is not being utilized and not being inspected, then a "Do Not Use" Red Scaff tag placard shall to be placed on the scaffold and left on until either inspected or dismantled.</li>
+                            <li>Scaffold under construction shall have a "Do Not Use" Red Scaff tag placard on until inspected and safe to use.</li>
+                            <li>All scaffolds that are being utilized must have this form signed off on a daily basis and have a completed "Safe to Use" Green placard on the scaffold.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Signature Section -->
+                    <table class="signature-table">
+                        <tr style="background-color:#B1ABA9">
+                            <td width="25%">
+                                <strong>INSPECTOR</strong>
+                            </td>
+                            <td width="25%">
+                                <strong>DATE</strong><br/>
+                            </td>
+                            <td width="25%">
+                                <strong>AREA MANAGER</strong><br/>
+                            </td>
+                            <td width="25%">
+                                <strong>DATE</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span t-field="o.inspector_id.name"/></td>
+                            <td><span t-field="o.inspection_date"/></td>
+                            <td><span t-field="o.area_manager_id.name"/></td>
+                            <td><span t-field="o.contractor_name"/></td>
+
+                        </tr>
+                    </table>
+                    <div style="margin-top: 20px;">
+                                <h3 style="text-align: center; margin-bottom: 20px;">Observation Images</h3>
+
+                                <!-- Row 1: Image 1 (left) and Image 2 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px;">
+                                    <!-- Image 1 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_1" t-att-src="image_data_uri(o.image_1)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_1"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 1</div>
+                                    </div>
+
+                                    <!-- Image 2 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_2" t-att-src="image_data_uri(o.image_2)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_2"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Image 3 (left) and Image 4 (right) -->
+                                <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                    <!-- Image 3 (Left) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_3" t-att-src="image_data_uri(o.image_3)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_3"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 3</div>
+                                    </div>
+
+                                    <!-- Image 4 (Right) -->
+                                    <div style="width: 48%; margin-bottom: 15px;">
+                                        <div style="border: 1px solid #ddd; padding: 10px; height: 220px;">
+                                            <img t-if="o.image_4" t-att-src="image_data_uri(o.image_4)"
+                                                 style="max-width: 100%; max-height: 200px; display: block; margin: 0 auto;"/>
+                                            <div t-if="not o.image_4"
+                                                 style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                <p>No Image Available</p>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px;">Image 4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comments Section for Images -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>General Comments:</strong>
+                                </p>
+                                <p style="border: 1px solid #000; min-height: 60px; padding: 8px;">
+                                    <span t-field="o.general_comments_1"/>
+                                </p>
+                            </div>
+                     <div class="row" style="margin-top: 138px;">
+                            <div class="col-12">
+                                <table class="table table-bordered"
+                                       style="border: 2px solid black; margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>OHS Forms</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Procedure Reference</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Number</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px; border: 1px solid black;">
+                                            <strong>Revision Date</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS Ten Safety
+                                            Commitment
+                                        </td>
+                                        <td style="padding: 8px; border: 1px solid black;">OHS-PR-09-03</td>
+                                        <td style="padding: 8px; border: 1px solid black;">1</td>
+                                        <td style="padding: 8px; border: 1px solid black;">April 2014</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
